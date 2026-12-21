@@ -13,6 +13,7 @@ import {
   X,
   RotateCcw,
   HeartHandshake,
+  Printer,
 } from "lucide-react";
 
 import PhaseCard from "../../components/phases/PhaseCard/PhaseCard";
@@ -167,7 +168,9 @@ export default function SignalingPlan() {
 
       <header className={styles.header}>
         <div>
-          <h1>Mijn drie fases<span>.</span></h1>
+          <h1>
+            Mijn drie fases<span>.</span>
+          </h1>
 
           <p>
             Leer mijn signalen herkennen en ontdek
@@ -176,13 +179,23 @@ export default function SignalingPlan() {
         </div>
 
         {!isEditing && (
-          <button
-            onClick={startEditing}
-            className={styles.secondaryButton}
-          >
-            <Pencil size={17} />
-            Bewerk fase
-          </button>
+          <div className={styles.headerActions}>
+            <Link
+              to="/plan/print"
+              className={styles.secondaryButton}
+            >
+              <Printer size={17} />
+              Afdrukken
+            </Link>
+
+            <button
+              onClick={startEditing}
+              className={styles.secondaryButton}
+            >
+              <Pencil size={17} />
+              Bewerk fase
+            </button>
+          </div>
         )}
       </header>
 
@@ -223,7 +236,10 @@ export default function SignalingPlan() {
           <HeartHandshake size={26} />
 
           <div>
-            <strong>Ik hoef dit niet alleen te doen.</strong>
+            <strong>
+              Ik hoef dit niet alleen te doen.
+            </strong>
+
             <p>
               Als ik mij niet veilig voel,
               vraag ik nu hulp.
@@ -313,6 +329,8 @@ export default function SignalingPlan() {
           </button>
         </div>
       )}
+
+      {/* Feedback */}
 
       {feedback && (
         <p className={styles.feedback} role="status">

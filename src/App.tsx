@@ -13,6 +13,7 @@ import SignalingPlan from "./pages/SignalingPlan/SignalingPlan";
 import Toolbox from "./pages/Toolbox/Toolbox";
 import CommunicationCards from "./pages/CommunicationCards/CommunicationCards";
 import Help from "./pages/Help/Help";
+import PrintPlan from "./pages/PrintPlan/PrintPlan";
 
 export default function App() {
   return (
@@ -24,6 +25,11 @@ export default function App() {
           <Route
             path="plan"
             element={<SignalingPlan />}
+          />
+
+          <Route
+            path="plan/print"
+            element={<PrintPlan />}
           />
 
           <Route

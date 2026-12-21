@@ -230,3 +230,29 @@
     color: #f5d6c5;
   }
 }
+
+
+@media print {
+  .app {
+    display: block;
+    min-height: unset;
+  }
+
+  .sidebar,
+  .mobileHeader,
+  .mobileNavigation {
+    display: none !important;
+  }
+
+  .main {
+    display: block;
+    width: 100%;
+  }
+
+  .content {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+}
