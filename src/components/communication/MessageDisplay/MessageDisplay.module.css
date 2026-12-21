@@ -1,0 +1,145 @@
+
+.display {
+  --message-bg: #e7f2e7;
+  --message-accent: #477e63;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: clamp(24px, 5vw, 48px);
+  border-radius: var(--radius-xl);
+  background: var(--message-bg);
+  text-align: center;
+}
+
+.display[data-tone="urgent"] {
+  --message-bg: #f8e8e4;
+  --message-accent: #a65350;
+}
+
+.display[data-tone="overwhelmed"] {
+  --message-bg: #fbefd9;
+  --message-accent: #a36a2d;
+}
+
+.display[data-tone="connection"] {
+  --message-bg: #e4ecef;
+  --message-accent: #577d8b;
+}
+
+.display[data-tone="boundaries"] {
+  --message-bg: #e9e6f4;
+  --message-accent: #776598;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 25px;
+  background: rgba(255, 255, 255, 0.65);
+  color: var(--message-accent);
+}
+
+.label {
+  color: var(--message-accent);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.message {
+  max-width: 620px;
+  font-size: clamp(1.5rem, 3.5vw, 2.3rem);
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--color-text);
+}
+
+.copyButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 24px;
+  border: none;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.copyButton:hover {
+  background: var(--color-secondary);
+}
+
+.feedback,
+.disclaimer {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.urgentNote {
+  width: 100%;
+  padding: 15px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.65);
+  color: #763f39;
+  font-size: 14px;
+}
+
+/* Popup */
+
+.dialog {
+  position: fixed;
+  width: min(700px, calc(100% - 28px));
+  max-height: 92dvh;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-xl);
+  color: var(--color-text);
+  background: transparent;
+  box-shadow: var(--shadow-lg);
+  overflow-y: auto;
+}
+
+.dialog::backdrop {
+  background: rgba(16, 45, 52, 0.65);
+  backdrop-filter: blur(5px);
+}
+
+.closeButton {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--color-text);
+}
+
+@media (max-width: 768px) {
+  .dialog {
+    width: calc(100% - 20px);
+    max-height: 94dvh;
+  }
+
+  .display {
+    padding: 50px 20px 25px;
+    gap: 18px;
+  }
+
+  .copyButton {
+    width: 100%;
+  }
+}

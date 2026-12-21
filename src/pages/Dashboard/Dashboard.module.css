@@ -1,0 +1,287 @@
+
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* Hero */
+
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: 55% 45%;
+  min-height: 350px;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background: var(--color-sage);
+  box-shadow: var(--shadow-sm);
+}
+
+.heroContent {
+  position: relative;
+  z-index: 1;
+  align-self: center;
+  padding: 40px clamp(24px, 4vw, 48px);
+  padding-right: 12px;
+}
+
+.heroLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-secondary);
+}
+
+.heroDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #609d87;
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 4vw, 4rem);
+  line-height: 1.08;
+}
+
+.hero h1 span {
+  color: var(--color-accent);
+}
+
+.hero p {
+  max-width: 420px;
+  margin-top: 20px;
+  margin-bottom: 25px;
+  line-height: 1.7;
+  color: #365b57;
+}
+
+.heroImage {
+  position: relative;
+  background-image: url("../../assets/images/houvast-hero.png");
+  background-position: 65% center;
+  background-size: cover;
+}
+
+.heroImage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    var(--color-sage),
+    transparent 35%
+  );
+}
+
+/* Buttons and links */
+
+.primaryButton,
+.helpButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background var(--transition-fast);
+}
+
+.primaryButton:hover,
+.helpButton:hover {
+  background: var(--color-secondary);
+}
+
+.textLink {
+  color: var(--color-secondary);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Phase section */
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.sectionHeader p {
+  margin-top: 6px;
+  font-size: 14px;
+}
+
+.phaseGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* Bottom cards */
+
+.bottomGrid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 20px;
+}
+
+.focusCard,
+.toolboxCard {
+  padding: 24px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.focusCard {
+  border-left: 4px solid var(--color-green);
+}
+
+.focusCard[data-phase="orange"] {
+  border-left-color: var(--color-orange);
+}
+
+.focusCard[data-phase="red"] {
+  border-left-color: var(--color-red);
+}
+
+.cardLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-secondary);
+}
+
+.focusCard h2,
+.toolboxCard h2 {
+  margin-bottom: 12px;
+  font-size: 1.6rem;
+}
+
+.signalList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 16px 0 20px;
+  padding-left: 20px;
+  color: var(--color-text-muted);
+}
+
+.helpButton {
+  margin-top: 20px;
+  background: var(--color-red);
+}
+
+/* Toolbox preview */
+
+.toolboxGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.toolboxItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background: #edf4ee;
+  color: #42645c;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Tablet */
+
+@media (max-width: 1100px) {
+  .bottomGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .heroContent {
+    padding-left: 25px;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1000px) {
+  .phaseGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .dashboard {
+    gap: 24px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: unset;
+  }
+
+  .heroContent {
+    padding: 25px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.3rem, 9vw, 3.2rem);
+  }
+
+  .hero p {
+    margin-top: 15px;
+    margin-bottom: 20px;
+    font-size: 15px;
+  }
+
+  .heroImage {
+    min-height: 170px;
+    background-position: 65% 45%;
+  }
+
+  .heroImage::after {
+    background: linear-gradient(
+      180deg,
+      var(--color-sage),
+      transparent 30%
+    );
+  }
+
+  .phaseGrid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .bottomGrid {
+    gap: 16px;
+  }
+
+  .focusCard,
+  .toolboxCard {
+    padding: 20px;
+  }
+
+  .toolboxItem {
+    font-size: 13px;
+  }
+}
