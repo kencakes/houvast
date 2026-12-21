@@ -1,7 +1,7 @@
 
 import { useState } from "react";
 import type { FormEvent } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 
 import {
   Sprout,
@@ -61,8 +61,26 @@ export default function Toolbox() {
     removeItem,
   } = useToolbox();
 
-  const [filter, setFilter] =
-    useState<ToolboxFilter>("all");
+  
+const [searchParams, setSearchParams] = useSearchParams();
+
+const categoryParam = searchParams.get("category");
+
+const filter: ToolboxFilter =
+  categoryParam === "favorites" ||
+  categoryEntries.some(([id]) => id === categoryParam)
+    ? (categoryParam as ToolboxFilter)
+    : "all";
+
+function setFilter(nextFilter: ToolboxFilter) {
+  setSearchParams(
+    nextFilter === "all"
+      ? {}
+      : { category: nextFilter },
+    { replace: true }
+  );
+}
+
 
   const [showForm, setShowForm] = useState(false);
   const [title, setTitle] = useState("");

@@ -12,6 +12,8 @@ import {
 } from "lucide-react";
 
 import PhaseCard from "../../components/phases/PhaseCard/PhaseCard";
+import SmallMoments from "../../components/toolbox/SmallMoments/SmallMoments";
+
 import { usePhasePlan } from "../../hooks/usePhasePlan";
 import type { PhaseId } from "../../types/phase";
 
@@ -25,7 +27,7 @@ const toolboxPreview = [
 ];
 
 export default function Dashboard() {
-    const { phases } = usePhasePlan();
+  const { phases } = usePhasePlan();
 
   const [selectedId, setSelectedId] =
     useState<PhaseId>("green");
@@ -57,7 +59,10 @@ export default function Dashboard() {
             te vragen als het lastig wordt.
           </p>
 
-          <Link to="/plan" className={styles.primaryButton}>
+          <Link
+            to="/plan"
+            className={styles.primaryButton}
+          >
             Bekijk mijn plan
           </Link>
         </div>
@@ -81,7 +86,10 @@ export default function Dashboard() {
             </p>
           </div>
 
-          <Link to="/plan" className={styles.textLink}>
+          <Link
+            to="/plan"
+            className={styles.textLink}
+          >
             Volledig plan
           </Link>
         </div>
@@ -101,6 +109,8 @@ export default function Dashboard() {
       {/* Signals and toolbox */}
 
       <div className={styles.bottomGrid}>
+        {/* Selected phase overview */}
+
         <section
           className={styles.focusCard}
           data-phase={selectedPhase.id}
@@ -132,11 +142,19 @@ export default function Dashboard() {
             <>
               <h2>Wat merk ik bij mezelf?</h2>
 
-              <ul className={styles.signalList}>
-                {selectedPhase.signals.map((signal) => (
-                  <li key={signal}>{signal}</li>
-                ))}
-              </ul>
+              {selectedPhase.signals.length > 0 ? (
+                <ul className={styles.signalList}>
+                  {selectedPhase.signals.map(
+                    (signal, index) => (
+                      <li key={`${signal}-${index}`}>
+                        {signal}
+                      </li>
+                    )
+                  )}
+                </ul>
+              ) : (
+                <p>Nog geen signalen toegevoegd.</p>
+              )}
 
               <Link
                 to={`/plan?fase=${selectedId}`}
@@ -147,6 +165,8 @@ export default function Dashboard() {
             </>
           )}
         </section>
+
+        {/* Toolbox preview */}
 
         <section className={styles.toolboxCard}>
           <span className={styles.cardLabel}>
@@ -177,11 +197,18 @@ export default function Dashboard() {
             })}
           </div>
 
-          <Link to="/toolbox" className={styles.textLink}>
+          <Link
+            to="/toolbox"
+            className={styles.textLink}
+          >
             Bekijk mijn toolbox
           </Link>
         </section>
       </div>
+
+      {/* Personal moments gallery */}
+
+      <SmallMoments />
     </div>
   );
 }
