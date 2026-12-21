@@ -6,6 +6,7 @@ import {
   Navigate,
 } from "react-router-dom";
 
+import Dashboard from "./pages/Dashboard/Dashboard";
 import AppLayout from "./components/layout/AppLayout/AppLayout";
 
 function App() {
@@ -13,10 +14,7 @@ function App() {
     <HashRouter>
       <Routes>
         <Route element={<AppLayout />}>
-          <Route
-            index
-            element={<h1>Mijn kompas.</h1>}
-          />
+          <Route index element={<Dashboard />} />
 
           <Route
             path="plan"
