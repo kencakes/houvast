@@ -6,10 +6,12 @@ import {
   MessageSquareText,
   HeartHandshake,
   Sparkles,
+  CalendarDays,
 } from "lucide-react";
 
 import { NavLink, Link, Outlet } from "react-router-dom";
 import styles from "./AppLayout.module.css";
+
 
 const navigation = [
   {
@@ -25,6 +27,12 @@ const navigation = [
     icon: ClipboardList,
   },
   {
+    label: "Mijn check-ins",
+    shortLabel: "Check-ins",
+    path: "/check-ins",
+    icon: CalendarDays,
+  },
+  {
     label: "Mijn toolbox",
     shortLabel: "Toolbox",
     path: "/toolbox",
@@ -37,6 +45,7 @@ const navigation = [
     icon: MessageSquareText,
   },
 ];
+
 
 function AppLayout() {
   return (

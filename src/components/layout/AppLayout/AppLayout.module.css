@@ -199,7 +199,7 @@
     z-index: 100;
 
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(6, minmax(0, 1fr));
 
     min-height: var(--mobile-nav-height);
     padding: 8px 4px;
