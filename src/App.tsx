@@ -6,12 +6,15 @@ import {
   Navigate,
 } from "react-router-dom";
 
+import AppLayout from "./components/layout/AppLayout/AppLayout";
+
 import Dashboard from "./pages/Dashboard/Dashboard";
 import SignalingPlan from "./pages/SignalingPlan/SignalingPlan";
 import Toolbox from "./pages/Toolbox/Toolbox";
-import AppLayout from "./components/layout/AppLayout/AppLayout";
+import CommunicationCards from "./pages/CommunicationCards/CommunicationCards";
+import Help from "./pages/Help/Help";
 
-function App() {
+export default function App() {
   return (
     <HashRouter>
       <Routes>
@@ -27,29 +30,15 @@ function App() {
             path="toolbox"
             element={<Toolbox />}
           />
-          
+
           <Route
             path="communication"
-            element={<h1>Communicatiekaartjes.</h1>}
+            element={<CommunicationCards />}
           />
 
           <Route
             path="help"
-            element={
-              <section>
-                <h1>Ik heb hulp nodig.</h1>
-                <p>
-                  Ik vind het moeilijk om te praten,
-                  maar ik heb nu hulp nodig.
-                  Kan je even bij me blijven?
-                </p>
-                <p>
-                  Als ik me niet veilig voel, vraag ik
-                  onmiddellijk hulp aan de verpleging
-                  of een hulpverlener.
-                </p>
-              </section>
-            }
+            element={<Help />}
           />
 
           <Route
@@ -61,5 +50,3 @@ function App() {
     </HashRouter>
   );
 }
-
-export default App;
