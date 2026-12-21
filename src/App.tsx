@@ -8,6 +8,7 @@ import {
 
 import Dashboard from "./pages/Dashboard/Dashboard";
 import SignalingPlan from "./pages/SignalingPlan/SignalingPlan";
+import Toolbox from "./pages/Toolbox/Toolbox";
 import AppLayout from "./components/layout/AppLayout/AppLayout";
 
 function App() {
@@ -24,9 +25,9 @@ function App() {
 
           <Route
             path="toolbox"
-            element={<h1>Mijn toolbox.</h1>}
+            element={<Toolbox />}
           />
-
+          
           <Route
             path="communication"
             element={<h1>Communicatiekaartjes.</h1>}
