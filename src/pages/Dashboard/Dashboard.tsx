@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 
 import PhaseCard from "../../components/phases/PhaseCard/PhaseCard";
-import { phases } from "../../data/phases";
+import { usePhasePlan } from "../../hooks/usePhasePlan";
 import type { PhaseId } from "../../types/phase";
 
 import styles from "./Dashboard.module.css";
@@ -25,6 +25,8 @@ const toolboxPreview = [
 ];
 
 export default function Dashboard() {
+    const { phases } = usePhasePlan();
+
   const [selectedId, setSelectedId] =
     useState<PhaseId>("green");
 

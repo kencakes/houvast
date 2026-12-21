@@ -7,6 +7,7 @@ import {
 } from "react-router-dom";
 
 import Dashboard from "./pages/Dashboard/Dashboard";
+import SignalingPlan from "./pages/SignalingPlan/SignalingPlan";
 import AppLayout from "./components/layout/AppLayout/AppLayout";
 
 function App() {
@@ -18,7 +19,7 @@ function App() {
 
           <Route
             path="plan"
-            element={<h1>Mijn signaleringsplan.</h1>}
+            element={<SignalingPlan />}
           />
 
           <Route

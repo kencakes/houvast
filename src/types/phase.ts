@@ -12,3 +12,10 @@ export interface Phase {
   unhelpfulActions: string[];
   unhelpfulSupportActions: string[];
 }
+
+export type PhaseField =
+  | "signals"
+  | "helpingActions"
+  | "supportActions"
+  | "unhelpfulActions"
+  | "unhelpfulSupportActions";
