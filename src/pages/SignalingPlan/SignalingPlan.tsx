@@ -14,9 +14,11 @@ import {
   RotateCcw,
   HeartHandshake,
   Printer,
+  FileHeart,
 } from "lucide-react";
 
 import PhaseCard from "../../components/phases/PhaseCard/PhaseCard";
+import PersonalSupport from "../../components/support/PersonalSupport/PersonalSupport";
 import { usePhasePlan } from "../../hooks/usePhasePlan";
 
 import type {
@@ -188,6 +190,14 @@ export default function SignalingPlan() {
               Afdrukken
             </Link>
 
+            <Link
+              to="/support/print"
+              className={styles.secondaryButton}
+            >
+              <FileHeart size={17} />
+              Hulpverlenersversie
+            </Link>
+
             <button
               onClick={startEditing}
               className={styles.secondaryButton}
@@ -337,6 +347,8 @@ export default function SignalingPlan() {
           {feedback}
         </p>
       )}
+
+      <PersonalSupport />
 
       {/* Privacy and reset */}
 

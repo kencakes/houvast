@@ -143,3 +143,31 @@
     width: 100%;
   }
 }
+
+/* Volledig scherm voor communicatiekaartjes */
+
+.dialog[open] {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 72px 16px 24px;
+  border-radius: 0;
+  background: var(--color-background);
+}
+
+.dialog .display {
+  width: 100%;
+  margin: auto;
+  box-shadow: var(--shadow-md);
+}
+
+.dialog .closeButton {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 10;
+}

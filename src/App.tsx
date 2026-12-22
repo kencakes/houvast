@@ -15,6 +15,7 @@ import CommunicationCards from "./pages/CommunicationCards/CommunicationCards";
 import Help from "./pages/Help/Help";
 import PrintPlan from "./pages/PrintPlan/PrintPlan";
 import CheckIns from "./pages/CheckIns/CheckIns";
+import SupportPrint from "./pages/SupportPrint/SupportPrint";
 
 export default function App() {
   return (
@@ -31,6 +32,11 @@ export default function App() {
           <Route
             path="plan/print"
             element={<PrintPlan />}
+          />
+
+          <Route
+            path="support/print"
+            element={<SupportPrint />}
           />
 
           <Route

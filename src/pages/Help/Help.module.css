@@ -1,0 +1,235 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Heading */
+
+.header h1 span {
+  color: var(--color-accent);
+}
+
+.header p {
+  margin-top: 12px;
+}
+
+/* Main help card */
+
+.helpCard {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: clamp(24px, 5vw, 40px);
+
+  background: var(--color-red-light);
+  border: 1px solid #e8c9c4;
+  border-radius: var(--radius-xl);
+}
+
+.cardIcon {
+  display: grid;
+  place-items: center;
+
+  width: 64px;
+  height: 64px;
+
+  background: rgba(255, 255, 255, 0.65);
+  color: var(--color-red);
+  border-radius: 20px;
+}
+
+.helpCard h2 {
+  font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+  line-height: 1.4;
+}
+
+.primaryButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  padding: 16px 24px;
+
+  border: none;
+  border-radius: var(--radius-md);
+
+  background: var(--color-primary);
+  color: white;
+
+  font-weight: 600;
+  min-height: 52px;
+}
+
+.primaryButton:hover {
+  background: var(--color-secondary);
+}
+
+.disclaimer {
+  font-size: 13px;
+  color: #763f39;
+}
+
+/* Crisis steps */
+
+.stepsCard {
+  padding: clamp(20px, 4vw, 32px);
+
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+}
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.stepIcon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+
+  width: 48px;
+  height: 48px;
+
+  border-radius: 15px;
+  background: var(--color-green-light);
+  color: var(--color-green);
+}
+
+.step h3 {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.step p {
+  margin-top: 5px;
+  font-size: 14px;
+}
+
+/* Emergency support */
+
+.emergencyCard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  padding: 24px;
+
+  background: var(--color-red-light);
+  border: 1px solid #e8c9c4;
+  border-radius: var(--radius-lg);
+}
+
+.emergencyCard h3 {
+  color: #763f39;
+}
+
+.emergencyCard p {
+  color: #763f39;
+  font-size: 14px;
+}
+
+.emergencyButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  min-height: 52px;
+  padding: 14px 20px;
+
+  border-radius: var(--radius-md);
+
+  background: #833d3a;
+  color: white;
+  font-weight: 600;
+}
+
+.emergencyButton:hover {
+  background: #6b2e2a;
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .page {
+    gap: 18px;
+  }
+
+  .header h1 {
+    font-size: 2.2rem;
+  }
+
+  .helpCard {
+    padding: 22px;
+  }
+
+  .stepsCard {
+    padding: 18px;
+  }
+
+  .step {
+    gap: 12px;
+  }
+
+  .stepIcon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+  }
+
+  .primaryButton {
+    width: 100%;
+  }
+}
+
+/* Offline emergency card */
+
+.offlineCard {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  padding: clamp(20px, 4vw, 28px);
+
+  background: var(--color-green-light);
+  border: 1px solid #c8dfd1;
+  border-radius: var(--radius-xl);
+}
+
+.offlineIcon {
+  display: grid;
+  place-items: center;
+
+  width: 50px;
+  height: 50px;
+
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--color-green);
+}
+
+.offlineCard p {
+  font-size: 14px;
+}
+
+.offlineLink {
+  color: var(--color-primary);
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+}
