@@ -6,6 +6,8 @@ import {
   List,
 } from "lucide-react";
 
+import { useTranslation } from "react-i18next";
+
 import {
   signalCategories,
 } from "../../../utils/signals";
@@ -39,6 +41,8 @@ export default function SignalCategories({
   isEditing,
   onChange,
 }: SignalCategoriesProps) {
+  const { t } = useTranslation();
+
   const visibleCategories =
     signalCategories.filter(
       ({ id }) =>
@@ -49,15 +53,33 @@ export default function SignalCategories({
   return (
     <section className={styles.section}>
       <header className={styles.header}>
-        <h2>Mijn signalen</h2>
+        <h2>
+          {t("plan.sections.signals.title")}
+        </h2>
 
-        <p>Hoe herken ik deze fase bij mezelf?</p>
+        <p>
+          {t("plan.sections.signals.description")}
+        </p>
       </header>
 
       <div className={styles.grid}>
         {visibleCategories.map((category) => {
           const Icon = icons[category.id];
           const signals = groups[category.id];
+
+          const title = t(
+            `signalCategories.${category.id}.title`,
+            {
+              defaultValue: category.title,
+            }
+          );
+
+          const description = t(
+            `signalCategories.${category.id}.description`,
+            {
+              defaultValue: category.description,
+            }
+          );
 
           return (
             <article
@@ -69,12 +91,12 @@ export default function SignalCategories({
                 <Icon size={25} strokeWidth={1.7} />
               </div>
 
-              <h3>{category.title}</h3>
-              <p>{category.description}</p>
+              <h3>{title}</h3>
+              <p>{description}</p>
 
               {isEditing ? (
                 <textarea
-                  aria-label={category.title}
+                  aria-label={title}
                   value={signals.join("\n")}
                   onChange={(event) =>
                     onChange(
@@ -82,7 +104,9 @@ export default function SignalCategories({
                       event.target.value
                     )
                   }
-                  placeholder="Schrijf één signaal per regel..."
+                  placeholder={t(
+                    "signalCategories.placeholder"
+                  )}
                   rows={5}
                   className={styles.textarea}
                 />
@@ -94,7 +118,7 @@ export default function SignalCategories({
                 </ul>
               ) : (
                 <p className={styles.empty}>
-                  Nog niet ingevuld.
+                  {t("plan.empty")}
                 </p>
               )}
             </article>

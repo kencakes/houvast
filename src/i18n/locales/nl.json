@@ -30,7 +30,7 @@
     "dutch": "Nederlands",
     "english": "Engels"
   },
-    "dashboard": {
+"dashboard": {
     "hero": {
         "label": "Mijn veilige plek",
         "titleFirst": "Even stilstaan",
@@ -76,5 +76,83 @@
         "title": "Meer ontregeld",
         "description": "Ik heb ondersteuning nodig."
     }
+    },
+    "plan": {
+        "title": "Mijn drie fases",
+        "description": "Leer mijn signalen herkennen en ontdek welke ondersteuning ik nodig heb.",
+        "print": "Afdrukken",
+        "supportVersion": "Hulpverlenersversie",
+        "edit": "Bewerk fase",
+        "editing": "Bewerken",
+        "save": "Wijzigingen opslaan",
+        "cancel": "Annuleren",
+        "reset": "Herstel voorbeeldplan",
+        "placeholder": "Schrijf één punt per regel...",
+        "empty": "Nog niet ingevuld.",
+        "privacy": "Je wijzigingen worden alleen opgeslagen in deze browser.",
+        "sections": {
+            "signals": {
+            "title": "Mijn signalen",
+            "description": "Hoe herken ik deze fase bij mezelf?"
+            },
+            "helpingActions": {
+            "title": "Helpende acties",
+            "description": "Wat kan ik zelf doen?"
+            },
+            "supportActions": {
+            "title": "Mijn omgeving",
+            "description": "Wat kunnen anderen voor mij doen?"
+            },
+            "unhelpfulActions": {
+            "title": "Niet-helpende acties",
+            "description": "Wat helpt mij juist niet?"
+            },
+            "unhelpfulSupportActions": {
+            "title": "Wat mijn omgeving beter niet doet",
+            "description": "Wat maakt het moeilijker voor mij?"
+            }
+        },
+        "support": {
+            "title": "Ik hoef dit niet alleen te doen.",
+            "description": "Als ik mij niet veilig voel, vraag ik nu hulp.",
+            "button": "Toon hulpkaartje"
+        },
+        "confirm": {
+            "unsaved": "Je hebt onopgeslagen wijzigingen. Wil je deze verlaten?",
+            "reset": "Wil je je persoonlijke wijzigingen in alle drie de fases verwijderen en het voorbeeldplan herstellen?"
+        },
+        "feedback": {
+            "saved": "Je wijzigingen zijn opgeslagen.",
+            "saveFailed": "Opslaan is niet gelukt. Je wijzigingen zijn nog niet bewaard.",
+            "resetSuccess": "Het voorbeeldplan is hersteld.",
+            "resetFailed": "Het herstellen is niet gelukt."
+        },
+        "groups": {
+            "helpful": "Wat helpt mij?",
+            "unhelpful": "Wat helpt mij niet?"
+        }
+    },
+    "signalCategories": {
+    "placeholder": "Schrijf één signaal per regel...",
+    "physical": {
+        "title": "Lichamelijk",
+        "description": "Wat merk ik in mijn lichaam?"
+    },
+    "emotions": {
+        "title": "Gevoelens",
+        "description": "Welke emoties ervaar ik?"
+    },
+    "thoughts": {
+        "title": "Gedachten",
+        "description": "Wat gaat er door mijn hoofd?"
+    },
+    "behavior": {
+        "title": "Gedrag",
+        "description": "Wat doe ik anders dan gewoonlijk?"
+    },
+    "other": {
+        "title": "Nog te verdelen",
+        "description": "Mijn eerder ingevulde signalen."
     }
+}
 }

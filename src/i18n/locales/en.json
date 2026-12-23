@@ -76,5 +76,83 @@
         "title": "In distress",
         "description": "I need support."
     }
+},
+"plan": {
+  "title": "My three phases",
+  "description": "Learn to recognise my warning signs and discover what support I need.",
+  "print": "Print",
+  "supportVersion": "Care team version",
+  "edit": "Edit phase",
+  "editing": "Editing",
+  "save": "Save changes",
+  "cancel": "Cancel",
+  "reset": "Restore default plan",
+  "placeholder": "Write one point per line...",
+  "empty": "Not filled in yet.",
+  "privacy": "Your changes are stored only in this browser.",
+  "sections": {
+    "signals": {
+      "title": "My warning signs",
+      "description": "How do I recognise this phase in myself?"
+    },
+    "helpingActions": {
+      "title": "Helpful actions",
+      "description": "What can I do to help myself?"
+    },
+    "supportActions": {
+      "title": "Support from others",
+      "description": "What can others do to support me?"
+    },
+    "unhelpfulActions": {
+      "title": "Unhelpful actions",
+      "description": "What does not help me?"
+    },
+    "unhelpfulSupportActions": {
+      "title": "What others should avoid",
+      "description": "What makes things more difficult for me?"
+    }
+  },
+  "support": {
+    "title": "I don't have to do this alone.",
+    "description": "If I don't feel safe, I will ask for help now.",
+    "button": "Show help card"
+  },
+  "confirm": {
+    "unsaved": "You have unsaved changes. Do you want to discard them?",
+    "reset": "Do you want to remove your personal changes across all three phases and restore the default plan?"
+  },
+  "feedback": {
+    "saved": "Your changes have been saved.",
+    "saveFailed": "Unable to save. Your changes have not been saved.",
+    "resetSuccess": "The default plan has been restored.",
+    "resetFailed": "Unable to restore the default plan."
+  },
+  "groups": {
+    "helpful": "What helps me?",
+    "unhelpful": "What doesn't help me?"
+}
+},
+"signalCategories": {
+  "placeholder": "Write one warning sign per line...",
+  "physical": {
+    "title": "Physical",
+    "description": "What am I noticing in my body?"
+  },
+  "emotions": {
+    "title": "Emotions",
+    "description": "What emotions am I experiencing?"
+  },
+  "thoughts": {
+    "title": "Thoughts",
+    "description": "What's going through my mind?"
+  },
+  "behavior": {
+    "title": "Behaviour",
+    "description": "What am I doing differently from usual?"
+  },
+  "other": {
+    "title": "Uncategorised",
+    "description": "My previously recorded warning signs."
+  }
 }
 }

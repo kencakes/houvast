@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 import {
   Sprout,
@@ -39,35 +40,38 @@ import styles from "./SignalingPlan.module.css";
 const sections = [
   {
     field: "helpingActions" as PhaseField,
-    title: "Helpende acties",
-    description: "Wat kan ik zelf doen?",
     icon: Sprout,
     tone: "helpful",
   },
   {
     field: "supportActions" as PhaseField,
-    title: "Mijn omgeving",
-    description: "Wat kunnen anderen voor mij doen?",
     icon: Users,
     tone: "helpful",
   },
   {
     field: "unhelpfulActions" as PhaseField,
-    title: "Niet-helpende acties",
-    description: "Wat helpt mij juist niet?",
     icon: CircleMinus,
     tone: "unhelpful",
   },
   {
     field: "unhelpfulSupportActions" as PhaseField,
-    title: "Wat mijn omgeving beter niet doet",
-    description: "Wat maakt het moeilijker voor mij?",
     icon: HandHeart,
     tone: "unhelpful",
   },
 ];
 
+const actionGroups = [
+  {
+    tone: "helpful",
+  },
+  {
+    tone: "unhelpful",
+  },
+];
+
 export default function SignalingPlan() {
+  const { t } = useTranslation();
+
   const { phases, savePhase, resetPlan } =
     usePhasePlan();
 
@@ -101,9 +105,7 @@ export default function SignalingPlan() {
 
     if (
       draft &&
-      !window.confirm(
-        "Je hebt onopgeslagen wijzigingen. Wil je deze verlaten?"
-      )
+      !window.confirm(t("plan.confirm.unsaved"))
     ) {
       return;
     }
@@ -197,14 +199,9 @@ export default function SignalingPlan() {
 
     if (savePhase(updatedPhase)) {
       setDraft(null);
-
-      setFeedback(
-        "Je wijzigingen zijn opgeslagen."
-      );
+      setFeedback("plan.feedback.saved");
     } else {
-      setFeedback(
-        "Opslaan is niet gelukt. Je wijzigingen zijn nog niet bewaard."
-      );
+      setFeedback("plan.feedback.saveFailed");
     }
   }
 
@@ -212,7 +209,7 @@ export default function SignalingPlan() {
 
   function handleReset() {
     const confirmed = window.confirm(
-      "Wil je je persoonlijke wijzigingen in alle drie de fases verwijderen en het voorbeeldplan herstellen?"
+      t("plan.confirm.reset")
     );
 
     if (!confirmed) return;
@@ -220,13 +217,9 @@ export default function SignalingPlan() {
     if (resetPlan()) {
       setDraft(null);
 
-      setFeedback(
-        "Het voorbeeldplan is hersteld."
-      );
+      setFeedback("plan.feedback.resetSuccess");
     } else {
-      setFeedback(
-        "Het herstellen is niet gelukt."
-      );
+      setFeedback("plan.feedback.resetFailed");
     }
   }
 
@@ -237,12 +230,12 @@ export default function SignalingPlan() {
       <header className={styles.header}>
         <div>
           <h1>
-            Mijn drie fases<span>.</span>
+            {t("plan.title")}
+            <span>.</span>
           </h1>
 
           <p>
-            Leer mijn signalen herkennen en ontdek
-            welke ondersteuning ik nodig heb.
+            {t("plan.description")}
           </p>
         </div>
 
@@ -253,7 +246,8 @@ export default function SignalingPlan() {
               className={styles.secondaryButton}
             >
               <Printer size={17} />
-              Afdrukken
+
+              {t("plan.print")}
             </Link>
 
             <Link
@@ -261,7 +255,8 @@ export default function SignalingPlan() {
               className={styles.secondaryButton}
             >
               <FileHeart size={17} />
-              Hulpverlenersversie
+
+              {t("plan.supportVersion")}
             </Link>
 
             <button
@@ -269,7 +264,8 @@ export default function SignalingPlan() {
               className={styles.secondaryButton}
             >
               <Pencil size={17} />
-              Bewerk fase
+
+              {t("plan.edit")}
             </button>
           </div>
         )}
@@ -296,11 +292,13 @@ export default function SignalingPlan() {
       >
         <span className={styles.phaseDot} />
 
-        <h2>{selectedPhase.title}</h2>
+        <h2>
+          {t(`phases.${selectedPhase.id}.title`)}
+        </h2>
 
         {isEditing && (
           <span className={styles.editingLabel}>
-            Bewerken
+            {t("plan.editing")}
           </span>
         )}
       </div>
@@ -313,12 +311,11 @@ export default function SignalingPlan() {
 
           <div>
             <strong>
-              Ik hoef dit niet alleen te doen.
+              {t("plan.support.title")}
             </strong>
 
             <p>
-              Als ik mij niet veilig voel,
-              vraag ik nu hulp.
+              {t("plan.support.description")}
             </p>
           </div>
 
@@ -326,7 +323,7 @@ export default function SignalingPlan() {
             to="/help"
             className={styles.supportButton}
           >
-            Toon hulpkaartje
+            {t("plan.support.button")}
           </Link>
         </div>
       )}
@@ -345,21 +342,14 @@ export default function SignalingPlan() {
 
       {/* Action cards */}
 
-      {[
-        {
-          title: "Wat helpt mij?",
-          tone: "helpful",
-        },
-        {
-          title: "Wat helpt mij niet?",
-          tone: "unhelpful",
-        },
-      ].map((group) => (
+      {actionGroups.map((group) => (
         <section
           key={group.tone}
           className={styles.actionSection}
         >
-          <h2>{group.title}</h2>
+          <h2>
+            {t(`plan.groups.${group.tone}`)}
+          </h2>
 
           <div
             className={`${styles.detailsGrid} ${styles.actionGrid}`}
@@ -371,6 +361,14 @@ export default function SignalingPlan() {
               .map((section) => {
                 const Icon = section.icon;
 
+                const sectionTitle = t(
+                  `plan.sections.${section.field}.title`
+                );
+
+                const sectionDescription = t(
+                  `plan.sections.${section.field}.description`
+                );
+
                 return (
                   <article
                     key={section.field}
@@ -381,13 +379,13 @@ export default function SignalingPlan() {
                       <Icon size={24} strokeWidth={1.7} />
                     </div>
 
-                    <h3>{section.title}</h3>
+                    <h3>{sectionTitle}</h3>
 
-                    <p>{section.description}</p>
+                    <p>{sectionDescription}</p>
 
                     {isEditing && draft ? (
                       <textarea
-                        aria-label={section.title}
+                        aria-label={sectionTitle}
                         value={draft[section.field].join("\n")}
                         onChange={(event) =>
                           updateField(
@@ -395,7 +393,7 @@ export default function SignalingPlan() {
                             event.target.value
                           )
                         }
-                        placeholder="Schrijf één punt per regel..."
+                        placeholder={t("plan.placeholder")}
                         rows={6}
                         className={styles.textarea}
                       />
@@ -414,7 +412,7 @@ export default function SignalingPlan() {
                       </ul>
                     ) : (
                       <p className={styles.emptyState}>
-                        Nog niet ingevuld.
+                        {t("plan.empty")}
                       </p>
                     )}
                   </article>
@@ -433,7 +431,8 @@ export default function SignalingPlan() {
             className={styles.primaryButton}
           >
             <Save size={18} />
-            Wijzigingen opslaan
+
+            {t("plan.save")}
           </button>
 
           <button
@@ -441,7 +440,8 @@ export default function SignalingPlan() {
             className={styles.secondaryButton}
           >
             <X size={18} />
-            Annuleren
+
+            {t("plan.cancel")}
           </button>
         </div>
       )}
@@ -453,7 +453,7 @@ export default function SignalingPlan() {
           className={styles.feedback}
           role="status"
         >
-          {feedback}
+          {t(feedback)}
         </p>
       )}
 
@@ -465,8 +465,7 @@ export default function SignalingPlan() {
 
       <footer className={styles.privacyFooter}>
         <p>
-          Je wijzigingen worden alleen opgeslagen
-          in deze browser.
+          {t("plan.privacy")}
         </p>
 
         <button
@@ -474,7 +473,8 @@ export default function SignalingPlan() {
           onClick={handleReset}
         >
           <RotateCcw size={15} />
-          Herstel voorbeeldplan
+
+          {t("plan.reset")}
         </button>
       </footer>
     </div>
