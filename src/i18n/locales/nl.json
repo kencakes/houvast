@@ -1,0 +1,31 @@
+{
+  "app": {
+    "name": "Houvast",
+    "subtitle": "Mijn signaleringsplan"
+  },
+  "navigation": {
+    "dashboard": "Mijn kompas",
+    "plan": "Mijn plan",
+    "checkIns": "Check-ins",
+    "toolbox": "Mijn toolbox",
+    "communication": "Communicatiekaartjes",
+    "help": "Ik heb hulp nodig"
+  },
+  "navigationShort": {
+    "dashboard": "Kompas",
+    "plan": "Plan",
+    "checkIns": "Check-ins",
+    "toolbox": "Toolbox",
+    "communication": "Kaartjes",
+    "help": "Hulp"
+  },
+  "sidebar": {
+    "title": "Op mijn eigen tempo.",
+    "description": "Mijn plan mag met mij meegroeien."
+  },
+  "language": {
+    "label": "Taal",
+    "dutch": "Nederlands",
+    "english": "Engels"
+  }
+}

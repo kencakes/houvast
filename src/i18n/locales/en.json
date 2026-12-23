@@ -1,0 +1,31 @@
+{
+  "app": {
+    "name": "Houvast",
+    "subtitle": "My personal safety plan"
+  },
+  "navigation": {
+    "dashboard": "My compass",
+    "plan": "My plan",
+    "checkIns": "Check-ins",
+    "toolbox": "My toolbox",
+    "communication": "Communication cards",
+    "help": "I need help"
+  },
+  "navigationShort": {
+    "dashboard": "Compass",
+    "plan": "Plan",
+    "checkIns": "Check-ins",
+    "toolbox": "Toolbox",
+    "communication": "Cards",
+    "help": "Help"
+  },
+  "sidebar": {
+    "title": "At my own pace.",
+    "description": "My plan can grow with me."
+  },
+  "language": {
+    "label": "Language",
+    "dutch": "Dutch",
+    "english": "English"
+  }
+}

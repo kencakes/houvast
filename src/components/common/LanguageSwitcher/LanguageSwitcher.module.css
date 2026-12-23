@@ -1,0 +1,90 @@
+.switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+}
+
+.icon {
+  flex-shrink: 0;
+}
+
+.options {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+
+  padding: 4px;
+  border: 1px solid var(--switcher-border);
+  border-radius: 999px;
+  background: var(--switcher-background);
+}
+
+.option {
+  border: none;
+  background: transparent;
+  color: var(--switcher-text);
+
+  min-width: 40px;
+  min-height: 36px;
+  padding: 7px 10px;
+
+  border-radius: 999px;
+
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+
+  cursor: pointer;
+
+  transition:
+    background 180ms ease,
+    color 180ms ease;
+}
+
+.option:hover {
+  background: var(--switcher-hover);
+}
+
+.option.active {
+  background: var(--switcher-active-background);
+  color: var(--switcher-active-text);
+}
+
+.option:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* Light background */
+
+.light {
+  color: #52716e;
+
+  --switcher-border: #dce5df;
+  --switcher-background: #eef2ed;
+  --switcher-text: #52716e;
+  --switcher-hover: #dfe9e2;
+  --switcher-active-background: #153f43;
+  --switcher-active-text: #ffffff;
+}
+
+/* Dark background */
+
+.dark {
+  color: #b4d7cb;
+
+  --switcher-border: rgba(255, 255, 255, 0.12);
+  --switcher-background: rgba(255, 255, 255, 0.06);
+  --switcher-text: #c4d9d5;
+  --switcher-hover: rgba(255, 255, 255, 0.1);
+  --switcher-active-background: #b4d7cb;
+  --switcher-active-text: #153f43;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .option {
+    transition: none;
+  }
+}

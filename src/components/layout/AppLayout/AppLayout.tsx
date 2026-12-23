@@ -11,6 +11,7 @@ import {
 
 import { NavLink, Link, Outlet } from "react-router-dom";
 import styles from "./AppLayout.module.css";
+import LanguageSwitcher from "../../common/LanguageSwitcher/LanguageSwitcher";
 
 
 const navigation = [
@@ -113,9 +114,15 @@ function AppLayout() {
           <Link to="/" className={styles.brandName}>
             houvast<span>.</span>
           </Link>
+
+          <LanguageSwitcher variant="light" />
         </header>
 
         <div className={styles.content}>
+          <div className={styles.desktopToolbar}>
+            <LanguageSwitcher variant="light" />
+          </div>
+
           <Outlet />
         </div>
       </main>
