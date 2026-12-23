@@ -119,12 +119,12 @@
   },
   "confirm": {
     "unsaved": "You have unsaved changes. Do you want to discard them?",
-    "reset": "Do you want to remove your personal changes across all three phases and restore the default plan?"
+    "reset": "Do you want to remove your saved English changes and return to the translated Dutch plan? Your Dutch changes will be kept."
   },
   "feedback": {
     "saved": "Your changes have been saved.",
     "saveFailed": "Unable to save. Your changes have not been saved.",
-    "resetSuccess": "The default plan has been restored.",
+    "resetSuccess": "The English changes have been removed.",
     "resetFailed": "Unable to restore the default plan."
   },
   "groups": {
@@ -154,5 +154,40 @@
     "title": "Uncategorised",
     "description": "My previously recorded warning signs."
   }
+},
+"personalSupport": {
+  "title": "My boundaries and needs",
+  "description": "What I would like others to know about me.",
+  "fields": {
+    "boundaries": {
+      "title": "My boundaries",
+      "placeholder": "What should others respect?"
+    },
+    "triggers": {
+      "title": "What can trigger distress",
+      "placeholder": "What situations can make me feel distressed?"
+    },
+    "needs": {
+      "title": "What I need",
+      "placeholder": "What helps me when speaking becomes difficult?"
+    },
+    "avoid": {
+      "title": "What others should avoid",
+      "placeholder": "What responses make things more difficult?"
+    }
+  },
+  "actions": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "show": "Show my needs",
+    "fillIn": "Add my needs"
+  },
+  "feedback": {
+    "saved": "Your information has been saved.",
+    "saveFailed": "Unable to save."
+  },
+  "messageTitle": "What I need",
+  "empty": "Not filled in yet."
 }
 }

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 import {
   Shield,
@@ -29,34 +30,18 @@ interface PersonalSupportProps {
 
 const fields: {
   key: keyof PersonalSupportData;
-  title: string;
-  placeholder: string;
 }[] = [
-  {
-    key: "boundaries",
-    title: "Mijn grenzen",
-    placeholder: "Wat moeten anderen respecteren?",
-  },
-  {
-    key: "triggers",
-    title: "Wat spanning kan veroorzaken",
-    placeholder: "Welke situaties kunnen mij ontregelen?",
-  },
-  {
-    key: "needs",
-    title: "Wat ik nodig heb",
-    placeholder: "Wat helpt wanneer praten moeilijk wordt?",
-  },
-  {
-    key: "avoid",
-    title: "Wat anderen beter niet doen",
-    placeholder: "Welke reacties maken het moeilijker?",
-  },
+  { key: "boundaries" },
+  { key: "triggers" },
+  { key: "needs" },
+  { key: "avoid" },
 ];
 
 export default function PersonalSupport({
   quickMode = false,
 }: PersonalSupportProps) {
+  const { t } = useTranslation();
+
   const { support, saveSupport } =
     usePersonalSupport();
 
@@ -71,73 +56,98 @@ export default function PersonalSupport({
     ({ key }) => support[key].trim().length > 0
   );
 
+  /* Create communication card message */
+
   const message = fields
     .filter(({ key }) => support[key].trim())
-    .map(
-      ({ key, title }) =>
-        `${title}:\n${support[key]}`
-    )
+    .map(({ key }) => {
+      const title = t(
+        `personalSupport.fields.${key}.title`
+      );
+
+      return `${title}:\n${support[key]}`;
+    })
     .join("\n\n");
+
+  /* Save personal support information */
 
   function handleSave() {
     if (!draft) return;
 
     if (saveSupport(draft)) {
       setDraft(null);
-      setFeedback("Je gegevens zijn opgeslagen.");
+      setFeedback("personalSupport.feedback.saved");
     } else {
-      setFeedback("Opslaan is niet gelukt.");
+      setFeedback("personalSupport.feedback.saveFailed");
     }
   }
 
   return (
     <section className={styles.card}>
+      {/* Header */}
+
       <header className={styles.header}>
         <div className={styles.icon}>
           <Shield size={24} />
         </div>
 
         <div>
-          <h2>Mijn grenzen en behoeften.</h2>
+          <h2>
+            {t("personalSupport.title")}.
+          </h2>
 
           <p>
-            Wat anderen over mij mogen weten.
+            {t("personalSupport.description")}
           </p>
         </div>
       </header>
 
+      {/* Personal support fields */}
+
       {!quickMode && (
         <div className={styles.fields}>
-          {fields.map((field) => (
-            <article
-              key={field.key}
-              className={styles.field}
-            >
-              <h3>{field.title}</h3>
+          {fields.map((field) => {
+            const title = t(
+              `personalSupport.fields.${field.key}.title`
+            );
 
-              {draft ? (
-                <textarea
-                  aria-label={field.title}
-                  value={draft[field.key]}
-                  placeholder={field.placeholder}
-                  rows={4}
-                  onChange={(event) =>
-                    setDraft({
-                      ...draft,
-                      [field.key]: event.target.value,
-                    })
-                  }
-                />
-              ) : (
-                <p className={styles.text}>
-                  {support[field.key].trim() ||
-                    "Nog niet ingevuld."}
-                </p>
-              )}
-            </article>
-          ))}
+            const placeholder = t(
+              `personalSupport.fields.${field.key}.placeholder`
+            );
+
+            return (
+              <article
+                key={field.key}
+                className={styles.field}
+              >
+                <h3>{title}</h3>
+
+                {draft ? (
+                  <textarea
+                    aria-label={title}
+                    value={draft[field.key]}
+                    placeholder={placeholder}
+                    rows={4}
+                    onChange={(event) =>
+                      setDraft({
+                        ...draft,
+                        [field.key]: event.target.value,
+                      })
+                    }
+                  />
+                ) : (
+                  <p className={styles.text}>
+                    {support[field.key].trim() ||
+                      t("personalSupport.empty")}
+                  </p>
+                )}
+              </article>
+            );
+          })}
         </div>
       )}
+
+      {/* Editing actions */}
 
       {draft ? (
         <div className={styles.actions}>
@@ -146,7 +156,8 @@ export default function PersonalSupport({
             onClick={handleSave}
           >
             <Save size={18} />
-            Opslaan
+
+            {t("personalSupport.actions.save")}
           </button>
 
           <button
@@ -154,11 +165,14 @@ export default function PersonalSupport({
             onClick={() => setDraft(null)}
           >
             <X size={18} />
-            Annuleren
+
+            {t("personalSupport.actions.cancel")}
           </button>
         </div>
       ) : (
         <div className={styles.actions}>
+          {/* Edit button */}
+
           {!quickMode && (
             <button
               className={styles.secondaryButton}
@@ -168,9 +182,12 @@ export default function PersonalSupport({
               }}
             >
               <Pencil size={18} />
-              Bewerken
+
+              {t("personalSupport.actions.edit")}
             </button>
           )}
+
+          {/* Show communication card */}
 
           {hasContent && (
             <button
@@ -178,32 +195,42 @@ export default function PersonalSupport({
               onClick={() => setShowCard(true)}
             >
               <Maximize size={18} />
-              Toon mijn behoeften
+
+              {t("personalSupport.actions.show")}
             </button>
           )}
+
+          {/* Empty quick mode */}
 
           {quickMode && !hasContent && (
             <Link
               to="/plan"
               className={styles.secondaryButton}
             >
-              Mijn behoeften invullen
+              {t("personalSupport.actions.fillIn")}
             </Link>
           )}
         </div>
       )}
 
+      {/* Feedback */}
+
       {feedback && (
-        <p role="status" className={styles.feedback}>
-          {feedback}
+        <p
+          role="status"
+          className={styles.feedback}
+        >
+          {t(feedback)}
         </p>
       )}
+
+      {/* Communication card */}
 
       {showCard && (
         <MessageDialog
           card={{
             id: "personal-support",
-            title: "Wat ik nodig heb",
+            title: t("personalSupport.messageTitle"),
             message,
             tone: "boundaries",
           }}

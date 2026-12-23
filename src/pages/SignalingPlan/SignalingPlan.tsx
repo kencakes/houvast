@@ -72,14 +72,21 @@ const actionGroups = [
 export default function SignalingPlan() {
   const { t } = useTranslation();
 
-  const { phases, savePhase, resetPlan } =
-    usePhasePlan();
+  const {
+    phases,
+    language,
+    savePhase,
+    resetPlan,
+  } = usePhasePlan();
 
   const [searchParams, setSearchParams] =
     useSearchParams();
 
   const [draft, setDraft] =
     useState<Phase | null>(null);
+
+  const [draftLanguage, setDraftLanguage] =
+    useState<"nl" | "en" | null>(null);
 
   const [feedback, setFeedback] = useState("");
 
@@ -96,7 +103,11 @@ export default function SignalingPlan() {
     phases.find((phase) => phase.id === selectedId) ??
     phases[0];
 
-  const isEditing = draft?.id === selectedId;
+  /* Editing state */
+
+  const isEditing =
+    draft?.id === selectedId &&
+    draftLanguage === language;
 
   /* Select a phase */
 
@@ -111,6 +122,7 @@ export default function SignalingPlan() {
     }
 
     setDraft(null);
+    setDraftLanguage(null);
     setFeedback("");
 
     setSearchParams(
@@ -119,9 +131,19 @@ export default function SignalingPlan() {
     );
   }
 
-  /* Editing */
+  /* Start editing */
 
   function startEditing() {
+    if (
+      draft &&
+      draftLanguage !== language &&
+      !window.confirm(t("plan.confirm.unsaved"))
+    ) {
+      return;
+    }
+
+    setDraftLanguage(language);
+
     setDraft({
       ...selectedPhase,
       signalGroups: getSignalGroups(selectedPhase),
@@ -130,8 +152,11 @@ export default function SignalingPlan() {
     setFeedback("");
   }
 
+  /* Cancel editing */
+
   function cancelEditing() {
     setDraft(null);
+    setDraftLanguage(null);
     setFeedback("");
   }
 
@@ -174,7 +199,7 @@ export default function SignalingPlan() {
   /* Save phase */
 
   function handleSave() {
-    if (!draft || draft.id !== selectedId) return;
+    if (!draft || !isEditing) return;
 
     const updatedPhase = { ...draft };
 
@@ -199,13 +224,14 @@ export default function SignalingPlan() {
 
     if (savePhase(updatedPhase)) {
       setDraft(null);
+      setDraftLanguage(null);
       setFeedback("plan.feedback.saved");
     } else {
       setFeedback("plan.feedback.saveFailed");
     }
   }
 
-  /* Reset phase plan */
+  /* Reset current language */
 
   function handleReset() {
     const confirmed = window.confirm(
@@ -215,7 +241,10 @@ export default function SignalingPlan() {
     if (!confirmed) return;
 
     if (resetPlan()) {
-      setDraft(null);
+      if (draftLanguage === language) {
+        setDraft(null);
+        setDraftLanguage(null);
+      }
 
       setFeedback("plan.feedback.resetSuccess");
     } else {
@@ -376,7 +405,10 @@ export default function SignalingPlan() {
                     data-tone={section.tone}
                   >
                     <div className={styles.cardIcon}>
-                      <Icon size={24} strokeWidth={1.7} />
+                      <Icon
+                        size={24}
+                        strokeWidth={1.7}
+                      />
                     </div>
 
                     <h3>{sectionTitle}</h3>
@@ -386,29 +418,34 @@ export default function SignalingPlan() {
                     {isEditing && draft ? (
                       <textarea
                         aria-label={sectionTitle}
-                        value={draft[section.field].join("\n")}
+                        value={draft[
+                          section.field
+                        ].join("\n")}
                         onChange={(event) =>
                           updateField(
                             section.field,
                             event.target.value
                           )
                         }
-                        placeholder={t("plan.placeholder")}
+                        placeholder={t(
+                          "plan.placeholder"
+                        )}
                         rows={6}
                         className={styles.textarea}
                       />
-                    ) : selectedPhase[section.field].length >
-                      0 ? (
+                    ) : selectedPhase[
+                        section.field
+                      ].length > 0 ? (
                       <ul className={styles.itemList}>
-                        {selectedPhase[section.field].map(
-                          (item, index) => (
-                            <li
-                              key={`${section.field}-${index}`}
-                            >
-                              {item}
-                            </li>
-                          )
-                        )}
+                        {selectedPhase[
+                          section.field
+                        ].map((item, index) => (
+                          <li
+                            key={`${section.field}-${index}`}
+                          >
+                            {item}
+                          </li>
+                        ))}
                       </ul>
                     ) : (
                       <p className={styles.emptyState}>

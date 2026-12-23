@@ -119,7 +119,7 @@
         },
         "confirm": {
             "unsaved": "Je hebt onopgeslagen wijzigingen. Wil je deze verlaten?",
-            "reset": "Wil je je persoonlijke wijzigingen in alle drie de fases verwijderen en het voorbeeldplan herstellen?"
+            "reset": "Wil je je Nederlandse wijzigingen in alle drie de fases verwijderen? Je Engelse wijzigingen blijven behouden."
         },
         "feedback": {
             "saved": "Je wijzigingen zijn opgeslagen.",
@@ -154,5 +154,40 @@
         "title": "Nog te verdelen",
         "description": "Mijn eerder ingevulde signalen."
     }
+},
+"personalSupport": {
+  "title": "Mijn grenzen en behoeften",
+  "description": "Wat anderen over mij mogen weten.",
+  "fields": {
+    "boundaries": {
+      "title": "Mijn grenzen",
+      "placeholder": "Wat moeten anderen respecteren?"
+    },
+    "triggers": {
+      "title": "Wat spanning kan veroorzaken",
+      "placeholder": "Welke situaties kunnen mij ontregelen?"
+    },
+    "needs": {
+      "title": "Wat ik nodig heb",
+      "placeholder": "Wat helpt wanneer praten moeilijk wordt?"
+    },
+    "avoid": {
+      "title": "Wat anderen beter niet doen",
+      "placeholder": "Welke reacties maken het moeilijker?"
+    }
+  },
+  "actions": {
+    "save": "Opslaan",
+    "cancel": "Annuleren",
+    "edit": "Bewerken",
+    "show": "Toon mijn behoeften",
+    "fillIn": "Mijn behoeften invullen"
+  },
+  "feedback": {
+    "saved": "Je gegevens zijn opgeslagen.",
+    "saveFailed": "Opslaan is niet gelukt."
+  },
+  "messageTitle": "Wat ik nodig heb",
+  "empty": "Nog niet ingevuld."
 }
 }
