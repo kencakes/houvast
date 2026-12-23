@@ -341,5 +341,87 @@
       "description": "Taking a moment to appreciate something small that brings me joy."
     }
   }
+},
+"communication": {
+  "title": "When speaking is difficult",
+  "description": "Sometimes it's easier to show what I need.",
+  "newCard": "New card",
+  "tones": {
+    "urgent": "Need help",
+    "calm": "Communication",
+    "overwhelmed": "Overwhelmed",
+    "connection": "Connection",
+    "boundaries": "Boundaries"
+  },
+  "form": {
+    "heading": "My communication card",
+    "title": "Title",
+    "titlePlaceholder": "What would I like to communicate?",
+    "message": "My message",
+    "messagePlaceholder": "Write what you would like to say...",
+    "category": "Category",
+    "save": "Save card",
+    "cancel": "Cancel"
+  },
+  "actions": {
+    "show": "Show card",
+    "edit": "Edit",
+    "delete": "Delete",
+    "editLabel": "Edit {{title}}",
+    "deleteLabel": "Delete {{title}}"
+  },
+  "confirm": {
+    "delete": "Do you want to delete this card?"
+  },
+  "feedback": {
+    "saved": "Your card has been saved.",
+    "saveFailed": "Unable to save your card.",
+    "deleted": "Your card has been deleted.",
+    "deleteFailed": "Unable to delete your card."
+  },
+  "display": {
+    "label": "Communication card",
+    "close": "Close card",
+    "copy": "Copy text",
+    "copied": "Copied",
+    "copySuccess": "Text copied.",
+    "copyFailed": "Unable to copy the text. You can select the text or show the card.",
+    "disclaimer": "This card is not sent automatically. You can show it directly to someone.",
+    "urgentNote": "If I don't feel safe, I will immediately ask someone to stay with me and seek professional help."
+  },
+  "cards": {
+    "urgent-help": {
+      "title": "I need help",
+      "message": "I don't feel safe with myself right now. I find it difficult to talk about this, but I need help now. Could you stay with me?"
+    },
+    "cannot-speak": {
+      "title": "I can't find the words",
+      "message": "I would like to tell you something, but I can't get the words out. Can I write it down or show you instead?"
+    },
+    "overwhelmed": {
+      "title": "It's all too much",
+      "message": "I feel overwhelmed. Could you stay with me calmly for a moment and avoid asking me too many questions at once?"
+    },
+    "stay-with-me": {
+      "title": "Just stay with me",
+      "message": "I don't need solutions right now. It would help me if you could just stay with me for a while."
+    },
+    "space": {
+      "title": "I need some space",
+      "message": "I feel tense and need a quiet moment. Could you respect my personal space and ask before touching me?"
+    },
+    "listen": {
+      "title": "Please listen to me",
+      "message": "I would like to tell you how I'm feeling. I don't need immediate advice or solutions. I would just like to feel heard."
+    },
+    "need-time": {
+      "title": "Please give me some time",
+      "message": "I'm trying to put my thoughts into words. Could you give me some time without putting pressure on me?"
+    },
+    "check-on-me": {
+      "title": "Could you check on me?",
+      "message": "I find it difficult to ask for help myself. It would help me if you could come and check on me."
+    }
+  }
 }
 }

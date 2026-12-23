@@ -1,6 +1,6 @@
-
 import { useState } from "react";
 import type { FormEvent } from "react";
+import { useTranslation } from "react-i18next";
 
 import {
   HeartHandshake,
@@ -14,9 +14,14 @@ import {
 } from "lucide-react";
 
 import { tones } from "../../data/communication";
-import { useCommunicationCards } from "../../hooks/useCommunicationCards";
 
-import { MessageDialog } from "../../components/communication/MessageDisplay/MessageDisplay";
+import {
+  useCommunicationCards,
+} from "../../hooks/useCommunicationCards";
+
+import {
+  MessageDialog,
+} from "../../components/communication/MessageDisplay/MessageDisplay";
 
 import type {
   CommunicationCard,
@@ -34,6 +39,8 @@ const toneIcons = {
 };
 
 export default function CommunicationCards() {
+  const { t } = useTranslation();
+
   const { cards, saveCard, deleteCard } =
     useCommunicationCards();
 
@@ -44,6 +51,8 @@ export default function CommunicationCards() {
     useState<CommunicationCard | null>(null);
 
   const [feedback, setFeedback] = useState("");
+
+  /* Create card */
 
   function createCard() {
     setFeedback("");
@@ -57,7 +66,11 @@ export default function CommunicationCards() {
     });
   }
 
-  function handleSave(event: FormEvent<HTMLFormElement>) {
+  /* Save card */
+
+  function handleSave(
+    event: FormEvent<HTMLFormElement>
+  ) {
     event.preventDefault();
 
     if (!draft) return;
@@ -69,21 +82,25 @@ export default function CommunicationCards() {
 
     if (saveCard({ ...draft, title, message })) {
       setDraft(null);
-      setFeedback("Je kaartje is opgeslagen.");
+      setFeedback("communication.feedback.saved");
     } else {
-      setFeedback("Het opslaan is niet gelukt.");
+      setFeedback("communication.feedback.saveFailed");
     }
   }
 
+  /* Delete card */
+
   function handleDelete(id: string) {
-    if (!window.confirm("Wil je dit kaartje verwijderen?")) {
+    if (
+      !window.confirm(t("communication.confirm.delete"))
+    ) {
       return;
     }
 
     if (deleteCard(id)) {
-      setFeedback("Je kaartje is verwijderd.");
+      setFeedback("communication.feedback.deleted");
     } else {
-      setFeedback("Het verwijderen is niet gelukt.");
+      setFeedback("communication.feedback.deleteFailed");
     }
   }
 
@@ -93,11 +110,13 @@ export default function CommunicationCards() {
 
       <header className={styles.header}>
         <div>
-          <h1>Als praten moeilijk is<span>.</span></h1>
+          <h1>
+            {t("communication.title")}
+            <span>.</span>
+          </h1>
 
           <p>
-            Soms is het makkelijker om te laten zien
-            wat ik nodig heb.
+            {t("communication.description")}
           </p>
         </div>
 
@@ -107,7 +126,8 @@ export default function CommunicationCards() {
           disabled={draft !== null}
         >
           <Plus size={19} />
-          Nieuw kaartje
+
+          {t("communication.newCard")}
         </button>
       </header>
 
@@ -118,10 +138,15 @@ export default function CommunicationCards() {
           className={styles.form}
           onSubmit={handleSave}
         >
-          <h2>Mijn communicatiekaartje</h2>
+          <h2>
+            {t("communication.form.heading")}
+          </h2>
+
+          {/* Title */}
 
           <label>
-            Titel
+            {t("communication.form.title")}
+
             <input
               value={draft.title}
               onChange={(event) =>
@@ -130,14 +155,19 @@ export default function CommunicationCards() {
                   title: event.target.value,
                 })
               }
-              placeholder="Wat wil ik duidelijk maken?"
+              placeholder={t(
+                "communication.form.titlePlaceholder"
+              )}
               maxLength={100}
               required
             />
           </label>
 
+          {/* Message */}
+
           <label>
-            Mijn boodschap
+            {t("communication.form.message")}
+
             <textarea
               value={draft.message}
               onChange={(event) =>
@@ -148,13 +178,18 @@ export default function CommunicationCards() {
               }
               rows={5}
               maxLength={600}
-              placeholder="Schrijf hier wat je wil zeggen..."
+              placeholder={t(
+                "communication.form.messagePlaceholder"
+              )}
               required
             />
           </label>
 
+          {/* Category */}
+
           <label>
-            Categorie
+            {t("communication.form.category")}
+
             <select
               value={draft.tone}
               onChange={(event) =>
@@ -164,20 +199,22 @@ export default function CommunicationCards() {
                 })
               }
             >
-              {Object.entries(tones).map(([id, label]) => (
+              {Object.keys(tones).map((id) => (
                 <option key={id} value={id}>
-                  {label}
+                  {t(`communication.tones.${id}`)}
                 </option>
               ))}
             </select>
           </label>
+
+          {/* Form controls */}
 
           <div className={styles.actions}>
             <button
               type="submit"
               className={styles.primaryButton}
             >
-              Kaartje opslaan
+              {t("communication.form.save")}
             </button>
 
             <button
@@ -185,7 +222,7 @@ export default function CommunicationCards() {
               className={styles.secondaryButton}
               onClick={() => setDraft(null)}
             >
-              Annuleren
+              {t("communication.form.cancel")}
             </button>
           </div>
         </form>
@@ -208,7 +245,7 @@ export default function CommunicationCards() {
               </div>
 
               <span className={styles.category}>
-                {tones[card.tone]}
+                {t(`communication.tones.${card.tone}`)}
               </span>
 
               <h3>{card.title}</h3>
@@ -218,8 +255,10 @@ export default function CommunicationCards() {
                 className={styles.showButton}
                 onClick={() => setActiveCard(card)}
               >
-                Toon kaartje
+                {t("communication.actions.show")}
               </button>
+
+              {/* Custom card actions */}
 
               {card.custom && (
                 <div className={styles.cardActions}>
@@ -227,25 +266,40 @@ export default function CommunicationCards() {
                     onClick={() => {
                       setFeedback("");
                       setDraft({ ...card });
+
                       window.scrollTo({
                         top: 0,
                         behavior: "smooth",
                       });
                     }}
                     disabled={draft !== null}
-                    aria-label={`Bewerk ${card.title}`}
+                    aria-label={t(
+                      "communication.actions.editLabel",
+                      {
+                        title: card.title,
+                      }
+                    )}
                   >
                     <Pencil size={16} />
-                    Bewerken
+
+                    {t("communication.actions.edit")}
                   </button>
 
                   <button
-                    onClick={() => handleDelete(card.id)}
+                    onClick={() =>
+                      handleDelete(card.id)
+                    }
                     disabled={draft !== null}
-                    aria-label={`Verwijder ${card.title}`}
+                    aria-label={t(
+                      "communication.actions.deleteLabel",
+                      {
+                        title: card.title,
+                      }
+                    )}
                   >
                     <Trash2 size={16} />
-                    Verwijderen
+
+                    {t("communication.actions.delete")}
                   </button>
                 </div>
               )}
@@ -254,11 +308,18 @@ export default function CommunicationCards() {
         })}
       </section>
 
+      {/* Feedback */}
+
       {feedback && (
-        <p className={styles.feedback} role="status">
-          {feedback}
+        <p
+          className={styles.feedback}
+          role="status"
+        >
+          {t(feedback)}
         </p>
       )}
+
+      {/* Full-screen communication card */}
 
       {activeCard && (
         <MessageDialog
