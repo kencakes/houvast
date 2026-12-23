@@ -1,9 +1,8 @@
-
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 import {
-  Activity,
   Sprout,
   Users,
   CircleMinus,
@@ -18,61 +17,80 @@ import {
 } from "lucide-react";
 
 import PhaseCard from "../../components/phases/PhaseCard/PhaseCard";
+import SignalCategories from "../../components/phases/SignalCategories/SignalCategories";
 import PersonalSupport from "../../components/support/PersonalSupport/PersonalSupport";
+
 import { usePhasePlan } from "../../hooks/usePhasePlan";
+
+import {
+  getSignalGroups,
+  flattenSignalGroups,
+  signalCategories,
+} from "../../utils/signals";
 
 import type {
   Phase,
   PhaseId,
   PhaseField,
+  SignalCategory,
 } from "../../types/phase";
 
 import styles from "./SignalingPlan.module.css";
 
 const sections = [
   {
-    field: "signals" as PhaseField,
-    title: "Mijn signalen",
-    description: "Hoe herken ik deze fase bij mezelf?",
-    icon: Activity,
-    tone: "neutral",
-  },
-  {
     field: "helpingActions" as PhaseField,
-    title: "Helpende acties",
-    description: "Wat kan ik zelf doen?",
     icon: Sprout,
     tone: "helpful",
   },
   {
     field: "supportActions" as PhaseField,
-    title: "Mijn omgeving",
-    description: "Wat kunnen anderen voor mij doen?",
     icon: Users,
     tone: "helpful",
   },
   {
     field: "unhelpfulActions" as PhaseField,
-    title: "Niet helpende acties",
-    description: "Wat helpt mij juist niet?",
     icon: CircleMinus,
     tone: "unhelpful",
   },
   {
     field: "unhelpfulSupportActions" as PhaseField,
-    title: "Wat mijn omgeving beter niet doet",
-    description: "Wat maakt het moeilijker voor mij?",
     icon: HandHeart,
     tone: "unhelpful",
   },
 ];
 
-export default function SignalingPlan() {
-  const { phases, savePhase, resetPlan } = usePhasePlan();
+const actionGroups = [
+  {
+    tone: "helpful",
+  },
+  {
+    tone: "unhelpful",
+  },
+];
 
-  const [searchParams, setSearchParams] = useSearchParams();
-  const [draft, setDraft] = useState<Phase | null>(null);
+export default function SignalingPlan() {
+  const { t } = useTranslation();
+
+  const {
+    phases,
+    language,
+    savePhase,
+    resetPlan,
+  } = usePhasePlan();
+
+  const [searchParams, setSearchParams] =
+    useSearchParams();
+
+  const [draft, setDraft] =
+    useState<Phase | null>(null);
+
+  const [draftLanguage, setDraftLanguage] =
+    useState<"nl" | "en" | null>(null);
+
   const [feedback, setFeedback] = useState("");
+
+  /* Selected phase */
 
   const queryPhase = searchParams.get("fase");
 
@@ -85,34 +103,64 @@ export default function SignalingPlan() {
     phases.find((phase) => phase.id === selectedId) ??
     phases[0];
 
-  const isEditing = draft?.id === selectedId;
+  /* Editing state */
+
+  const isEditing =
+    draft?.id === selectedId &&
+    draftLanguage === language;
+
+  /* Select a phase */
 
   function selectPhase(id: PhaseId) {
     if (id === selectedId) return;
 
     if (
       draft &&
-      !window.confirm(
-        "Je hebt onopgeslagen wijzigingen. Wil je deze verlaten?"
-      )
+      !window.confirm(t("plan.confirm.unsaved"))
     ) {
       return;
     }
 
     setDraft(null);
+    setDraftLanguage(null);
     setFeedback("");
-    setSearchParams({ fase: id }, { replace: true });
+
+    setSearchParams(
+      { fase: id },
+      { replace: true }
+    );
   }
 
+  /* Start editing */
+
   function startEditing() {
-    setDraft({ ...selectedPhase });
+    if (
+      draft &&
+      draftLanguage !== language &&
+      !window.confirm(t("plan.confirm.unsaved"))
+    ) {
+      return;
+    }
+
+    setDraftLanguage(language);
+
+    setDraft({
+      ...selectedPhase,
+      signalGroups: getSignalGroups(selectedPhase),
+    });
+
     setFeedback("");
   }
+
+  /* Cancel editing */
 
   function cancelEditing() {
     setDraft(null);
+    setDraftLanguage(null);
     setFeedback("");
   }
+
+  /* Update action fields */
 
   function updateField(
     field: PhaseField,
@@ -128,8 +176,30 @@ export default function SignalingPlan() {
     });
   }
 
+  /* Update signal categories */
+
+  function updateSignalGroup(
+    category: SignalCategory,
+    value: string
+  ) {
+    setDraft((previous) => {
+      if (!previous) return previous;
+
+      const groups = getSignalGroups(previous);
+
+      groups[category] = value.split("\n");
+
+      return {
+        ...previous,
+        signalGroups: groups,
+      };
+    });
+  }
+
+  /* Save phase */
+
   function handleSave() {
-    if (!draft || draft.id !== selectedId) return;
+    if (!draft || !isEditing) return;
 
     const updatedPhase = { ...draft };
 
@@ -139,28 +209,46 @@ export default function SignalingPlan() {
         .filter(Boolean);
     });
 
+    const groups = getSignalGroups(draft);
+
+    signalCategories.forEach(({ id }) => {
+      groups[id] = groups[id]
+        .map((item) => item.trim())
+        .filter(Boolean);
+    });
+
+    updatedPhase.signalGroups = groups;
+
+    updatedPhase.signals =
+      flattenSignalGroups(groups);
+
     if (savePhase(updatedPhase)) {
       setDraft(null);
-      setFeedback("Je wijzigingen zijn opgeslagen.");
+      setDraftLanguage(null);
+      setFeedback("plan.feedback.saved");
     } else {
-      setFeedback(
-        "Opslaan is niet gelukt. Je wijzigingen zijn nog niet bewaard."
-      );
+      setFeedback("plan.feedback.saveFailed");
     }
   }
 
+  /* Reset current language */
+
   function handleReset() {
     const confirmed = window.confirm(
-      "Wil je al je persoonlijke wijzigingen op dit toestel verwijderen?"
+      t("plan.confirm.reset")
     );
 
     if (!confirmed) return;
 
     if (resetPlan()) {
-      setDraft(null);
-      setFeedback("Het voorbeeldplan is hersteld.");
+      if (draftLanguage === language) {
+        setDraft(null);
+        setDraftLanguage(null);
+      }
+
+      setFeedback("plan.feedback.resetSuccess");
     } else {
-      setFeedback("Het herstellen is niet gelukt.");
+      setFeedback("plan.feedback.resetFailed");
     }
   }
 
@@ -171,12 +259,12 @@ export default function SignalingPlan() {
       <header className={styles.header}>
         <div>
           <h1>
-            Mijn drie fases<span>.</span>
+            {t("plan.title")}
+            <span>.</span>
           </h1>
 
           <p>
-            Leer mijn signalen herkennen en ontdek
-            welke ondersteuning ik nodig heb.
+            {t("plan.description")}
           </p>
         </div>
 
@@ -187,7 +275,8 @@ export default function SignalingPlan() {
               className={styles.secondaryButton}
             >
               <Printer size={17} />
-              Afdrukken
+
+              {t("plan.print")}
             </Link>
 
             <Link
@@ -195,7 +284,8 @@ export default function SignalingPlan() {
               className={styles.secondaryButton}
             >
               <FileHeart size={17} />
-              Hulpverlenersversie
+
+              {t("plan.supportVersion")}
             </Link>
 
             <button
@@ -203,7 +293,8 @@ export default function SignalingPlan() {
               className={styles.secondaryButton}
             >
               <Pencil size={17} />
-              Bewerk fase
+
+              {t("plan.edit")}
             </button>
           </div>
         )}
@@ -230,11 +321,13 @@ export default function SignalingPlan() {
       >
         <span className={styles.phaseDot} />
 
-        <h2>{selectedPhase.title}</h2>
+        <h2>
+          {t(`phases.${selectedPhase.id}.title`)}
+        </h2>
 
         {isEditing && (
           <span className={styles.editingLabel}>
-            Bewerken
+            {t("plan.editing")}
           </span>
         )}
       </div>
@@ -247,12 +340,11 @@ export default function SignalingPlan() {
 
           <div>
             <strong>
-              Ik hoef dit niet alleen te doen.
+              {t("plan.support.title")}
             </strong>
 
             <p>
-              Als ik mij niet veilig voel,
-              vraag ik nu hulp.
+              {t("plan.support.description")}
             </p>
           </div>
 
@@ -260,63 +352,112 @@ export default function SignalingPlan() {
             to="/help"
             className={styles.supportButton}
           >
-            Toon hulpkaartje
+            {t("plan.support.button")}
           </Link>
         </div>
       )}
 
-      {/* Information cards */}
+      {/* Signal categories */}
 
-      <section className={styles.detailsGrid}>
-        {sections.map((section) => {
-          const Icon = section.icon;
+      <SignalCategories
+        groups={getSignalGroups(
+          isEditing && draft
+            ? draft
+            : selectedPhase
+        )}
+        isEditing={isEditing}
+        onChange={updateSignalGroup}
+      />
 
-          return (
-            <article
-              key={section.field}
-              className={styles.detailCard}
-              data-tone={section.tone}
-            >
-              <div className={styles.cardIcon}>
-                <Icon size={24} strokeWidth={1.7} />
-              </div>
+      {/* Action cards */}
 
-              <h3>{section.title}</h3>
-              <p>{section.description}</p>
+      {actionGroups.map((group) => (
+        <section
+          key={group.tone}
+          className={styles.actionSection}
+        >
+          <h2>
+            {t(`plan.groups.${group.tone}`)}
+          </h2>
 
-              {isEditing && draft ? (
-                <textarea
-                  aria-label={section.title}
-                  value={draft[section.field].join("\n")}
-                  onChange={(event) =>
-                    updateField(
-                      section.field,
-                      event.target.value
-                    )
-                  }
-                  placeholder="Schrijf één punt per regel..."
-                  rows={6}
-                  className={styles.textarea}
-                />
-              ) : selectedPhase[section.field].length > 0 ? (
-                <ul className={styles.itemList}>
-                  {selectedPhase[section.field].map(
-                    (item, index) => (
-                      <li key={`${section.field}-${index}`}>
-                        {item}
-                      </li>
-                    )
-                  )}
-                </ul>
-              ) : (
-                <p className={styles.emptyState}>
-                  Nog niet ingevuld.
-                </p>
-              )}
-            </article>
-          );
-        })}
-      </section>
+          <div
+            className={`${styles.detailsGrid} ${styles.actionGrid}`}
+          >
+            {sections
+              .filter(
+                (section) => section.tone === group.tone
+              )
+              .map((section) => {
+                const Icon = section.icon;
+
+                const sectionTitle = t(
+                  `plan.sections.${section.field}.title`
+                );
+
+                const sectionDescription = t(
+                  `plan.sections.${section.field}.description`
+                );
+
+                return (
+                  <article
+                    key={section.field}
+                    className={styles.detailCard}
+                    data-tone={section.tone}
+                  >
+                    <div className={styles.cardIcon}>
+                      <Icon
+                        size={24}
+                        strokeWidth={1.7}
+                      />
+                    </div>
+
+                    <h3>{sectionTitle}</h3>
+
+                    <p>{sectionDescription}</p>
+
+                    {isEditing && draft ? (
+                      <textarea
+                        aria-label={sectionTitle}
+                        value={draft[
+                          section.field
+                        ].join("\n")}
+                        onChange={(event) =>
+                          updateField(
+                            section.field,
+                            event.target.value
+                          )
+                        }
+                        placeholder={t(
+                          "plan.placeholder"
+                        )}
+                        rows={6}
+                        className={styles.textarea}
+                      />
+                    ) : selectedPhase[
+                        section.field
+                      ].length > 0 ? (
+                      <ul className={styles.itemList}>
+                        {selectedPhase[
+                          section.field
+                        ].map((item, index) => (
+                          <li
+                            key={`${section.field}-${index}`}
+                          >
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p className={styles.emptyState}>
+                        {t("plan.empty")}
+                      </p>
+                    )}
+                  </article>
+                );
+              })}
+          </div>
+        </section>
+      ))}
 
       {/* Editing controls */}
 
@@ -327,7 +468,8 @@ export default function SignalingPlan() {
             className={styles.primaryButton}
           >
             <Save size={18} />
-            Wijzigingen opslaan
+
+            {t("plan.save")}
           </button>
 
           <button
@@ -335,7 +477,8 @@ export default function SignalingPlan() {
             className={styles.secondaryButton}
           >
             <X size={18} />
-            Annuleren
+
+            {t("plan.cancel")}
           </button>
         </div>
       )}
@@ -343,10 +486,15 @@ export default function SignalingPlan() {
       {/* Feedback */}
 
       {feedback && (
-        <p className={styles.feedback} role="status">
-          {feedback}
+        <p
+          className={styles.feedback}
+          role="status"
+        >
+          {t(feedback)}
         </p>
       )}
+
+      {/* Personal boundaries and needs */}
 
       <PersonalSupport />
 
@@ -354,8 +502,7 @@ export default function SignalingPlan() {
 
       <footer className={styles.privacyFooter}>
         <p>
-          Je wijzigingen worden alleen opgeslagen
-          in deze browser.
+          {t("plan.privacy")}
         </p>
 
         <button
@@ -363,7 +510,8 @@ export default function SignalingPlan() {
           onClick={handleReset}
         >
           <RotateCcw size={15} />
-          Herstel voorbeeldplan
+
+          {t("plan.reset")}
         </button>
       </footer>
     </div>

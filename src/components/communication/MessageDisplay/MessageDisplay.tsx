@@ -1,5 +1,5 @@
-
 import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 
 import {
   HeartHandshake,
@@ -12,7 +12,10 @@ import {
   X,
 } from "lucide-react";
 
-import type { CommunicationCard } from "../../../types/communication";
+import type {
+  CommunicationCard,
+} from "../../../types/communication";
+
 import styles from "./MessageDisplay.module.css";
 
 const toneIcons = {
@@ -30,20 +33,29 @@ interface MessageDisplayProps {
 export default function MessageDisplay({
   card,
 }: MessageDisplayProps) {
+  const { t } = useTranslation();
+
   const [copied, setCopied] = useState(false);
   const [feedback, setFeedback] = useState("");
 
   const Icon = toneIcons[card.tone];
+
+  /* Copy message */
 
   async function copyMessage() {
     try {
       await navigator.clipboard.writeText(card.message);
 
       setCopied(true);
-      setFeedback("Tekst gekopieerd.");
-    } catch {
+
       setFeedback(
-        "Kopiëren is niet gelukt. Je kan de tekst selecteren of het kaartje tonen."
+        "communication.display.copySuccess"
+      );
+    } catch {
+      setCopied(false);
+
+      setFeedback(
+        "communication.display.copyFailed"
       );
     }
   }
@@ -53,41 +65,63 @@ export default function MessageDisplay({
       className={styles.display}
       data-tone={card.tone}
     >
+      {/* Card icon */}
+
       <div className={styles.icon}>
         <Icon size={34} strokeWidth={1.6} />
       </div>
 
-      <p className={styles.label}>{card.title}</p>
+      {/* Card title */}
+
+      <p className={styles.label}>
+        {card.title}
+      </p>
+
+      {/* Main message */}
 
       <h2 className={styles.message}>
         {card.message}
       </h2>
 
+      {/* Copy button */}
+
       <button
         className={styles.copyButton}
         onClick={copyMessage}
       >
-        {copied ? <Check size={18} /> : <Copy size={18} />}
+        {copied ? (
+          <Check size={18} />
+        ) : (
+          <Copy size={18} />
+        )}
 
-        {copied ? "Gekopieerd" : "Kopieer tekst"}
+        {copied
+          ? t("communication.display.copied")
+          : t("communication.display.copy")}
       </button>
 
+      {/* Copy feedback */}
+
       {feedback && (
-        <p className={styles.feedback} role="status">
-          {feedback}
+        <p
+          className={styles.feedback}
+          role="status"
+        >
+          {t(feedback)}
         </p>
       )}
 
+      {/* Disclaimer */}
+
       <p className={styles.disclaimer}>
-        Dit kaartje wordt niet automatisch verstuurd.
-        Je kan het rechtstreeks aan iemand tonen.
+        {t("communication.display.disclaimer")}
       </p>
+
+      {/* Urgent support */}
 
       {card.tone === "urgent" && (
         <p className={styles.urgentNote}>
-          Als ik mij niet veilig voel, vraag ik
-          onmiddellijk iemand om bij mij te blijven
-          en professionele hulp in te schakelen.
+          {t("communication.display.urgentNote")}
         </p>
       )}
     </article>
@@ -103,7 +137,10 @@ export function MessageDialog({
   card,
   onClose,
 }: MessageDialogProps) {
-  const dialogRef = useRef<HTMLDialogElement>(null);
+  const { t } = useTranslation();
+
+  const dialogRef =
+    useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -121,16 +158,22 @@ export function MessageDialog({
     <dialog
       ref={dialogRef}
       className={styles.dialog}
-      aria-label="Communicatiekaartje"
+      aria-label={t(
+        "communication.display.label"
+      )}
       onCancel={(event) => {
         event.preventDefault();
         onClose();
       }}
     >
+      {/* Close button */}
+
       <button
         className={styles.closeButton}
         onClick={onClose}
-        aria-label="Sluit kaartje"
+        aria-label={t(
+          "communication.display.close"
+        )}
       >
         <X size={24} />
       </button>

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 import {
   Printer,
@@ -8,15 +9,23 @@ import {
 } from "lucide-react";
 
 import { usePhasePlan } from "../../hooks/usePhasePlan";
-import { usePersonalSupport } from "../../hooks/usePersonalSupport";
+
+import {
+  usePersonalSupport,
+} from "../../hooks/usePersonalSupport";
+
+import PrintableSignals from "../../components/phases/PrintableSignals/PrintableSignals";
 
 import styles from "./SupportPrint.module.css";
 
 export default function SupportPrint() {
-  const { phases } = usePhasePlan();
+  const { t } = useTranslation();
+
+  const { phases, language } = usePhasePlan();
   const { support } = usePersonalSupport();
 
   const [name, setName] = useState("");
+
   const [includeTriggers, setIncludeTriggers] =
     useState(false);
 
@@ -26,53 +35,79 @@ export default function SupportPrint() {
   const visiblePhases = [...phases]
     .reverse()
     .filter(
-      (phase) => includeGreen || phase.id !== "green"
+      (phase) =>
+        includeGreen || phase.id !== "green"
     );
 
-  const date = new Date().toLocaleDateString("nl-BE");
+  const locale =
+    language === "en" ? "en-GB" : "nl-BE";
+
+  const date = new Date().toLocaleDateString(
+    locale,
+    {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    }
+  );
 
   return (
     <div className={styles.page}>
       {/* Preview controls */}
 
       <header className={styles.controls}>
-        <Link to="/plan" className={styles.backLink}>
+        <Link
+          to="/plan"
+          className={styles.backLink}
+        >
           <ArrowLeft size={18} />
-          Terug naar mijn plan
+
+          {t("printPlan.back")}
         </Link>
 
         <h1>
-          Voor mijn hulpverleners<span>.</span>
+          {t("supportPrint.title")}
+          <span>.</span>
         </h1>
 
         <p>
-          Een overzicht van mijn signalen en de
-          ondersteuning die ik nodig heb.
+          {t("supportPrint.description")}
         </p>
+
+        {/* Document options */}
 
         <div className={styles.options}>
           <label className={styles.nameField}>
-            Mijn naam (optioneel)
+            {t("supportPrint.nameLabel")}
 
             <input
               value={name}
               onChange={(event) =>
                 setName(event.target.value)
               }
-              placeholder="Mijn naam"
+              placeholder={t(
+                "printPlan.namePlaceholder"
+              )}
             />
           </label>
+
+          {/* Include personal triggers */}
 
           <label className={styles.checkbox}>
             <input
               type="checkbox"
               checked={includeTriggers}
               onChange={(event) =>
-                setIncludeTriggers(event.target.checked)
+                setIncludeTriggers(
+                  event.target.checked
+                )
               }
             />
-            Mijn persoonlijke triggers opnemen
+
+            {t("supportPrint.includeTriggers")}
           </label>
+
+          {/* Include green phase */}
 
           <label className={styles.checkbox}>
             <input
@@ -82,21 +117,23 @@ export default function SupportPrint() {
                 setIncludeGreen(event.target.checked)
               }
             />
-            Ook mijn groene fase opnemen
+
+            {t("supportPrint.includeGreen")}
           </label>
+
+          {/* Print button */}
 
           <button
             className={styles.printButton}
             onClick={() => window.print()}
           >
             <Printer size={19} />
-            Afdrukken / opslaan als PDF
+
+            {t("supportPrint.print")}
           </button>
 
           <p className={styles.privacy}>
-            Controleer de inhoud voordat je dit
-            overzicht deelt. Jij bepaalt welke
-            persoonlijke informatie je wil tonen.
+            {t("supportPrint.privacy")}
           </p>
         </div>
       </header>
@@ -107,31 +144,41 @@ export default function SupportPrint() {
         <header className={styles.documentHeader}>
           <div className={styles.brand}>
             <HeartHandshake size={26} />
+
             houvast<span>.</span>
           </div>
 
-          <span>Persoonlijk ondersteuningsoverzicht</span>
+          <span>
+            {t("supportPrint.documentLabel")}
+          </span>
         </header>
+
+        {/* Personal information */}
 
         <div className={styles.metadata}>
           {name.trim() && (
             <p>
-              <strong>Naam:</strong> {name.trim()}
+              <strong>
+                {t("printPlan.name")}:
+              </strong>{" "}
+              {name.trim()}
             </p>
           )}
 
           <p>
-            <strong>Datum:</strong> {date}
+            <strong>
+              {t("printPlan.date")}:
+            </strong>{" "}
+            {date}
           </p>
         </div>
 
-        <h2>Hoe kan je mij helpen?</h2>
+        <h2>
+          {t("supportPrint.heading")}
+        </h2>
 
         <div className={styles.emergencyNote}>
-          Wanneer ik mij niet veilig voel, heb ik
-          onmiddellijke ondersteuning nodig.
-          Blijf bij mij en schakel professionele
-          hulp in.
+          {t("supportPrint.emergencyNote")}
         </div>
 
         {/* Signalling phases */}
@@ -144,41 +191,54 @@ export default function SupportPrint() {
               data-phase={phase.id}
             >
               <h3>
-                Fase {phase.number} — {phase.title}
+                {t("phases.label", {
+                  number: phase.number,
+                })}{" "}
+                — {t(`phases.${phase.id}.title`)}
               </h3>
 
               <div className={styles.phaseContent}>
-                <div>
-                  <h4>Mijn signalen</h4>
+                {/* Warning signs */}
 
-                  {phase.signals.length ? (
-                    <ul>
-                      {phase.signals.map((signal, i) => (
-                        <li key={i}>{signal}</li>
-                      ))}
-                    </ul>
-                  ) : (
-                    <p>Nog niet ingevuld.</p>
-                  )}
+                <div>
+                  <h4>
+                    {t("plan.sections.signals.title")}
+                  </h4>
+
+                  <PrintableSignals phase={phase} />
                 </div>
 
+                {/* Helpful support actions */}
+
                 <div>
-                  <h4>Wat anderen kunnen doen</h4>
+                  <h4>
+                    {t("supportPrint.supportActions")}
+                  </h4>
 
                   {phase.supportActions.length ? (
                     <ul>
-                      {phase.supportActions.map((action, i) => (
-                        <li key={i}>{action}</li>
-                      ))}
+                      {phase.supportActions.map(
+                        (action, i) => (
+                          <li key={i}>{action}</li>
+                        )
+                      )}
                     </ul>
                   ) : (
-                    <p>Nog niet ingevuld.</p>
+                    <p>
+                      {t("plan.empty")}
+                    </p>
                   )}
                 </div>
 
+                {/* Unhelpful support actions */}
+
                 {!!phase.unhelpfulSupportActions.length && (
                   <div>
-                    <h4>Wat anderen beter niet doen</h4>
+                    <h4>
+                      {t(
+                        "supportPrint.unhelpfulActions"
+                      )}
+                    </h4>
 
                     <ul>
                       {phase.unhelpfulSupportActions.map(
@@ -197,46 +257,82 @@ export default function SupportPrint() {
         {/* Personal support */}
 
         <section className={styles.personalSection}>
-          <h3>Mijn grenzen en behoeften</h3>
+          <h3>
+            {t("personalSupport.title")}
+          </h3>
+
+          {/* Boundaries */}
 
           {support.boundaries.trim() && (
             <div className={styles.personalItem}>
-              <h4>Mijn grenzen</h4>
+              <h4>
+                {t(
+                  "personalSupport.fields.boundaries.title"
+                )}
+              </h4>
+
               <p>{support.boundaries}</p>
             </div>
           )}
 
+          {/* Needs */}
+
           {support.needs.trim() && (
             <div className={styles.personalItem}>
-              <h4>Wat ik nodig heb</h4>
+              <h4>
+                {t(
+                  "personalSupport.fields.needs.title"
+                )}
+              </h4>
+
               <p>{support.needs}</p>
             </div>
           )}
 
+          {/* What to avoid */}
+
           {support.avoid.trim() && (
             <div className={styles.personalItem}>
-              <h4>Wat mij niet helpt</h4>
+              <h4>
+                {t("supportPrint.avoid")}
+              </h4>
+
               <p>{support.avoid}</p>
             </div>
           )}
 
-          {includeTriggers && support.triggers.trim() && (
-            <div className={styles.personalItem}>
-              <h4>Mijn triggers</h4>
-              <p>{support.triggers}</p>
-            </div>
-          )}
+          {/* Optional triggers */}
+
+          {includeTriggers &&
+            support.triggers.trim() && (
+              <div className={styles.personalItem}>
+                <h4>
+                  {t("supportPrint.triggers")}
+                </h4>
+
+                <p>{support.triggers}</p>
+              </div>
+            )}
+
+          {/* Empty state */}
 
           {!support.boundaries.trim() &&
             !support.needs.trim() &&
             !support.avoid.trim() &&
-            !(includeTriggers && support.triggers.trim()) && (
-              <p>Geen persoonlijke behoeften ingevuld.</p>
+            !(
+              includeTriggers &&
+              support.triggers.trim()
+            ) && (
+              <p>
+                {t("supportPrint.empty")}
+              </p>
             )}
         </section>
 
+        {/* Document footer */}
+
         <footer className={styles.footer}>
-          Houvast · Mijn persoonlijk signaleringsplan
+          {t("supportPrint.footer")}
         </footer>
       </article>
     </div>

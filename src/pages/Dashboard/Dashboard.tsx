@@ -1,6 +1,6 @@
-
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 import {
   Sprout,
@@ -20,13 +20,15 @@ import type { PhaseId } from "../../types/phase";
 import styles from "./Dashboard.module.css";
 
 const toolboxPreview = [
-  { icon: Sprout, label: "Natuur" },
-  { icon: Music2, label: "Muziek" },
-  { icon: Palette, label: "Creativiteit" },
-  { icon: PawPrint, label: "Dieren" },
+  { icon: Sprout, key: "nature" },
+  { icon: Music2, key: "music" },
+  { icon: Palette, key: "creativity" },
+  { icon: PawPrint, key: "animals" },
 ];
 
 export default function Dashboard() {
+  const { t } = useTranslation();
+
   const { phases } = usePhasePlan();
 
   const [selectedId, setSelectedId] =
@@ -44,33 +46,33 @@ export default function Dashboard() {
         <div className={styles.heroContent}>
           <span className={styles.heroLabel}>
             <span className={styles.heroDot} />
-            Mijn veilige plek
+
+            {t("dashboard.hero.label")}
           </span>
 
           <h1>
-            Even stilstaan
+            {t("dashboard.hero.titleFirst")}
             <br />
-            bij mezelf<span>.</span>
+            {t("dashboard.hero.titleSecond")}
+            <span>.</span>
           </h1>
 
           <p>
-            Een plek om mijn signalen te herkennen,
-            te ontdekken wat ik nodig heb en hulp
-            te vragen als het lastig wordt.
+            {t("dashboard.hero.description")}
           </p>
 
           <Link
             to="/plan"
             className={styles.primaryButton}
           >
-            Bekijk mijn plan
+            {t("dashboard.hero.button")}
           </Link>
         </div>
 
         <div
           className={styles.heroImage}
           role="img"
-          aria-label="Een ijsvogel bij een rustig meer"
+          aria-label={t("dashboard.hero.imageAlt")}
         />
       </section>
 
@@ -79,10 +81,12 @@ export default function Dashboard() {
       <section className={styles.section}>
         <div className={styles.sectionHeader}>
           <div>
-            <h2>Mijn drie fases</h2>
+            <h2>
+              {t("dashboard.phases.title")}
+            </h2>
 
             <p>
-              Bekijk de fase die je wil leren herkennen.
+              {t("dashboard.phases.description")}
             </p>
           </div>
 
@@ -90,7 +94,7 @@ export default function Dashboard() {
             to="/plan"
             className={styles.textLink}
           >
-            Volledig plan
+            {t("dashboard.phases.fullPlan")}
           </Link>
         </div>
 
@@ -117,17 +121,17 @@ export default function Dashboard() {
           aria-live="polite"
         >
           <span className={styles.cardLabel}>
-            {selectedPhase.title}
+            {t(`phases.${selectedPhase.id}.title`)}
           </span>
 
           {selectedId === "red" ? (
             <>
-              <h2>Ik heb hulp nodig</h2>
+              <h2>
+                {t("dashboard.focus.helpTitle")}
+              </h2>
 
               <p>
-                Ik hoef dit niet alleen op te lossen.
-                Als ik mij niet veilig voel, vraag ik
-                onmiddellijk hulp.
+                {t("dashboard.focus.helpDescription")}
               </p>
 
               <Link
@@ -135,12 +139,15 @@ export default function Dashboard() {
                 className={styles.helpButton}
               >
                 <HeartHandshake size={18} />
-                Toon mijn hulpkaartje
+
+                {t("dashboard.focus.helpButton")}
               </Link>
             </>
           ) : (
             <>
-              <h2>Wat merk ik bij mezelf?</h2>
+              <h2>
+                {t("dashboard.focus.title")}
+              </h2>
 
               {selectedPhase.signals.length > 0 ? (
                 <ul className={styles.signalList}>
@@ -153,14 +160,16 @@ export default function Dashboard() {
                   )}
                 </ul>
               ) : (
-                <p>Nog geen signalen toegevoegd.</p>
+                <p>
+                  {t("dashboard.focus.empty")}
+                </p>
               )}
 
               <Link
                 to={`/plan?fase=${selectedId}`}
                 className={styles.textLink}
               >
-                Mijn signalen en acties
+                {t("dashboard.focus.button")}
               </Link>
             </>
           )}
@@ -171,14 +180,16 @@ export default function Dashboard() {
         <section className={styles.toolboxCard}>
           <span className={styles.cardLabel}>
             <Flower2 size={18} />
-            Mijn toolbox
+
+            {t("navigation.toolbox")}
           </span>
 
-          <h2>Wat geeft me houvast?</h2>
+          <h2>
+            {t("dashboard.toolbox.title")}
+          </h2>
 
           <p>
-            Kleine dingen die ik kan proberen
-            wanneer ik daar ruimte voor heb.
+            {t("dashboard.toolbox.description")}
           </p>
 
           <div className={styles.toolboxGrid}>
@@ -187,11 +198,14 @@ export default function Dashboard() {
 
               return (
                 <div
-                  key={item.label}
+                  key={item.key}
                   className={styles.toolboxItem}
                 >
                   <Icon size={19} />
-                  <span>{item.label}</span>
+
+                  <span>
+                    {t(`dashboard.toolbox.${item.key}`)}
+                  </span>
                 </div>
               );
             })}
@@ -201,7 +215,7 @@ export default function Dashboard() {
             to="/toolbox"
             className={styles.textLink}
           >
-            Bekijk mijn toolbox
+            {t("dashboard.toolbox.button")}
           </Link>
         </section>
       </div>

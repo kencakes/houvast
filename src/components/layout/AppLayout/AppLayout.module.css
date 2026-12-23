@@ -163,9 +163,20 @@
   display: none;
 }
 
+.desktopToolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-bottom: 20px;
+}
+
 /* Mobile layout */
 
 @media (max-width: 768px) {
+  .desktopToolbar {
+    display: none;
+  }
+
   .app {
     display: block;
   }
@@ -177,6 +188,8 @@
   .mobileHeader {
     display: flex;
     align-items: center;
+    justify-content: space-between;
+    gap: 12px;
     padding: 20px 18px 4px;
   }
 
@@ -233,6 +246,9 @@
 
 
 @media print {
+  .desktopToolbar {
+    display: none;
+  }
   .app {
     display: block;
     min-height: unset;

@@ -317,3 +317,73 @@
   align-items: center;
   gap: 10px;
 }
+
+/* Action sections */
+
+.actionSection {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.actionGrid {
+  grid-template-columns: repeat(
+    2,
+    minmax(0, 1fr)
+  );
+}
+
+.actionGrid .detailCard:last-child {
+  grid-column: auto;
+}
+
+/* Helpful actions */
+
+.actionGrid .detailCard[data-tone="helpful"] {
+  border-color: #c8dfd1;
+}
+
+.actionGrid
+  .detailCard[data-tone="helpful"]
+  .cardIcon {
+  background: var(--color-green-light);
+  color: var(--color-green);
+}
+
+.actionGrid
+  .detailCard[data-tone="helpful"]
+  .itemList li::marker {
+  color: var(--color-green);
+}
+
+/* Unhelpful actions */
+
+.actionGrid .detailCard[data-tone="unhelpful"] {
+  border-color: #e8c9c4;
+}
+
+.actionGrid
+  .detailCard[data-tone="unhelpful"]
+  .cardIcon {
+  background: var(--color-red-light);
+  color: var(--color-red);
+}
+
+.actionGrid
+  .detailCard[data-tone="unhelpful"]
+  .itemList li::marker {
+  color: var(--color-red);
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .actionGrid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .actionSection {
+    gap: 14px;
+  }
+}

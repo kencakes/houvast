@@ -1,0 +1,463 @@
+{
+  "app": {
+    "name": "Houvast",
+    "subtitle": "Mijn signaleringsplan"
+  },
+    "navigation": {
+    "mainLabel": "Hoofdnavigatie",
+    "mobileLabel": "Mobiele navigatie",
+    "dashboard": "Mijn kompas",
+    "plan": "Mijn plan",
+    "checkIns": "Mijn check-ins",
+    "toolbox": "Mijn toolbox",
+    "communication": "Communicatiekaartjes",
+    "help": "Ik heb hulp nodig"
+},
+  "navigationShort": {
+    "dashboard": "Kompas",
+    "plan": "Plan",
+    "checkIns": "Check-ins",
+    "toolbox": "Toolbox",
+    "communication": "Kaartjes",
+    "help": "Hulp"
+  },
+  "sidebar": {
+    "title": "Op mijn eigen tempo.",
+    "description": "Mijn plan mag met mij meegroeien."
+  },
+  "language": {
+    "label": "Taal",
+    "dutch": "Nederlands",
+    "english": "Engels"
+  },
+"dashboard": {
+    "hero": {
+        "label": "Mijn veilige plek",
+        "titleFirst": "Even stilstaan",
+        "titleSecond": "bij mezelf",
+        "description": "Een plek om mijn signalen te herkennen, te ontdekken wat ik nodig heb en hulp te vragen als het lastig wordt.",
+        "button": "Bekijk mijn plan",
+        "imageAlt": "Een woestijnbuizerd bij een rustig meer"
+    },
+    "phases": {
+        "title": "Mijn drie fases",
+        "description": "Bekijk de fase die je wil leren herkennen.",
+        "fullPlan": "Volledig plan"
+    },
+    "focus": {
+        "title": "Wat merk ik bij mezelf?",
+        "empty": "Nog geen signalen toegevoegd.",
+        "button": "Mijn signalen en acties",
+        "helpTitle": "Ik heb hulp nodig",
+        "helpDescription": "Ik hoef dit niet alleen op te lossen. Als ik mij niet veilig voel, vraag ik onmiddellijk hulp.",
+        "helpButton": "Toon mijn hulpkaartje"
+    },
+    "toolbox": {
+        "title": "Wat geeft me houvast?",
+        "description": "Kleine dingen die ik kan proberen wanneer ik daar ruimte voor heb.",
+        "button": "Bekijk mijn toolbox",
+        "nature": "Natuur",
+        "music": "Muziek",
+        "creativity": "Creativiteit",
+        "animals": "Dieren"
+    }
+    },
+    "phases": {
+    "label": "Fase {{number}}",
+    "green": {
+        "title": "Stabiel",
+        "description": "Ik voel mij meer in evenwicht."
+    },
+    "orange": {
+        "title": "Ontregeld",
+        "description": "Mijn spanning begint op te lopen."
+    },
+    "red": {
+        "title": "Meer ontregeld",
+        "description": "Ik heb ondersteuning nodig."
+    }
+    },
+    "plan": {
+        "title": "Mijn drie fases",
+        "description": "Leer mijn signalen herkennen en ontdek welke ondersteuning ik nodig heb.",
+        "print": "Afdrukken",
+        "supportVersion": "Hulpverlenersversie",
+        "edit": "Bewerk fase",
+        "editing": "Bewerken",
+        "save": "Wijzigingen opslaan",
+        "cancel": "Annuleren",
+        "reset": "Herstel voorbeeldplan",
+        "placeholder": "Schrijf één punt per regel...",
+        "empty": "Nog niet ingevuld.",
+        "privacy": "Je wijzigingen worden alleen opgeslagen in deze browser.",
+        "sections": {
+            "signals": {
+            "title": "Mijn signalen",
+            "description": "Hoe herken ik deze fase bij mezelf?"
+            },
+            "helpingActions": {
+            "title": "Helpende acties",
+            "description": "Wat kan ik zelf doen?"
+            },
+            "supportActions": {
+            "title": "Mijn omgeving",
+            "description": "Wat kunnen anderen voor mij doen?"
+            },
+            "unhelpfulActions": {
+            "title": "Niet-helpende acties",
+            "description": "Wat helpt mij juist niet?"
+            },
+            "unhelpfulSupportActions": {
+            "title": "Wat mijn omgeving beter niet doet",
+            "description": "Wat maakt het moeilijker voor mij?"
+            }
+        },
+        "support": {
+            "title": "Ik hoef dit niet alleen te doen.",
+            "description": "Als ik mij niet veilig voel, vraag ik nu hulp.",
+            "button": "Toon hulpkaartje"
+        },
+        "confirm": {
+            "unsaved": "Je hebt onopgeslagen wijzigingen. Wil je deze verlaten?",
+            "reset": "Wil je je Nederlandse wijzigingen in alle drie de fases verwijderen? Je Engelse wijzigingen blijven behouden."
+        },
+        "feedback": {
+            "saved": "Je wijzigingen zijn opgeslagen.",
+            "saveFailed": "Opslaan is niet gelukt. Je wijzigingen zijn nog niet bewaard.",
+            "resetSuccess": "Het voorbeeldplan is hersteld.",
+            "resetFailed": "Het herstellen is niet gelukt."
+        },
+        "groups": {
+            "helpful": "Wat helpt mij?",
+            "unhelpful": "Wat helpt mij niet?"
+        }
+    },
+    "signalCategories": {
+    "placeholder": "Schrijf één signaal per regel...",
+    "physical": {
+        "title": "Lichamelijk",
+        "description": "Wat merk ik in mijn lichaam?"
+    },
+    "emotions": {
+        "title": "Gevoelens",
+        "description": "Welke emoties ervaar ik?"
+    },
+    "thoughts": {
+        "title": "Gedachten",
+        "description": "Wat gaat er door mijn hoofd?"
+    },
+    "behavior": {
+        "title": "Gedrag",
+        "description": "Wat doe ik anders dan gewoonlijk?"
+    },
+    "other": {
+        "title": "Nog te verdelen",
+        "description": "Mijn eerder ingevulde signalen."
+    }
+},
+"personalSupport": {
+  "title": "Mijn grenzen en behoeften",
+  "description": "Wat anderen over mij mogen weten.",
+  "fields": {
+    "boundaries": {
+      "title": "Mijn grenzen",
+      "placeholder": "Wat moeten anderen respecteren?"
+    },
+    "triggers": {
+      "title": "Wat spanning kan veroorzaken",
+      "placeholder": "Welke situaties kunnen mij ontregelen?"
+    },
+    "needs": {
+      "title": "Wat ik nodig heb",
+      "placeholder": "Wat helpt wanneer praten moeilijk wordt?"
+    },
+    "avoid": {
+      "title": "Wat anderen beter niet doen",
+      "placeholder": "Welke reacties maken het moeilijker?"
+    }
+  },
+  "actions": {
+    "save": "Opslaan",
+    "cancel": "Annuleren",
+    "edit": "Bewerken",
+    "show": "Toon mijn behoeften",
+    "fillIn": "Mijn behoeften invullen"
+  },
+  "feedback": {
+    "saved": "Je gegevens zijn opgeslagen.",
+    "saveFailed": "Opslaan is niet gelukt."
+  },
+  "messageTitle": "Wat ik nodig heb",
+  "empty": "Nog niet ingevuld."
+},
+"checkIns": {
+  "title": "Even inchecken",
+  "description": "Een moment om stil te staan bij hoe het met mij gaat, zonder verwachtingen.",
+  "phase": {
+    "title": "Hoe gaat het met mij?",
+    "description": "Welke fase herken ik op dit moment?",
+    "none": "Geen fase kiezen",
+    "noneSelected": "Geen fase gekozen"
+  },
+  "support": {
+    "title": "Ik hoef dit niet alleen te doen.",
+    "description": "Als ik mij niet veilig voel, vraag ik meteen hulp. Ik hoef mijn check-in niet eerst af te werken."
+  },
+  "signals": {
+    "title": "Wat merk ik bij mezelf?",
+    "description": "Welke signalen herken ik?",
+    "empty": "Ik heb nog geen signalen toegevoegd.",
+    "historyTitle": "Signalen"
+  },
+  "actions": {
+    "title": "Wat heeft mij geholpen?",
+    "description": "Vul alleen in wat bij dit moment past.",
+    "empty": "Ik heb nog geen acties toegevoegd."
+  },
+  "notes": {
+    "title": "Mijn persoonlijke notities",
+    "description": "Wat wil ik onthouden of later bespreken? Dit mag ik ook leeg laten.",
+    "placeholder": "Vandaag merk ik...",
+    "historyTitle": "Mijn notitie"
+  },
+  "save": "Check-in opslaan",
+  "history": {
+    "title": "Mijn eerdere check-ins",
+    "description": "Een overzicht van momenten waarop ik heb stilgestaan bij mezelf.",
+    "clear": "Geschiedenis wissen",
+    "delete": "Verwijder deze check-in",
+    "emptyTitle": "Nog geen check-ins",
+    "emptyDescription": "Ik kan hier iets bijhouden wanneer ik daar behoefte aan heb."
+  },
+  "confirm": {
+    "delete": "Wil je deze check-in verwijderen?",
+    "clear": "Wil je je volledige check-in geschiedenis verwijderen?"
+  },
+  "feedback": {
+    "saved": "Je check-in is opgeslagen.",
+    "saveFailed": "Het opslaan is niet gelukt.",
+    "deleted": "Je check-in is verwijderd.",
+    "deleteFailed": "Het verwijderen is niet gelukt.",
+    "cleared": "Je geschiedenis is verwijderd."
+  },
+  "privacy": "Mijn check-ins worden alleen opgeslagen in deze browser en worden niet automatisch met iemand gedeeld."
+},
+"toolbox": {
+  "title": "Kleine dingen",
+  "description": "Een verzameling van dingen die mij houvast kunnen geven.",
+  "newCard": "Nieuw kaartje",
+  "categories": {
+    "label": "Toolboxcategorieën",
+    "all": "Alles",
+    "favorites": "Favorieten",
+    "nature": "Natuur & dieren",
+    "creative": "Creativiteit",
+    "music": "Muziek",
+    "rest": "Rust",
+    "connection": "Verbinding",
+    "joy": "Kleine gelukjes"
+  },
+  "form": {
+    "heading": "Mijn eigen kaartje",
+    "close": "Sluiten",
+    "title": "Titel",
+    "titlePlaceholder": "Bijvoorbeeld: foto's van mijn hond",
+    "description": "Beschrijving",
+    "descriptionPlaceholder": "Wat betekent dit voor mij?",
+    "category": "Categorie",
+    "photo": "Persoonlijke foto (optioneel)",
+    "photoHint": "Maximaal 1 MB. Je foto blijft in deze browser.",
+    "saving": "Opslaan...",
+    "add": "Kaartje toevoegen",
+    "cancel": "Annuleren"
+  },
+  "card": {
+    "addFavorite": "Voeg toe aan favorieten",
+    "removeFavorite": "Verwijder uit favorieten",
+    "delete": "Verwijderen"
+  },
+  "empty": {
+    "title": "Nog geen kaartjes",
+    "description": "Voeg iets toe of bewaar een activiteit als favoriet."
+  },
+  "confirm": {
+    "delete": "Wil je dit kaartje verwijderen?"
+  },
+  "feedback": {
+    "invalidImage": "Kies een JPG-, PNG- of WebP-bestand.",
+    "imageTooLarge": "Kies een foto kleiner dan 1 MB.",
+    "added": "Toegevoegd aan mijn toolbox.",
+    "saveFailed": "Opslaan is niet gelukt. Mogelijk is de browseropslag vol.",
+    "imageFailed": "De afbeelding kon niet worden geladen.",
+    "favoriteFailed": "Je favoriet kon niet worden opgeslagen.",
+    "deleted": "Kaartje verwijderd.",
+    "deleteFailed": "Verwijderen is niet gelukt."
+  },
+  "footer": "Mijn toolbox is er om mij te ondersteunen. Als ik mij niet veilig voel, vraag ik hulp.",
+  "moments": {
+    "title": "Mijn kleine gelukjes",
+    "description": "Een plekje voor de kleine dingen die bij mij horen.",
+    "button": "Bekijk mijn gelukjes"
+  }
+},
+"communication": {
+  "title": "Als praten moeilijk is",
+  "description": "Soms is het makkelijker om te laten zien wat ik nodig heb.",
+  "newCard": "Nieuw kaartje",
+  "tones": {
+    "urgent": "Hulp nodig",
+    "calm": "Communicatie",
+    "overwhelmed": "Overweldigd",
+    "connection": "Verbinding",
+    "boundaries": "Grenzen"
+  },
+  "form": {
+    "heading": "Mijn communicatiekaartje",
+    "title": "Titel",
+    "titlePlaceholder": "Wat wil ik duidelijk maken?",
+    "message": "Mijn boodschap",
+    "messagePlaceholder": "Schrijf hier wat je wil zeggen...",
+    "category": "Categorie",
+    "save": "Kaartje opslaan",
+    "cancel": "Annuleren"
+  },
+  "actions": {
+    "show": "Toon kaartje",
+    "edit": "Bewerken",
+    "delete": "Verwijderen",
+    "editLabel": "Bewerk {{title}}",
+    "deleteLabel": "Verwijder {{title}}"
+  },
+  "confirm": {
+    "delete": "Wil je dit kaartje verwijderen?"
+  },
+  "feedback": {
+    "saved": "Je kaartje is opgeslagen.",
+    "saveFailed": "Het opslaan is niet gelukt.",
+    "deleted": "Je kaartje is verwijderd.",
+    "deleteFailed": "Het verwijderen is niet gelukt."
+  },
+  "display": {
+    "label": "Communicatiekaartje",
+    "close": "Sluit kaartje",
+    "copy": "Kopieer tekst",
+    "copied": "Gekopieerd",
+    "copySuccess": "Tekst gekopieerd.",
+    "copyFailed": "Kopiëren is niet gelukt. Je kan de tekst selecteren of het kaartje tonen.",
+    "disclaimer": "Dit kaartje wordt niet automatisch verstuurd. Je kan het rechtstreeks aan iemand tonen.",
+    "urgentNote": "Als ik mij niet veilig voel, vraag ik onmiddellijk iemand om bij mij te blijven en professionele hulp in te schakelen."
+  }
+},
+"help": {
+  "title": "Ik heb nu hulp nodig",
+  "description": "Je hoeft niet eerst alles uit te leggen.",
+  "card": {
+    "show": "Toon hulpkaartje groot",
+    "disclaimer": "Toon dit kaartje aan iemand. Er wordt geen automatische melding verstuurd."
+  },
+  "steps": {
+    "title": "Wat doe ik nu?",
+    "findSomeone": {
+      "title": "Zoek onmiddellijk iemand op.",
+      "description": "Ga naar de verpleging of iemand die je vertrouwt. Blijf bij iemand wanneer je je niet veilig voelt."
+    },
+    "showCard": {
+      "title": "Toon mijn hulpkaartje.",
+      "description": "Vraag iemand om bij je te blijven en professionele hulp in te schakelen. Je hoeft niet alles uit te leggen."
+    },
+    "safety": {
+      "title": "Vraag hulp om veilig te blijven.",
+      "description": "Laat iemand je helpen om je omgeving veilig te maken."
+    }
+  },
+  "emergency": {
+    "title": "Onmiddellijk gevaar?",
+    "description": "Roep op de afdeling onmiddellijk de verpleging erbij. Bel 112 bij acuut gevaar of een medische noodsituatie als je geen directe hulp ter plaatse krijgt.",
+    "call": "Bel 112"
+  },
+  "supportVersion": "Bekijk mijn hulpverlenersversie",
+  "offline": {
+    "title": "Ook zonder internet.",
+    "description": "Bewaar mijn noodkaart op mijn toestel, zodat ik hem ook zonder internet kan tonen.",
+    "download": "Download noodkaart",
+    "view": "Bekijk noodkaart"
+  }
+},
+"emergencyContacts": {
+  "title": "Mijn noodcontacten",
+  "description": "Mensen bij wie ik terechtkan wanneer ik ondersteuning nodig heb.",
+  "empty": {
+    "title": "Wie kan mij helpen?",
+    "description": "Voeg bijvoorbeeld de verpleging, je huisarts of een vertrouwenspersoon toe."
+  },
+  "form": {
+    "title": "Mijn contactpersoon",
+    "name": "Naam",
+    "namePlaceholder": "Naam",
+    "role": "Wie is deze persoon?",
+    "rolePlaceholder": "Bijvoorbeeld: vertrouwenspersoon",
+    "phone": "Telefoonnummer",
+    "phonePlaceholder": "+32 ...",
+    "save": "Opslaan",
+    "cancel": "Annuleren"
+  },
+  "actions": {
+    "add": "Nieuw contact",
+    "call": "Bel",
+    "callLabel": "Bel {{name}}",
+    "editLabel": "Bewerk {{name}}",
+    "deleteLabel": "Verwijder {{name}}"
+  },
+  "confirm": {
+    "delete": "Wil je deze contactpersoon verwijderen?"
+  },
+  "feedback": {
+    "invalid": "Vul een geldig telefoonnummer en naam in.",
+    "saved": "Je contactpersoon is opgeslagen.",
+    "saveFailed": "Opslaan is niet gelukt.",
+    "deleted": "Contactpersoon verwijderd.",
+    "deleteFailed": "Verwijderen is niet gelukt."
+  },
+  "privacy": "Je contacten worden enkel in deze browser bewaard. Er wordt niemand automatisch gebeld of verwittigd."
+},
+"printPlan": {
+  "title": "Mijn plan op papier",
+  "description": "Druk mijn signaleringsplan af of bewaar het als PDF.",
+  "back": "Terug naar mijn plan",
+  "print": "Afdrukken / PDF",
+  "nameLabel": "Naam op het document (optioneel)",
+  "namePlaceholder": "Mijn naam",
+  "documentLabel": "Persoonlijk signaleringsplan",
+  "name": "Naam",
+  "printedOn": "Afgedrukt op",
+  "date": "Datum",
+  "supportNote": "Als ik mij niet veilig voel, vraag ik onmiddellijk hulp.",
+  "sections": {
+    "signals": "Mijn signalen",
+    "helpingActions": "Helpende acties — ik",
+    "supportActions": "Helpende acties — mijn omgeving",
+    "unhelpfulActions": "Niet-helpende acties — ik",
+    "unhelpfulSupportActions": "Niet-helpende acties — mijn omgeving"
+  },
+  "footer": "Mijn signaleringsplan · Houvast",
+  "pageNumber": "Fase {{number}} van {{total}}"
+},
+"supportPrint": {
+  "title": "Voor mijn hulpverleners",
+  "description": "Een overzicht van mijn signalen en de ondersteuning die ik nodig heb.",
+  "nameLabel": "Mijn naam (optioneel)",
+  "includeTriggers": "Mijn persoonlijke triggers opnemen",
+  "includeGreen": "Ook mijn groene fase opnemen",
+  "print": "Afdrukken / opslaan als PDF",
+  "privacy": "Controleer de inhoud voordat je dit overzicht deelt. Jij bepaalt welke persoonlijke informatie je wil tonen.",
+  "documentLabel": "Persoonlijk ondersteuningsoverzicht",
+  "heading": "Hoe kan je mij helpen?",
+  "emergencyNote": "Wanneer ik mij niet veilig voel, heb ik onmiddellijke ondersteuning nodig. Blijf bij mij en schakel professionele hulp in.",
+  "supportActions": "Wat anderen kunnen doen",
+  "unhelpfulActions": "Wat anderen beter niet doen",
+  "avoid": "Wat mij niet helpt",
+  "triggers": "Mijn triggers",
+  "empty": "Geen persoonlijke behoeften ingevuld.",
+  "footer": "Houvast · Mijn persoonlijk signaleringsplan"
+}
+}

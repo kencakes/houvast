@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 import {
   Shield,
@@ -29,132 +30,184 @@ interface PersonalSupportProps {
 
 const fields: {
   key: keyof PersonalSupportData;
-  title: string;
-  placeholder: string;
 }[] = [
-  {
-    key: "boundaries",
-    title: "Mijn grenzen",
-    placeholder: "Wat moeten anderen respecteren?",
-  },
-  {
-    key: "triggers",
-    title: "Wat spanning kan veroorzaken",
-    placeholder: "Welke situaties kunnen mij ontregelen?",
-  },
-  {
-    key: "needs",
-    title: "Wat ik nodig heb",
-    placeholder: "Wat helpt wanneer praten moeilijk wordt?",
-  },
-  {
-    key: "avoid",
-    title: "Wat anderen beter niet doen",
-    placeholder: "Welke reacties maken het moeilijker?",
-  },
+  { key: "boundaries" },
+  { key: "triggers" },
+  { key: "needs" },
+  { key: "avoid" },
 ];
 
 export default function PersonalSupport({
   quickMode = false,
 }: PersonalSupportProps) {
-  const { support, saveSupport } =
-    usePersonalSupport();
+  const { t } = useTranslation();
+
+  const {
+    support,
+    language,
+    saveSupport,
+  } = usePersonalSupport();
 
   const [draft, setDraft] =
     useState<PersonalSupportData | null>(null);
+
+  const [draftLanguage, setDraftLanguage] =
+    useState<"nl" | "en" | null>(null);
 
   const [showCard, setShowCard] = useState(false);
 
   const [feedback, setFeedback] = useState("");
 
+  /* Editing state */
+
+  const editingDraft =
+    draftLanguage === language ? draft : null;
+
   const hasContent = fields.some(
     ({ key }) => support[key].trim().length > 0
   );
 
+  /* Create communication card message */
+
   const message = fields
     .filter(({ key }) => support[key].trim())
-    .map(
-      ({ key, title }) =>
-        `${title}:\n${support[key]}`
-    )
+    .map(({ key }) => {
+      const title = t(
+        `personalSupport.fields.${key}.title`
+      );
+
+      return `${title}:\n${support[key]}`;
+    })
     .join("\n\n");
 
-  function handleSave() {
-    if (!draft) return;
+  /* Start editing */
 
-    if (saveSupport(draft)) {
+  function startEditing() {
+    if (
+      draft &&
+      draftLanguage !== language &&
+      !window.confirm(t("plan.confirm.unsaved"))
+    ) {
+      return;
+    }
+
+    setDraft({ ...support });
+    setDraftLanguage(language);
+    setFeedback("");
+  }
+
+  /* Cancel editing */
+
+  function cancelEditing() {
+    setDraft(null);
+    setDraftLanguage(null);
+    setFeedback("");
+  }
+
+  /* Save personal support */
+
+  function handleSave() {
+    if (!editingDraft) return;
+
+    if (saveSupport(editingDraft)) {
       setDraft(null);
-      setFeedback("Je gegevens zijn opgeslagen.");
+      setDraftLanguage(null);
+
+      setFeedback(
+        "personalSupport.feedback.saved"
+      );
     } else {
-      setFeedback("Opslaan is niet gelukt.");
+      setFeedback(
+        "personalSupport.feedback.saveFailed"
+      );
     }
   }
 
   return (
     <section className={styles.card}>
+      {/* Header */}
+
       <header className={styles.header}>
         <div className={styles.icon}>
           <Shield size={24} />
         </div>
 
         <div>
-          <h2>Mijn grenzen en behoeften.</h2>
+          <h2>
+            {t("personalSupport.title")}.
+          </h2>
 
           <p>
-            Wat anderen over mij mogen weten.
+            {t("personalSupport.description")}
           </p>
         </div>
       </header>
 
+      {/* Personal support fields */}
+
       {!quickMode && (
         <div className={styles.fields}>
-          {fields.map((field) => (
-            <article
-              key={field.key}
-              className={styles.field}
-            >
-              <h3>{field.title}</h3>
+          {fields.map((field) => {
+            const title = t(
+              `personalSupport.fields.${field.key}.title`
+            );
 
-              {draft ? (
-                <textarea
-                  aria-label={field.title}
-                  value={draft[field.key]}
-                  placeholder={field.placeholder}
-                  rows={4}
-                  onChange={(event) =>
-                    setDraft({
-                      ...draft,
-                      [field.key]: event.target.value,
-                    })
-                  }
-                />
-              ) : (
-                <p className={styles.text}>
-                  {support[field.key].trim() ||
-                    "Nog niet ingevuld."}
-                </p>
-              )}
-            </article>
-          ))}
+            const placeholder = t(
+              `personalSupport.fields.${field.key}.placeholder`
+            );
+
+            return (
+              <article
+                key={field.key}
+                className={styles.field}
+              >
+                <h3>{title}</h3>
+
+                {editingDraft ? (
+                  <textarea
+                    aria-label={title}
+                    value={editingDraft[field.key]}
+                    placeholder={placeholder}
+                    rows={4}
+                    onChange={(event) =>
+                      setDraft({
+                        ...editingDraft,
+                        [field.key]: event.target.value,
+                      })
+                    }
+                  />
+                ) : (
+                  <p className={styles.text}>
+                    {support[field.key].trim() ||
+                      t("personalSupport.empty")}
+                  </p>
+                )}
+              </article>
+            );
+          })}
         </div>
       )}
 
-      {draft ? (
+      {/* Editing actions */}
+
+      {editingDraft ? (
         <div className={styles.actions}>
           <button
             className={styles.primaryButton}
             onClick={handleSave}
           >
             <Save size={18} />
-            Opslaan
+
+            {t("personalSupport.actions.save")}
           </button>
 
           <button
             className={styles.secondaryButton}
-            onClick={() => setDraft(null)}
+            onClick={cancelEditing}
           >
             <X size={18} />
-            Annuleren
+
+            {t("personalSupport.actions.cancel")}
           </button>
         </div>
       ) : (
@@ -162,13 +215,11 @@ export default function PersonalSupport({
           {!quickMode && (
             <button
               className={styles.secondaryButton}
-              onClick={() => {
-                setDraft({ ...support });
-                setFeedback("");
-              }}
+              onClick={startEditing}
             >
               <Pencil size={18} />
-              Bewerken
+
+              {t("personalSupport.actions.edit")}
             </button>
           )}
 
@@ -178,7 +229,8 @@ export default function PersonalSupport({
               onClick={() => setShowCard(true)}
             >
               <Maximize size={18} />
-              Toon mijn behoeften
+
+              {t("personalSupport.actions.show")}
             </button>
           )}
 
@@ -187,23 +239,30 @@ export default function PersonalSupport({
               to="/plan"
               className={styles.secondaryButton}
             >
-              Mijn behoeften invullen
+              {t("personalSupport.actions.fillIn")}
             </Link>
           )}
         </div>
       )}
 
+      {/* Feedback */}
+
       {feedback && (
-        <p role="status" className={styles.feedback}>
-          {feedback}
+        <p
+          role="status"
+          className={styles.feedback}
+        >
+          {t(feedback)}
         </p>
       )}
+
+      {/* Communication card */}
 
       {showCard && (
         <MessageDialog
           card={{
             id: "personal-support",
-            title: "Wat ik nodig heb",
+            title: t("personalSupport.messageTitle"),
             message,
             tone: "boundaries",
           }}

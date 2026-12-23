@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { defaultCommunicationCards } from "../data/communication";
 import type { CommunicationCard } from "../types/communication";
+import { useTranslation } from "react-i18next";
 
 const STORAGE_KEY = "houvast-communication-v1";
 
@@ -35,11 +36,30 @@ function loadCustomCards(): CommunicationCard[] {
 }
 
 export function useCommunicationCards() {
+  const { t } = useTranslation();
+
   const [customCards, setCustomCards] =
     useState<CommunicationCard[]>(loadCustomCards);
 
   const cards = [
-    ...defaultCommunicationCards,
+    ...defaultCommunicationCards.map((card) => ({
+      ...card,
+
+      title: t(
+        `communication.cards.${card.id}.title`,
+        {
+          defaultValue: card.title,
+        }
+      ),
+
+      message: t(
+        `communication.cards.${card.id}.message`,
+        {
+          defaultValue: card.message,
+        }
+      ),
+    })),
+
     ...customCards,
   ];
 

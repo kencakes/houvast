@@ -1,5 +1,11 @@
+import {
+  Sun,
+  CloudSun,
+  HeartHandshake,
+} from "lucide-react";
 
-import { Sun, CloudSun, HeartHandshake } from "lucide-react";
+import { useTranslation } from "react-i18next";
+
 import type { Phase } from "../../../types/phase";
 import styles from "./PhaseCard.module.css";
 
@@ -20,6 +26,8 @@ export default function PhaseCard({
   isSelected,
   onSelect,
 }: PhaseCardProps) {
+  const { t } = useTranslation();
+
   const Icon = phaseIcons[phase.id];
 
   return (
@@ -38,13 +46,21 @@ export default function PhaseCard({
 
         <span className={styles.phaseLabel}>
           <span className={styles.dot} />
-          Fase {phase.number}
+
+          {t("phases.label", {
+            number: phase.number,
+          })}
         </span>
       </div>
 
       <div className={styles.cardContent}>
-        <h3>{phase.title}</h3>
-        <p>{phase.description}</p>
+        <h3>
+          {t(`phases.${phase.id}.title`)}
+        </h3>
+
+        <p>
+          {t(`phases.${phase.id}.description`)}
+        </p>
       </div>
     </button>
   );
