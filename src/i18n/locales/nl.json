@@ -382,5 +382,42 @@
     "download": "Download noodkaart",
     "view": "Bekijk noodkaart"
   }
+},
+"emergencyContacts": {
+  "title": "Mijn noodcontacten",
+  "description": "Mensen bij wie ik terechtkan wanneer ik ondersteuning nodig heb.",
+  "empty": {
+    "title": "Wie kan mij helpen?",
+    "description": "Voeg bijvoorbeeld de verpleging, je huisarts of een vertrouwenspersoon toe."
+  },
+  "form": {
+    "title": "Mijn contactpersoon",
+    "name": "Naam",
+    "namePlaceholder": "Naam",
+    "role": "Wie is deze persoon?",
+    "rolePlaceholder": "Bijvoorbeeld: vertrouwenspersoon",
+    "phone": "Telefoonnummer",
+    "phonePlaceholder": "+32 ...",
+    "save": "Opslaan",
+    "cancel": "Annuleren"
+  },
+  "actions": {
+    "add": "Nieuw contact",
+    "call": "Bel",
+    "callLabel": "Bel {{name}}",
+    "editLabel": "Bewerk {{name}}",
+    "deleteLabel": "Verwijder {{name}}"
+  },
+  "confirm": {
+    "delete": "Wil je deze contactpersoon verwijderen?"
+  },
+  "feedback": {
+    "invalid": "Vul een geldig telefoonnummer en naam in.",
+    "saved": "Je contactpersoon is opgeslagen.",
+    "saveFailed": "Opslaan is niet gelukt.",
+    "deleted": "Contactpersoon verwijderd.",
+    "deleteFailed": "Verwijderen is niet gelukt."
+  },
+  "privacy": "Je contacten worden enkel in deze browser bewaard. Er wordt niemand automatisch gebeld of verwittigd."
 }
 }

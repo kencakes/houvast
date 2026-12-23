@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
+import { useTranslation } from "react-i18next";
 
 import {
   HeartHandshake,
@@ -21,6 +22,8 @@ import type {
 import styles from "./EmergencyContacts.module.css";
 
 export default function EmergencyContacts() {
+  const { t } = useTranslation();
+
   const {
     contacts,
     saveContact,
@@ -32,6 +35,8 @@ export default function EmergencyContacts() {
 
   const [feedback, setFeedback] = useState("");
 
+  /* Create contact */
+
   function createContact() {
     setFeedback("");
 
@@ -42,6 +47,8 @@ export default function EmergencyContacts() {
       phone: "",
     });
   }
+
+  /* Save contact */
 
   function handleSave(
     event: FormEvent<HTMLFormElement>
@@ -58,43 +65,67 @@ export default function EmergencyContacts() {
       .replace(/[\s().-]/g, "");
 
     if (!name || !/^\+?\d{3,15}$/.test(phone)) {
-      setFeedback("Vul een geldig telefoonnummer en naam in.");
+      setFeedback(
+        "emergencyContacts.feedback.invalid"
+      );
+
       return;
     }
 
-    if (saveContact({ ...draft, name, role, phone })) {
+    if (
+      saveContact({
+        ...draft,
+        name,
+        role,
+        phone,
+      })
+    ) {
       setDraft(null);
-      setFeedback("Je contactpersoon is opgeslagen.");
+
+      setFeedback(
+        "emergencyContacts.feedback.saved"
+      );
     } else {
-      setFeedback("Opslaan is niet gelukt.");
+      setFeedback(
+        "emergencyContacts.feedback.saveFailed"
+      );
     }
   }
+
+  /* Delete contact */
 
   function handleDelete(id: string) {
     if (
       !window.confirm(
-        "Wil je deze contactpersoon verwijderen?"
+        t("emergencyContacts.confirm.delete")
       )
     ) {
       return;
     }
 
     if (deleteContact(id)) {
-      setFeedback("Contactpersoon verwijderd.");
+      setFeedback(
+        "emergencyContacts.feedback.deleted"
+      );
     } else {
-      setFeedback("Verwijderen is niet gelukt.");
+      setFeedback(
+        "emergencyContacts.feedback.deleteFailed"
+      );
     }
   }
 
   return (
     <section className={styles.card}>
+      {/* Header */}
+
       <header className={styles.header}>
         <div>
-          <h2>Mijn noodcontacten</h2>
+          <h2>
+            {t("emergencyContacts.title")}
+          </h2>
 
           <p>
-            Mensen bij wie ik terechtkan wanneer
-            ik ondersteuning nodig heb.
+            {t("emergencyContacts.description")}
           </p>
         </div>
 
@@ -103,18 +134,23 @@ export default function EmergencyContacts() {
         </div>
       </header>
 
+      {/* Empty state */}
+
       {contacts.length === 0 && !draft && (
         <div className={styles.empty}>
           <HeartHandshake size={30} />
 
-          <h3>Wie kan mij helpen?</h3>
+          <h3>
+            {t("emergencyContacts.empty.title")}
+          </h3>
 
           <p>
-            Voeg bijvoorbeeld de verpleging,
-            je huisarts of een vertrouwenspersoon toe.
+            {t("emergencyContacts.empty.description")}
           </p>
         </div>
       )}
+
+      {/* Contact list */}
 
       <div className={styles.contacts}>
         {contacts.map((contact) => (
@@ -136,28 +172,53 @@ export default function EmergencyContacts() {
               <span>{contact.phone}</span>
             </div>
 
+            {/* Call button */}
+
             <a
               className={styles.callButton}
               href={`tel:${contact.phone}`}
-              aria-label={`Bel ${contact.name}`}
+              aria-label={t(
+                "emergencyContacts.actions.callLabel",
+                {
+                  name: contact.name,
+                }
+              )}
             >
               <Phone size={18} />
-              Bel
+
+              {t("emergencyContacts.actions.call")}
             </a>
+
+            {/* Contact controls */}
 
             <div className={styles.contactActions}>
               <button
                 type="button"
-                onClick={() => setDraft({ ...contact })}
-                aria-label={`Bewerk ${contact.name}`}
+                onClick={() => {
+                  setDraft({ ...contact });
+                  setFeedback("");
+                }}
+                aria-label={t(
+                  "emergencyContacts.actions.editLabel",
+                  {
+                    name: contact.name,
+                  }
+                )}
               >
                 <Pencil size={17} />
               </button>
 
               <button
                 type="button"
-                onClick={() => handleDelete(contact.id)}
-                aria-label={`Verwijder ${contact.name}`}
+                onClick={() =>
+                  handleDelete(contact.id)
+                }
+                aria-label={t(
+                  "emergencyContacts.actions.deleteLabel",
+                  {
+                    name: contact.name,
+                  }
+                )}
               >
                 <Trash2 size={17} />
               </button>
@@ -166,15 +227,21 @@ export default function EmergencyContacts() {
         ))}
       </div>
 
+      {/* Contact editor */}
+
       {draft && (
         <form
           className={styles.form}
           onSubmit={handleSave}
         >
-          <h3>Mijn contactpersoon</h3>
+          <h3>
+            {t("emergencyContacts.form.title")}
+          </h3>
+
+          {/* Name */}
 
           <label>
-            Naam
+            {t("emergencyContacts.form.name")}
 
             <input
               value={draft.name}
@@ -184,14 +251,18 @@ export default function EmergencyContacts() {
                   name: event.target.value,
                 })
               }
-              placeholder="Naam"
+              placeholder={t(
+                "emergencyContacts.form.namePlaceholder"
+              )}
               maxLength={100}
               required
             />
           </label>
 
+          {/* Contact role */}
+
           <label>
-            Wie is deze persoon?
+            {t("emergencyContacts.form.role")}
 
             <input
               value={draft.role}
@@ -201,13 +272,17 @@ export default function EmergencyContacts() {
                   role: event.target.value,
                 })
               }
-              placeholder="Bijvoorbeeld: vertrouwenspersoon"
+              placeholder={t(
+                "emergencyContacts.form.rolePlaceholder"
+              )}
               maxLength={100}
             />
           </label>
 
+          {/* Phone number */}
+
           <label>
-            Telefoonnummer
+            {t("emergencyContacts.form.phone")}
 
             <input
               type="tel"
@@ -218,18 +293,22 @@ export default function EmergencyContacts() {
                   phone: event.target.value,
                 })
               }
-              placeholder="+32 ..."
+              placeholder={t(
+                "emergencyContacts.form.phonePlaceholder"
+              )}
               maxLength={30}
               required
             />
           </label>
+
+          {/* Form controls */}
 
           <div className={styles.formActions}>
             <button
               type="submit"
               className={styles.saveButton}
             >
-              Opslaan
+              {t("emergencyContacts.form.save")}
             </button>
 
             <button
@@ -237,11 +316,13 @@ export default function EmergencyContacts() {
               className={styles.cancelButton}
               onClick={() => setDraft(null)}
             >
-              Annuleren
+              {t("emergencyContacts.form.cancel")}
             </button>
           </div>
         </form>
       )}
+
+      {/* Add contact */}
 
       {!draft && (
         <button
@@ -249,20 +330,26 @@ export default function EmergencyContacts() {
           onClick={createContact}
         >
           <Plus size={19} />
-          Nieuw contact
+
+          {t("emergencyContacts.actions.add")}
         </button>
       )}
 
+      {/* Feedback */}
+
       {feedback && (
-        <p className={styles.feedback} role="status">
-          {feedback}
+        <p
+          className={styles.feedback}
+          role="status"
+        >
+          {t(feedback)}
         </p>
       )}
 
+      {/* Privacy */}
+
       <p className={styles.privacy}>
-        Je contacten worden enkel in deze browser
-        bewaard. Er wordt niemand automatisch gebeld
-        of verwittigd.
+        {t("emergencyContacts.privacy")}
       </p>
     </section>
   );

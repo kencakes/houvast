@@ -458,5 +458,42 @@
     "download": "Download emergency card (Dutch)",
     "view": "View emergency card (Dutch)"
   }
+},
+"emergencyContacts": {
+  "title": "My emergency contacts",
+  "description": "People I can reach out to when I need support.",
+  "empty": {
+    "title": "Who can help me?",
+    "description": "For example, add the nursing staff, your GP or someone you trust."
+  },
+  "form": {
+    "title": "My contact",
+    "name": "Name",
+    "namePlaceholder": "Name",
+    "role": "Who is this person?",
+    "rolePlaceholder": "For example: trusted person",
+    "phone": "Phone number",
+    "phonePlaceholder": "+32 ...",
+    "save": "Save",
+    "cancel": "Cancel"
+  },
+  "actions": {
+    "add": "New contact",
+    "call": "Call",
+    "callLabel": "Call {{name}}",
+    "editLabel": "Edit {{name}}",
+    "deleteLabel": "Delete {{name}}"
+  },
+  "confirm": {
+    "delete": "Do you want to delete this contact?"
+  },
+  "feedback": {
+    "invalid": "Please enter a valid phone number and name.",
+    "saved": "Your contact has been saved.",
+    "saveFailed": "Unable to save the contact.",
+    "deleted": "Contact deleted.",
+    "deleteFailed": "Unable to delete the contact."
+  },
+  "privacy": "Your contacts are stored only in this browser. Nobody is automatically called or notified."
 }
 }
