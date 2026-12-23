@@ -9,6 +9,7 @@ import {
 
 import { usePhasePlan } from "../../hooks/usePhasePlan";
 import { usePersonalSupport } from "../../hooks/usePersonalSupport";
+import PrintableSignals from "../../components/phases/PrintableSignals/PrintableSignals";
 
 import styles from "./SupportPrint.module.css";
 
@@ -150,18 +151,9 @@ export default function SupportPrint() {
               <div className={styles.phaseContent}>
                 <div>
                   <h4>Mijn signalen</h4>
-
-                  {phase.signals.length ? (
-                    <ul>
-                      {phase.signals.map((signal, i) => (
-                        <li key={i}>{signal}</li>
-                      ))}
-                    </ul>
-                  ) : (
-                    <p>Nog niet ingevuld.</p>
-                  )}
+                  <PrintableSignals phase={phase} />
                 </div>
-
+                
                 <div>
                   <h4>Wat anderen kunnen doen</h4>
 

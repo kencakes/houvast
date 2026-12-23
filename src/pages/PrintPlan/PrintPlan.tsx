@@ -5,6 +5,7 @@ import { Printer, ArrowLeft, Sparkles } from "lucide-react";
 
 import { usePhasePlan } from "../../hooks/usePhasePlan";
 import type { PhaseField } from "../../types/phase";
+import PrintableSignals from "../../components/phases/PrintableSignals/PrintableSignals";
 
 import styles from "./PrintPlan.module.css";
 
@@ -153,7 +154,9 @@ export default function PrintPlan() {
                 >
                   <h3>{section.title}</h3>
 
-                  {phase[section.field].length > 0 ? (
+                  {section.field === "signals" ? (
+                    <PrintableSignals phase={phase} />
+                  ) : phase[section.field].length > 0 ? (
                     <ul>
                       {phase[section.field].map(
                         (item, index) => (

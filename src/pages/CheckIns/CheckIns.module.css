@@ -344,3 +344,50 @@
     width: 100%;
   }
 }
+
+/* Signal categories */
+
+.signalGroups {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+
+  margin-top: 20px;
+}
+
+.signalGroup {
+  --signal-color: #477e63;
+}
+
+.signalGroup[data-category="emotions"] {
+  --signal-color: #a65350;
+}
+
+.signalGroup[data-category="thoughts"] {
+  --signal-color: #76638f;
+}
+
+.signalGroup[data-category="behavior"] {
+  --signal-color: #a36a2d;
+}
+
+.signalGroup[data-category="other"] {
+  --signal-color: #597473;
+}
+
+.signalGroup h3 {
+  color: var(--signal-color);
+
+  margin-bottom: 10px;
+
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.signalGroup .options {
+  margin-top: 0;
+}
+
+.signalGroup .option span {
+  overflow-wrap: anywhere;
+}

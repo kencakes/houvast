@@ -12,6 +12,12 @@ import {
   Save,
 } from "lucide-react";
 
+import {
+  getSignalGroups,
+  createEmptySignalGroups,
+  signalCategories,
+} from "../../utils/signals";
+
 import PhaseCard from "../../components/phases/PhaseCard/PhaseCard";
 import { usePhasePlan } from "../../hooks/usePhasePlan";
 import { useCheckIns } from "../../hooks/useCheckIns";
@@ -51,6 +57,15 @@ export default function CheckIns() {
   const currentPhase = phases.find(
     (phase) => phase.id === selectedPhase
   );
+
+  const signalGroups = currentPhase
+  ? getSignalGroups(currentPhase)
+  : createEmptySignalGroups();
+
+  const visibleSignalCategories =
+    signalCategories.filter(
+      ({ id }) => signalGroups[id].length > 0
+    );
 
   const canSave =
     selectedPhase !== null ||
@@ -212,23 +227,37 @@ export default function CheckIns() {
 
             <p>Welke signalen herken ik?</p>
 
-            <div className={styles.options}>
-              {currentPhase.signals.map((signal, index) => (
-                <label
-                  key={`signal-${index}`}
-                  className={styles.option}
+            <div className={styles.signalGroups}>
+              {visibleSignalCategories.map((category) => (
+                <div
+                  key={category.id}
+                  className={styles.signalGroup}
+                  data-category={category.id}
                 >
-                  <input
-                    type="checkbox"
-                    checked={signals.includes(signal)}
-                    onChange={() => toggleSignal(signal)}
-                  />
+                  <h3>{category.title}</h3>
 
-                  <span>{signal}</span>
-                </label>
+                  <div className={styles.options}>
+                    {signalGroups[category.id].map(
+                      (signal, index) => (
+                        <label
+                          key={`${category.id}-${index}`}
+                          className={styles.option}
+                        >
+                          <input
+                            type="checkbox"
+                            checked={signals.includes(signal)}
+                            onChange={() => toggleSignal(signal)}
+                          />
+
+                          <span>{signal}</span>
+                        </label>
+                      )
+                    )}
+                  </div>
+                </div>
               ))}
 
-              {currentPhase.signals.length === 0 && (
+              {visibleSignalCategories.length === 0 && (
                 <p>Ik heb nog geen signalen toegevoegd.</p>
               )}
             </div>

@@ -1,0 +1,130 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.header p {
+  margin-top: 6px;
+  font-size: 14px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.card {
+  --category-color: #477e63;
+  --category-bg: #e7f2e7;
+
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+
+  padding: 25px;
+
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+
+  box-shadow: var(--shadow-sm);
+}
+
+.card[data-category="emotions"] {
+  --category-color: #a65350;
+  --category-bg: #f8e8e4;
+}
+
+.card[data-category="thoughts"] {
+  --category-color: #76638f;
+  --category-bg: #ece8f3;
+}
+
+.card[data-category="behavior"] {
+  --category-color: #a36a2d;
+  --category-bg: #fbefd9;
+}
+
+.card[data-category="other"] {
+  --category-color: #597473;
+  --category-bg: #edf0ef;
+
+  grid-column: 1 / -1;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+
+  width: 48px;
+  height: 48px;
+  margin-bottom: 16px;
+
+  background: var(--category-bg);
+  color: var(--category-color);
+
+  border-radius: 15px;
+}
+
+.card h3 {
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.card > p {
+  margin-top: 5px;
+  font-size: 14px;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+
+  margin: 20px 0 0;
+  padding-left: 20px;
+
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.list li::marker {
+  color: var(--category-color);
+}
+
+.empty {
+  margin-top: 20px !important;
+  font-style: italic;
+}
+
+.textarea {
+  width: 100%;
+  min-height: 140px;
+
+  margin-top: 16px;
+  padding: 14px;
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+
+  background: var(--color-background);
+  color: var(--color-text);
+
+  font-size: 14px;
+  line-height: 1.6;
+
+  resize: vertical;
+}
+
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .card {
+    padding: 20px;
+  }
+}

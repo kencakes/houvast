@@ -1,7 +1,18 @@
-
 import { useState } from "react";
-import { phases as defaultPhases } from "../data/phases";
-import type { Phase, PhaseField } from "../types/phase";
+
+import {
+  phases as defaultPhases,
+} from "../data/phases";
+
+import {
+  isSignalGroups,
+  flattenSignalGroups,
+} from "../utils/signals";
+
+import type {
+  Phase,
+  PhaseField,
+} from "../types/phase";
 
 const STORAGE_KEY = "houvast-phase-plan-v1";
 
@@ -42,12 +53,21 @@ function loadPlan(): Phase[] {
         if (
           Array.isArray(match[field]) &&
           match[field].every(
-            (value: unknown) => typeof value === "string"
+            (value: unknown) =>
+              typeof value === "string"
           )
         ) {
           result[field] = match[field];
         }
       });
+
+      if (isSignalGroups(match.signalGroups)) {
+        result.signalGroups = match.signalGroups;
+
+        result.signals = flattenSignalGroups(
+          match.signalGroups
+        );
+      }
 
       return result;
     });
@@ -57,11 +77,16 @@ function loadPlan(): Phase[] {
 }
 
 export function usePhasePlan() {
-  const [phases, setPhases] = useState<Phase[]>(loadPlan);
+  const [phases, setPhases] =
+    useState<Phase[]>(loadPlan);
 
-  function savePhase(updatedPhase: Phase): boolean {
+  function savePhase(
+    updatedPhase: Phase
+  ): boolean {
     const updatedPlan = phases.map((phase) =>
-      phase.id === updatedPhase.id ? updatedPhase : phase
+      phase.id === updatedPhase.id
+        ? updatedPhase
+        : phase
     );
 
     try {
@@ -80,6 +105,7 @@ export function usePhasePlan() {
   function resetPlan(): boolean {
     try {
       localStorage.removeItem(STORAGE_KEY);
+
       setPhases(defaultPhases);
       return true;
     } catch {

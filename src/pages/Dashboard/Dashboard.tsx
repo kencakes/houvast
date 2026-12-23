@@ -11,6 +11,11 @@ import {
   HeartHandshake,
 } from "lucide-react";
 
+import {
+  getSignalGroups,
+  signalCategories,
+} from "../../utils/signals";
+
 import PhaseCard from "../../components/phases/PhaseCard/PhaseCard";
 import SmallMoments from "../../components/toolbox/SmallMoments/SmallMoments";
 
@@ -35,6 +40,13 @@ export default function Dashboard() {
   const selectedPhase =
     phases.find((phase) => phase.id === selectedId) ??
     phases[0];
+
+  const signalGroups = getSignalGroups(selectedPhase);
+
+  const visibleSignalCategories =
+    signalCategories.filter(
+      ({ id }) => signalGroups[id].length > 0
+    );
 
   return (
     <div className={styles.dashboard}>
@@ -142,16 +154,33 @@ export default function Dashboard() {
             <>
               <h2>Wat merk ik bij mezelf?</h2>
 
-              {selectedPhase.signals.length > 0 ? (
-                <ul className={styles.signalList}>
-                  {selectedPhase.signals.map(
-                    (signal, index) => (
-                      <li key={`${signal}-${index}`}>
-                        {signal}
-                      </li>
-                    )
-                  )}
-                </ul>
+              {visibleSignalCategories.length > 0 ? (
+                <div className={styles.signalGroups}>
+                  {visibleSignalCategories.map((category) => (
+                    <div
+                      key={category.id}
+                      className={styles.signalGroup}
+                      data-category={category.id}
+                    >
+                      <h3>{category.title}</h3>
+
+                      <ul className={styles.signalList}>
+                        {signalGroups[category.id]
+                          .slice(0, 2)
+                          .map((signal, index) => (
+                            <li key={index}>{signal}</li>
+                          ))}
+                      </ul>
+
+                      {signalGroups[category.id].length > 2 && (
+                        <span className={styles.moreSignals}>
+                          + {signalGroups[category.id].length - 2}
+                          {" "}meer in mijn plan
+                        </span>
+                      )}
+                    </div>
+                  ))}
+                </div>
               ) : (
                 <p>Nog geen signalen toegevoegd.</p>
               )}

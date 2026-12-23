@@ -1,9 +1,7 @@
-
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 
 import {
-  Activity,
   Sprout,
   Users,
   CircleMinus,
@@ -18,25 +16,27 @@ import {
 } from "lucide-react";
 
 import PhaseCard from "../../components/phases/PhaseCard/PhaseCard";
+import SignalCategories from "../../components/phases/SignalCategories/SignalCategories";
 import PersonalSupport from "../../components/support/PersonalSupport/PersonalSupport";
+
 import { usePhasePlan } from "../../hooks/usePhasePlan";
+
+import {
+  getSignalGroups,
+  flattenSignalGroups,
+  signalCategories,
+} from "../../utils/signals";
 
 import type {
   Phase,
   PhaseId,
   PhaseField,
+  SignalCategory,
 } from "../../types/phase";
 
 import styles from "./SignalingPlan.module.css";
 
 const sections = [
-  {
-    field: "signals" as PhaseField,
-    title: "Mijn signalen",
-    description: "Hoe herken ik deze fase bij mezelf?",
-    icon: Activity,
-    tone: "neutral",
-  },
   {
     field: "helpingActions" as PhaseField,
     title: "Helpende acties",
@@ -53,7 +53,7 @@ const sections = [
   },
   {
     field: "unhelpfulActions" as PhaseField,
-    title: "Niet helpende acties",
+    title: "Niet-helpende acties",
     description: "Wat helpt mij juist niet?",
     icon: CircleMinus,
     tone: "unhelpful",
@@ -68,11 +68,18 @@ const sections = [
 ];
 
 export default function SignalingPlan() {
-  const { phases, savePhase, resetPlan } = usePhasePlan();
+  const { phases, savePhase, resetPlan } =
+    usePhasePlan();
 
-  const [searchParams, setSearchParams] = useSearchParams();
-  const [draft, setDraft] = useState<Phase | null>(null);
+  const [searchParams, setSearchParams] =
+    useSearchParams();
+
+  const [draft, setDraft] =
+    useState<Phase | null>(null);
+
   const [feedback, setFeedback] = useState("");
+
+  /* Selected phase */
 
   const queryPhase = searchParams.get("fase");
 
@@ -86,6 +93,8 @@ export default function SignalingPlan() {
     phases[0];
 
   const isEditing = draft?.id === selectedId;
+
+  /* Select a phase */
 
   function selectPhase(id: PhaseId) {
     if (id === selectedId) return;
@@ -101,11 +110,21 @@ export default function SignalingPlan() {
 
     setDraft(null);
     setFeedback("");
-    setSearchParams({ fase: id }, { replace: true });
+
+    setSearchParams(
+      { fase: id },
+      { replace: true }
+    );
   }
 
+  /* Editing */
+
   function startEditing() {
-    setDraft({ ...selectedPhase });
+    setDraft({
+      ...selectedPhase,
+      signalGroups: getSignalGroups(selectedPhase),
+    });
+
     setFeedback("");
   }
 
@@ -113,6 +132,8 @@ export default function SignalingPlan() {
     setDraft(null);
     setFeedback("");
   }
+
+  /* Update action fields */
 
   function updateField(
     field: PhaseField,
@@ -128,6 +149,28 @@ export default function SignalingPlan() {
     });
   }
 
+  /* Update signal categories */
+
+  function updateSignalGroup(
+    category: SignalCategory,
+    value: string
+  ) {
+    setDraft((previous) => {
+      if (!previous) return previous;
+
+      const groups = getSignalGroups(previous);
+
+      groups[category] = value.split("\n");
+
+      return {
+        ...previous,
+        signalGroups: groups,
+      };
+    });
+  }
+
+  /* Save phase */
+
   function handleSave() {
     if (!draft || draft.id !== selectedId) return;
 
@@ -139,9 +182,25 @@ export default function SignalingPlan() {
         .filter(Boolean);
     });
 
+    const groups = getSignalGroups(draft);
+
+    signalCategories.forEach(({ id }) => {
+      groups[id] = groups[id]
+        .map((item) => item.trim())
+        .filter(Boolean);
+    });
+
+    updatedPhase.signalGroups = groups;
+
+    updatedPhase.signals =
+      flattenSignalGroups(groups);
+
     if (savePhase(updatedPhase)) {
       setDraft(null);
-      setFeedback("Je wijzigingen zijn opgeslagen.");
+
+      setFeedback(
+        "Je wijzigingen zijn opgeslagen."
+      );
     } else {
       setFeedback(
         "Opslaan is niet gelukt. Je wijzigingen zijn nog niet bewaard."
@@ -149,18 +208,25 @@ export default function SignalingPlan() {
     }
   }
 
+  /* Reset phase plan */
+
   function handleReset() {
     const confirmed = window.confirm(
-      "Wil je al je persoonlijke wijzigingen op dit toestel verwijderen?"
+      "Wil je je persoonlijke wijzigingen in alle drie de fases verwijderen en het voorbeeldplan herstellen?"
     );
 
     if (!confirmed) return;
 
     if (resetPlan()) {
       setDraft(null);
-      setFeedback("Het voorbeeldplan is hersteld.");
+
+      setFeedback(
+        "Het voorbeeldplan is hersteld."
+      );
     } else {
-      setFeedback("Het herstellen is niet gelukt.");
+      setFeedback(
+        "Het herstellen is niet gelukt."
+      );
     }
   }
 
@@ -265,58 +331,98 @@ export default function SignalingPlan() {
         </div>
       )}
 
-      {/* Information cards */}
+      {/* Signal categories */}
 
-      <section className={styles.detailsGrid}>
-        {sections.map((section) => {
-          const Icon = section.icon;
+      <SignalCategories
+        groups={getSignalGroups(
+          isEditing && draft
+            ? draft
+            : selectedPhase
+        )}
+        isEditing={isEditing}
+        onChange={updateSignalGroup}
+      />
 
-          return (
-            <article
-              key={section.field}
-              className={styles.detailCard}
-              data-tone={section.tone}
-            >
-              <div className={styles.cardIcon}>
-                <Icon size={24} strokeWidth={1.7} />
-              </div>
+      {/* Action cards */}
 
-              <h3>{section.title}</h3>
-              <p>{section.description}</p>
+      {[
+        {
+          title: "Wat helpt mij?",
+          tone: "helpful",
+        },
+        {
+          title: "Wat helpt mij niet?",
+          tone: "unhelpful",
+        },
+      ].map((group) => (
+        <section
+          key={group.tone}
+          className={styles.actionSection}
+        >
+          <h2>{group.title}</h2>
 
-              {isEditing && draft ? (
-                <textarea
-                  aria-label={section.title}
-                  value={draft[section.field].join("\n")}
-                  onChange={(event) =>
-                    updateField(
-                      section.field,
-                      event.target.value
-                    )
-                  }
-                  placeholder="Schrijf één punt per regel..."
-                  rows={6}
-                  className={styles.textarea}
-                />
-              ) : selectedPhase[section.field].length > 0 ? (
-                <ul className={styles.itemList}>
-                  {selectedPhase[section.field].map(
-                    (item, index) => (
-                      <li key={`${section.field}-${index}`}>
-                        {item}
-                      </li>
-                    )
-                  )}
-                </ul>
-              ) : (
-                <p className={styles.emptyState}>
-                  Nog niet ingevuld.
-                </p>
-              )}
-            </article>
-          );
-        })}
-      </section>
+          <div
+            className={`${styles.detailsGrid} ${styles.actionGrid}`}
+          >
+            {sections
+              .filter(
+                (section) => section.tone === group.tone
+              )
+              .map((section) => {
+                const Icon = section.icon;
+
+                return (
+                  <article
+                    key={section.field}
+                    className={styles.detailCard}
+                    data-tone={section.tone}
+                  >
+                    <div className={styles.cardIcon}>
+                      <Icon size={24} strokeWidth={1.7} />
+                    </div>
+
+                    <h3>{section.title}</h3>
+
+                    <p>{section.description}</p>
+
+                    {isEditing && draft ? (
+                      <textarea
+                        aria-label={section.title}
+                        value={draft[section.field].join("\n")}
+                        onChange={(event) =>
+                          updateField(
+                            section.field,
+                            event.target.value
+                          )
+                        }
+                        placeholder="Schrijf één punt per regel..."
+                        rows={6}
+                        className={styles.textarea}
+                      />
+                    ) : selectedPhase[section.field].length >
+                      0 ? (
+                      <ul className={styles.itemList}>
+                        {selectedPhase[section.field].map(
+                          (item, index) => (
+                            <li
+                              key={`${section.field}-${index}`}
+                            >
+                              {item}
+                            </li>
+                          )
+                        )}
+                      </ul>
+                    ) : (
+                      <p className={styles.emptyState}>
+                        Nog niet ingevuld.
+                      </p>
+                    )}
+                  </article>
+                );
+              })}
+          </div>
+        </section>
+      ))}
 
       {/* Editing controls */}
 
@@ -343,10 +449,15 @@ export default function SignalingPlan() {
       {/* Feedback */}
 
       {feedback && (
-        <p className={styles.feedback} role="status">
+        <p
+          className={styles.feedback}
+          role="status"
+        >
           {feedback}
         </p>
       )}
+
+      {/* Personal boundaries and needs */}
 
       <PersonalSupport />
 

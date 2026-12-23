@@ -1,0 +1,76 @@
+.groups {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  margin-top: 12px;
+}
+
+.group {
+  --signal-color: #477e63;
+}
+
+.group[data-category="emotions"] {
+  --signal-color: #a65350;
+}
+
+.group[data-category="thoughts"] {
+  --signal-color: #76638f;
+}
+
+.group[data-category="behavior"] {
+  --signal-color: #a36a2d;
+}
+
+.group[data-category="other"] {
+  --signal-color: #597473;
+}
+
+.group h4 {
+  margin-bottom: 5px;
+
+  color: var(--signal-color);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.groups .list {
+  margin: 0;
+  padding-left: 18px;
+
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.list li {
+  margin-bottom: 4px;
+  overflow-wrap: anywhere;
+}
+
+.list li::marker {
+  color: var(--signal-color);
+}
+
+.empty {
+  margin-top: 8px;
+  font-size: 13px;
+  font-style: italic;
+}
+
+@media print {
+  .groups {
+    display: block;
+  }
+
+  .group {
+    margin-bottom: 10px;
+  }
+
+  .group h4 {
+    break-after: avoid;
+  }
+
+  .list li {
+    break-inside: avoid;
+  }
+}
