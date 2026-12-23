@@ -1,50 +1,49 @@
-
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Printer, ArrowLeft, Sparkles } from "lucide-react";
+import { useTranslation } from "react-i18next";
+
+import {
+  Printer,
+  ArrowLeft,
+  Sparkles,
+} from "lucide-react";
 
 import { usePhasePlan } from "../../hooks/usePhasePlan";
-import type { PhaseField } from "../../types/phase";
+
+import type {
+  PhaseField,
+} from "../../types/phase";
+
 import PrintableSignals from "../../components/phases/PrintableSignals/PrintableSignals";
 
 import styles from "./PrintPlan.module.css";
 
-const sections: {
-  field: PhaseField;
-  title: string;
-}[] = [
-  {
-    field: "signals",
-    title: "Mijn signalen",
-  },
-  {
-    field: "helpingActions",
-    title: "Helpende acties — ik",
-  },
-  {
-    field: "supportActions",
-    title: "Helpende acties — mijn omgeving",
-  },
-  {
-    field: "unhelpfulActions",
-    title: "Niet helpende acties — ik",
-  },
-  {
-    field: "unhelpfulSupportActions",
-    title: "Niet helpende acties — mijn omgeving",
-  },
+const sections: PhaseField[] = [
+  "signals",
+  "helpingActions",
+  "supportActions",
+  "unhelpfulActions",
+  "unhelpfulSupportActions",
 ];
 
 export default function PrintPlan() {
-  const { phases } = usePhasePlan();
+  const { t } = useTranslation();
+
+  const { phases, language } = usePhasePlan();
 
   const [name, setName] = useState("");
 
-  const date = new Date().toLocaleDateString("nl-BE", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
+  const locale =
+    language === "en" ? "en-GB" : "nl-BE";
+
+  const date = new Date().toLocaleDateString(
+    locale,
+    {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    }
+  );
 
   function printPlan() {
     window.print();
@@ -55,18 +54,24 @@ export default function PrintPlan() {
       {/* Preview controls */}
 
       <header className={styles.controls}>
-        <Link to="/plan" className={styles.backLink}>
+        <Link
+          to="/plan"
+          className={styles.backLink}
+        >
           <ArrowLeft size={18} />
-          Terug naar mijn plan
+
+          {t("printPlan.back")}
         </Link>
 
         <div className={styles.controlHeader}>
           <div>
-            <h1>Mijn plan op papier<span>.</span></h1>
+            <h1>
+              {t("printPlan.title")}
+              <span>.</span>
+            </h1>
 
             <p>
-              Druk mijn signaleringsplan af of bewaar
-              het als PDF.
+              {t("printPlan.description")}
             </p>
           </div>
 
@@ -75,12 +80,13 @@ export default function PrintPlan() {
             className={styles.printButton}
           >
             <Printer size={19} />
-            Afdrukken / PDF
+
+            {t("printPlan.print")}
           </button>
         </div>
 
         <label className={styles.nameField}>
-          Naam op het document (optioneel)
+          {t("printPlan.nameLabel")}
 
           <input
             type="text"
@@ -88,7 +94,9 @@ export default function PrintPlan() {
             onChange={(event) =>
               setName(event.target.value)
             }
-            placeholder="Mijn naam"
+            placeholder={t(
+              "printPlan.namePlaceholder"
+            )}
             maxLength={100}
           />
         </label>
@@ -103,6 +111,8 @@ export default function PrintPlan() {
             className={styles.sheet}
             data-phase={phase.id}
           >
+            {/* Document header */}
+
             <header className={styles.documentHeader}>
               <div className={styles.brand}>
                 <Sparkles size={24} />
@@ -113,55 +123,76 @@ export default function PrintPlan() {
               </div>
 
               <span className={styles.documentLabel}>
-                Persoonlijk signaleringsplan
+                {t("printPlan.documentLabel")}
               </span>
             </header>
+
+            {/* Personal information */}
 
             <div className={styles.metadata}>
               {name.trim() && (
                 <p>
-                  <strong>Naam:</strong> {name.trim()}
+                  <strong>
+                    {t("printPlan.name")}:
+                  </strong>{" "}
+                  {name.trim()}
                 </p>
               )}
 
               <p>
-                <strong>Afgedrukt op:</strong> {date}
+                <strong>
+                  {t("printPlan.printedOn")}:
+                </strong>{" "}
+                {date}
               </p>
             </div>
 
+            {/* Phase banner */}
+
             <div className={styles.phaseBanner}>
               <span className={styles.phaseNumber}>
-                Fase {phase.number}
+                {t("phases.label", {
+                  number: phase.number,
+                })}
               </span>
 
-              <h2>{phase.title}</h2>
+              <h2>
+                {t(`phases.${phase.id}.title`)}
+              </h2>
 
-              <p>{phase.description}</p>
+              <p>
+                {t(`phases.${phase.id}.description`)}
+              </p>
             </div>
+
+            {/* Support information */}
 
             {phase.id === "red" && (
               <div className={styles.supportNote}>
-                Als ik mij niet veilig voel,
-                vraag ik onmiddellijk hulp.
+                {t("printPlan.supportNote")}
               </div>
             )}
 
+            {/* Phase details */}
+
             <div className={styles.sections}>
-              {sections.map((section) => (
+              {sections.map((field) => (
                 <article
                   className={styles.section}
-                  key={section.field}
+                  key={field}
                 >
-                  <h3>{section.title}</h3>
+                  <h3>
+                    {t(`printPlan.sections.${field}`)}
+                  </h3>
 
-                  {section.field === "signals" ? (
+                  {field === "signals" ? (
                     <PrintableSignals phase={phase} />
-                  ) : phase[section.field].length > 0 ? (
+                  ) : phase[field].length > 0 ? (
                     <ul>
-                      {phase[section.field].map(
+                      {phase[field].map(
                         (item, index) => (
                           <li
-                            key={`${section.field}-${index}`}
+                            key={`${field}-${index}`}
                           >
                             {item}
                           </li>
@@ -170,18 +201,25 @@ export default function PrintPlan() {
                     </ul>
                   ) : (
                     <p className={styles.empty}>
-                      Nog niet ingevuld.
+                      {t("plan.empty")}
                     </p>
                   )}
                 </article>
               ))}
             </div>
 
+            {/* Document footer */}
+
             <footer className={styles.documentFooter}>
-              <span>Mijn signaleringsplan · Houvast</span>
+              <span>
+                {t("printPlan.footer")}
+              </span>
 
               <span>
-                Fase {phase.number} van {phases.length}
+                {t("printPlan.pageNumber", {
+                  number: phase.number,
+                  total: phases.length,
+                })}
               </span>
             </footer>
           </section>

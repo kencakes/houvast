@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 import {
   getSignalGroups,
   signalCategories,
@@ -14,6 +16,8 @@ interface PrintableSignalsProps {
 export default function PrintableSignals({
   phase,
 }: PrintableSignalsProps) {
+  const { t } = useTranslation();
+
   const groups = getSignalGroups(phase);
 
   const visibleCategories =
@@ -24,7 +28,7 @@ export default function PrintableSignals({
   if (visibleCategories.length === 0) {
     return (
       <p className={styles.empty}>
-        Nog niet ingevuld.
+        {t("plan.empty")}
       </p>
     );
   }
@@ -37,7 +41,14 @@ export default function PrintableSignals({
           className={styles.group}
           data-category={category.id}
         >
-          <h4>{category.title}</h4>
+          <h4>
+            {t(
+              `signalCategories.${category.id}.title`,
+              {
+                defaultValue: category.title,
+              }
+            )}
+          </h4>
 
           <ul className={styles.list}>
             {groups[category.id].map(

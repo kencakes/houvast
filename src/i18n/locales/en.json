@@ -495,5 +495,45 @@
     "deleteFailed": "Unable to delete the contact."
   },
   "privacy": "Your contacts are stored only in this browser. Nobody is automatically called or notified."
+},
+"printPlan": {
+  "title": "My plan on paper",
+  "description": "Print my personal safety plan or save it as a PDF.",
+  "back": "Back to my plan",
+  "print": "Print / PDF",
+  "nameLabel": "Name on the document (optional)",
+  "namePlaceholder": "My name",
+  "documentLabel": "Personal safety plan",
+  "name": "Name",
+  "printedOn": "Printed on",
+  "date": "Date",
+  "supportNote": "If I don't feel safe, I will ask for help immediately.",
+  "sections": {
+    "signals": "My warning signs",
+    "helpingActions": "Helpful actions — what I can do",
+    "supportActions": "Helpful actions — what others can do",
+    "unhelpfulActions": "Unhelpful actions — what I should avoid",
+    "unhelpfulSupportActions": "Unhelpful actions — what others should avoid"
+  },
+  "footer": "My personal safety plan · Houvast",
+  "pageNumber": "Phase {{number}} of {{total}}"
+},
+"supportPrint": {
+  "title": "For my care team",
+  "description": "An overview of my warning signs and the support I need.",
+  "nameLabel": "My name (optional)",
+  "includeTriggers": "Include my personal triggers",
+  "includeGreen": "Include my green phase",
+  "print": "Print / save as PDF",
+  "privacy": "Review the information and translations before sharing this document. You decide what personal information you want to share.",
+  "documentLabel": "Personal support overview",
+  "heading": "How can you help me?",
+  "emergencyNote": "When I don't feel safe, I need immediate support. Please stay with me and seek professional help.",
+  "supportActions": "What others can do",
+  "unhelpfulActions": "What others should avoid",
+  "avoid": "What doesn't help me",
+  "triggers": "My triggers",
+  "empty": "No personal needs have been added.",
+  "footer": "Houvast · My personal safety plan"
 }
 }

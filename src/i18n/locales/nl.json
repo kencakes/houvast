@@ -419,5 +419,45 @@
     "deleteFailed": "Verwijderen is niet gelukt."
   },
   "privacy": "Je contacten worden enkel in deze browser bewaard. Er wordt niemand automatisch gebeld of verwittigd."
+},
+"printPlan": {
+  "title": "Mijn plan op papier",
+  "description": "Druk mijn signaleringsplan af of bewaar het als PDF.",
+  "back": "Terug naar mijn plan",
+  "print": "Afdrukken / PDF",
+  "nameLabel": "Naam op het document (optioneel)",
+  "namePlaceholder": "Mijn naam",
+  "documentLabel": "Persoonlijk signaleringsplan",
+  "name": "Naam",
+  "printedOn": "Afgedrukt op",
+  "date": "Datum",
+  "supportNote": "Als ik mij niet veilig voel, vraag ik onmiddellijk hulp.",
+  "sections": {
+    "signals": "Mijn signalen",
+    "helpingActions": "Helpende acties — ik",
+    "supportActions": "Helpende acties — mijn omgeving",
+    "unhelpfulActions": "Niet-helpende acties — ik",
+    "unhelpfulSupportActions": "Niet-helpende acties — mijn omgeving"
+  },
+  "footer": "Mijn signaleringsplan · Houvast",
+  "pageNumber": "Fase {{number}} van {{total}}"
+},
+"supportPrint": {
+  "title": "Voor mijn hulpverleners",
+  "description": "Een overzicht van mijn signalen en de ondersteuning die ik nodig heb.",
+  "nameLabel": "Mijn naam (optioneel)",
+  "includeTriggers": "Mijn persoonlijke triggers opnemen",
+  "includeGreen": "Ook mijn groene fase opnemen",
+  "print": "Afdrukken / opslaan als PDF",
+  "privacy": "Controleer de inhoud voordat je dit overzicht deelt. Jij bepaalt welke persoonlijke informatie je wil tonen.",
+  "documentLabel": "Persoonlijk ondersteuningsoverzicht",
+  "heading": "Hoe kan je mij helpen?",
+  "emergencyNote": "Wanneer ik mij niet veilig voel, heb ik onmiddellijke ondersteuning nodig. Blijf bij mij en schakel professionele hulp in.",
+  "supportActions": "Wat anderen kunnen doen",
+  "unhelpfulActions": "Wat anderen beter niet doen",
+  "avoid": "Wat mij niet helpt",
+  "triggers": "Mijn triggers",
+  "empty": "Geen persoonlijke behoeften ingevuld.",
+  "footer": "Houvast · Mijn persoonlijk signaleringsplan"
 }
 }
