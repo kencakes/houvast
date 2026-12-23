@@ -28,7 +28,15 @@ import PersonalSupport from "../../components/support/PersonalSupport/PersonalSu
 import styles from "./Help.module.css";
 
 export default function Help() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+
+  const offlineFile =
+    i18n.resolvedLanguage === "en"
+      ? "noodkaart-en.html"
+      : "noodkaart.html";
+
+  const offlineCardUrl =
+    `${import.meta.env.BASE_URL}${offlineFile}`;
 
   const [showCard, setShowCard] = useState(false);
 
@@ -197,8 +205,8 @@ export default function Help() {
         </p>
 
         <a
-          href={`${import.meta.env.BASE_URL}noodkaart.html`}
-          download="houvast-noodkaart.html"
+          href={offlineCardUrl}
+          download={`houvast-${offlineFile}`}
           className={styles.primaryButton}
         >
           <Download size={18} />
@@ -207,7 +215,7 @@ export default function Help() {
         </a>
 
         <a
-          href={`${import.meta.env.BASE_URL}noodkaart.html`}
+          href={offlineCardUrl}
           target="_blank"
           rel="noopener noreferrer"
           className={styles.offlineLink}

@@ -535,5 +535,11 @@
   "triggers": "My triggers",
   "empty": "No personal needs have been added.",
   "footer": "Houvast · My personal safety plan"
+},
+"offline": {
+  "title": "Even without internet.",
+  "description": "Save my emergency card on my device so I can show it even without internet.",
+  "download": "Download emergency card",
+  "view": "View emergency card"
 }
 }
