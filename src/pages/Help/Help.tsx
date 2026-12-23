@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 import {
   HeartHandshake,
@@ -15,24 +17,54 @@ import {
   MessageDialog,
 } from "../../components/communication/MessageDisplay/MessageDisplay";
 
-import { helpCard } from "../../data/communication";
-import styles from "./Help.module.css";
+import {
+  helpCard as defaultHelpCard,
+} from "../../data/communication";
+
 import EmergencyContacts from "../../components/support/EmergencyContacts/EmergencyContacts";
+
 import PersonalSupport from "../../components/support/PersonalSupport/PersonalSupport";
-import { Link } from "react-router-dom";
+
+import styles from "./Help.module.css";
 
 export default function Help() {
+  const { t } = useTranslation();
+
   const [showCard, setShowCard] = useState(false);
+
+  /* Translate emergency communication card */
+
+  const helpCard = {
+    ...defaultHelpCard,
+
+    title: t("communication.cards.urgent-help.title", {
+      defaultValue: defaultHelpCard.title,
+    }),
+
+    message: t(
+      "communication.cards.urgent-help.message",
+      {
+        defaultValue: defaultHelpCard.message,
+      }
+    ),
+  };
 
   return (
     <section className={styles.page}>
+      {/* Page heading */}
+
       <header className={styles.header}>
         <h1>
-          Ik heb nu hulp nodig<span>.</span>
+          {t("help.title")}
+          <span>.</span>
         </h1>
 
-        <p>Je hoeft niet eerst alles uit te leggen.</p>
+        <p>
+          {t("help.description")}
+        </p>
       </header>
+
+      {/* Emergency communication card */}
 
       <article className={styles.helpCard}>
         <div className={styles.cardIcon}>
@@ -46,17 +78,19 @@ export default function Help() {
           onClick={() => setShowCard(true)}
         >
           <Maximize size={20} />
-          Toon hulpkaartje groot
+
+          {t("help.card.show")}
         </button>
 
         <p className={styles.disclaimer}>
-          Toon dit kaartje aan iemand.
-          Er wordt geen automatische melding verstuurd.
+          {t("help.card.disclaimer")}
         </p>
       </article>
 
+      {/* Immediate steps */}
+
       <section className={styles.stepsCard}>
-        <h2>Wat doe ik nu?</h2>
+        <h2>{t("help.steps.title")}</h2>
 
         <div className={styles.steps}>
           <article className={styles.step}>
@@ -65,12 +99,12 @@ export default function Help() {
             </div>
 
             <div>
-              <h3>Zoek onmiddellijk iemand op.</h3>
+              <h3>
+                {t("help.steps.findSomeone.title")}
+              </h3>
 
               <p>
-                Ga naar de verpleging of iemand die
-                je vertrouwt. Blijf bij iemand wanneer
-                je je niet veilig voelt.
+                {t("help.steps.findSomeone.description")}
               </p>
             </div>
           </article>
@@ -81,12 +115,12 @@ export default function Help() {
             </div>
 
             <div>
-              <h3>Toon mijn hulpkaartje.</h3>
+              <h3>
+                {t("help.steps.showCard.title")}
+              </h3>
 
               <p>
-                Vraag iemand om bij je te blijven en
-                professionele hulp in te schakelen.
-                Je hoeft niet alles uit te leggen.
+                {t("help.steps.showCard.description")}
               </p>
             </div>
           </article>
@@ -97,27 +131,31 @@ export default function Help() {
             </div>
 
             <div>
-              <h3>Vraag hulp om veilig te blijven.</h3>
+              <h3>
+                {t("help.steps.safety.title")}
+              </h3>
 
               <p>
-                Laat iemand je helpen om je omgeving
-                veilig te maken.
+                {t("help.steps.safety.description")}
               </p>
             </div>
           </article>
         </div>
       </section>
 
-      <EmergencyContacts/>
+      {/* Emergency contacts */}
+
+      <EmergencyContacts />
+
+      {/* Immediate danger */}
 
       <section className={styles.emergencyCard}>
-        <h3>Onmiddellijk gevaar?</h3>
+        <h3>
+          {t("help.emergency.title")}
+        </h3>
 
         <p>
-          Roep op de afdeling onmiddellijk de
-          verpleging erbij. Bel 112 bij acuut gevaar
-          of een medische noodsituatie als je geen
-          directe hulp ter plaatse krijgt.
+          {t("help.emergency.description")}
         </p>
 
         <a
@@ -125,49 +163,60 @@ export default function Help() {
           className={styles.emergencyButton}
         >
           <Phone size={20} />
-          Bel 112
+
+          {t("help.emergency.call")}
         </a>
       </section>
 
+      {/* Personal boundaries and needs */}
+
       <PersonalSupport quickMode />
-      
+
+      {/* Care team version */}
+
       <Link
         to="/support/print"
         className={styles.primaryButton}
       >
-        Bekijk mijn hulpverlenersversie
+        {t("help.supportVersion")}
       </Link>
+
+      {/* Offline emergency card */}
 
       <section className={styles.offlineCard}>
         <div className={styles.offlineIcon}>
-            <WifiOff size={25} />
+          <WifiOff size={25} />
         </div>
 
-        <h2>Ook zonder internet.</h2>
+        <h2>
+          {t("help.offline.title")}
+        </h2>
 
         <p>
-            Bewaar mijn noodkaart op mijn toestel,
-            zodat ik hem ook zonder internet kan tonen.
+          {t("help.offline.description")}
         </p>
 
         <a
-            href={`${import.meta.env.BASE_URL}noodkaart.html`}
-            download="houvast-noodkaart.html"
-            className={styles.primaryButton}
+          href={`${import.meta.env.BASE_URL}noodkaart.html`}
+          download="houvast-noodkaart.html"
+          className={styles.primaryButton}
         >
-            <Download size={18} />
-            Download noodkaart
+          <Download size={18} />
+
+          {t("help.offline.download")}
         </a>
 
         <a
-            href={`${import.meta.env.BASE_URL}noodkaart.html`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.offlineLink}
+          href={`${import.meta.env.BASE_URL}noodkaart.html`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={styles.offlineLink}
         >
-            Bekijk noodkaart
+          {t("help.offline.view")}
         </a>
-        </section>
+      </section>
+
+      {/* Full-screen emergency card */}
 
       {showCard && (
         <MessageDialog

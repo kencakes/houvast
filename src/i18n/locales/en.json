@@ -423,5 +423,40 @@
       "message": "I find it difficult to ask for help myself. It would help me if you could come and check on me."
     }
   }
+},
+"help": {
+  "title": "I need help right now",
+  "description": "You don't have to explain everything first.",
+  "card": {
+    "show": "Show help card full-screen",
+    "disclaimer": "Show this card to someone. No notification is sent automatically."
+  },
+  "steps": {
+    "title": "What do I do now?",
+    "findSomeone": {
+      "title": "Find someone immediately.",
+      "description": "Go to a member of the nursing staff or someone you trust. Stay with someone if you don't feel safe."
+    },
+    "showCard": {
+      "title": "Show my help card.",
+      "description": "Ask someone to stay with you and seek professional help. You don't need to explain everything."
+    },
+    "safety": {
+      "title": "Ask for help to stay safe.",
+      "description": "Ask someone to help make your surroundings safe."
+    }
+  },
+  "emergency": {
+    "title": "Immediate danger?",
+    "description": "If you are on the ward, alert the nursing staff immediately. Call 112 in case of immediate danger or a medical emergency if help is not immediately available on site.",
+    "call": "Call 112"
+  },
+  "supportVersion": "View my care team version",
+  "offline": {
+    "title": "Even without internet.",
+    "description": "Save my emergency card on my device so I can show it even without internet.",
+    "download": "Download emergency card (Dutch)",
+    "view": "View emergency card (Dutch)"
+  }
 }
 }

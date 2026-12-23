@@ -299,5 +299,88 @@
     "description": "Een plekje voor de kleine dingen die bij mij horen.",
     "button": "Bekijk mijn gelukjes"
   }
+},
+"communication": {
+  "title": "Als praten moeilijk is",
+  "description": "Soms is het makkelijker om te laten zien wat ik nodig heb.",
+  "newCard": "Nieuw kaartje",
+  "tones": {
+    "urgent": "Hulp nodig",
+    "calm": "Communicatie",
+    "overwhelmed": "Overweldigd",
+    "connection": "Verbinding",
+    "boundaries": "Grenzen"
+  },
+  "form": {
+    "heading": "Mijn communicatiekaartje",
+    "title": "Titel",
+    "titlePlaceholder": "Wat wil ik duidelijk maken?",
+    "message": "Mijn boodschap",
+    "messagePlaceholder": "Schrijf hier wat je wil zeggen...",
+    "category": "Categorie",
+    "save": "Kaartje opslaan",
+    "cancel": "Annuleren"
+  },
+  "actions": {
+    "show": "Toon kaartje",
+    "edit": "Bewerken",
+    "delete": "Verwijderen",
+    "editLabel": "Bewerk {{title}}",
+    "deleteLabel": "Verwijder {{title}}"
+  },
+  "confirm": {
+    "delete": "Wil je dit kaartje verwijderen?"
+  },
+  "feedback": {
+    "saved": "Je kaartje is opgeslagen.",
+    "saveFailed": "Het opslaan is niet gelukt.",
+    "deleted": "Je kaartje is verwijderd.",
+    "deleteFailed": "Het verwijderen is niet gelukt."
+  },
+  "display": {
+    "label": "Communicatiekaartje",
+    "close": "Sluit kaartje",
+    "copy": "Kopieer tekst",
+    "copied": "Gekopieerd",
+    "copySuccess": "Tekst gekopieerd.",
+    "copyFailed": "Kopiëren is niet gelukt. Je kan de tekst selecteren of het kaartje tonen.",
+    "disclaimer": "Dit kaartje wordt niet automatisch verstuurd. Je kan het rechtstreeks aan iemand tonen.",
+    "urgentNote": "Als ik mij niet veilig voel, vraag ik onmiddellijk iemand om bij mij te blijven en professionele hulp in te schakelen."
+  }
+},
+"help": {
+  "title": "Ik heb nu hulp nodig",
+  "description": "Je hoeft niet eerst alles uit te leggen.",
+  "card": {
+    "show": "Toon hulpkaartje groot",
+    "disclaimer": "Toon dit kaartje aan iemand. Er wordt geen automatische melding verstuurd."
+  },
+  "steps": {
+    "title": "Wat doe ik nu?",
+    "findSomeone": {
+      "title": "Zoek onmiddellijk iemand op.",
+      "description": "Ga naar de verpleging of iemand die je vertrouwt. Blijf bij iemand wanneer je je niet veilig voelt."
+    },
+    "showCard": {
+      "title": "Toon mijn hulpkaartje.",
+      "description": "Vraag iemand om bij je te blijven en professionele hulp in te schakelen. Je hoeft niet alles uit te leggen."
+    },
+    "safety": {
+      "title": "Vraag hulp om veilig te blijven.",
+      "description": "Laat iemand je helpen om je omgeving veilig te maken."
+    }
+  },
+  "emergency": {
+    "title": "Onmiddellijk gevaar?",
+    "description": "Roep op de afdeling onmiddellijk de verpleging erbij. Bel 112 bij acuut gevaar of een medische noodsituatie als je geen directe hulp ter plaatse krijgt.",
+    "call": "Bel 112"
+  },
+  "supportVersion": "Bekijk mijn hulpverlenersversie",
+  "offline": {
+    "title": "Ook zonder internet.",
+    "description": "Bewaar mijn noodkaart op mijn toestel, zodat ik hem ook zonder internet kan tonen.",
+    "download": "Download noodkaart",
+    "view": "Bekijk noodkaart"
+  }
 }
 }
