@@ -29,5 +29,52 @@
     "label": "Taal",
     "dutch": "Nederlands",
     "english": "Engels"
-  }
+  },
+    "dashboard": {
+    "hero": {
+        "label": "Mijn veilige plek",
+        "titleFirst": "Even stilstaan",
+        "titleSecond": "bij mezelf",
+        "description": "Een plek om mijn signalen te herkennen, te ontdekken wat ik nodig heb en hulp te vragen als het lastig wordt.",
+        "button": "Bekijk mijn plan",
+        "imageAlt": "Een woestijnbuizerd bij een rustig meer"
+    },
+    "phases": {
+        "title": "Mijn drie fases",
+        "description": "Bekijk de fase die je wil leren herkennen.",
+        "fullPlan": "Volledig plan"
+    },
+    "focus": {
+        "title": "Wat merk ik bij mezelf?",
+        "empty": "Nog geen signalen toegevoegd.",
+        "button": "Mijn signalen en acties",
+        "helpTitle": "Ik heb hulp nodig",
+        "helpDescription": "Ik hoef dit niet alleen op te lossen. Als ik mij niet veilig voel, vraag ik onmiddellijk hulp.",
+        "helpButton": "Toon mijn hulpkaartje"
+    },
+    "toolbox": {
+        "title": "Wat geeft me houvast?",
+        "description": "Kleine dingen die ik kan proberen wanneer ik daar ruimte voor heb.",
+        "button": "Bekijk mijn toolbox",
+        "nature": "Natuur",
+        "music": "Muziek",
+        "creativity": "Creativiteit",
+        "animals": "Dieren"
+    }
+    },
+    "phases": {
+    "label": "Fase {{number}}",
+    "green": {
+        "title": "Stabiel",
+        "description": "Ik voel mij meer in evenwicht."
+    },
+    "orange": {
+        "title": "Ontregeld",
+        "description": "Mijn spanning begint op te lopen."
+    },
+    "red": {
+        "title": "Meer ontregeld",
+        "description": "Ik heb ondersteuning nodig."
+    }
+    }
 }

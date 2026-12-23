@@ -29,5 +29,52 @@
     "label": "Language",
     "dutch": "Dutch",
     "english": "English"
-  }
+  },
+  "dashboard": {
+  "hero": {
+    "label": "My safe space",
+    "titleFirst": "Taking a moment",
+    "titleSecond": "for myself",
+    "description": "A place to recognise my warning signs, discover what I need and ask for help when things get difficult.",
+    "button": "View my plan",
+    "imageAlt": "A Harris's hawk beside a peaceful lake"
+  },
+  "phases": {
+        "title": "My three phases",
+        "description": "Explore the phase you want to learn to recognise.",
+        "fullPlan": "Full plan"
+    },
+    "focus": {
+        "title": "What am I noticing in myself?",
+        "empty": "No warning signs added yet.",
+        "button": "My warning signs and actions",
+        "helpTitle": "I need help",
+        "helpDescription": "I don't have to deal with this alone. If I don't feel safe, I will ask for help immediately.",
+        "helpButton": "Show my help card"
+    },
+    "toolbox": {
+        "title": "What helps me feel grounded?",
+        "description": "Little things I can try when I have the space for them.",
+        "button": "Explore my toolbox",
+        "nature": "Nature",
+        "music": "Music",
+        "creativity": "Creativity",
+        "animals": "Animals"
+    }
+    },
+    "phases": {
+    "label": "Phase {{number}}",
+    "green": {
+        "title": "Stable",
+        "description": "I feel more balanced."
+    },
+    "orange": {
+        "title": "Struggling",
+        "description": "My distress is starting to increase."
+    },
+    "red": {
+        "title": "In distress",
+        "description": "I need support."
+    }
+}
 }
