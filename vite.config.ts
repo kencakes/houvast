@@ -24,7 +24,7 @@ export default defineConfig({
 
       manifest: {
         id: base,
-        name: "Houvast — Mijn signaleringsplan",
+        name: "Houvast",
         short_name: "Houvast",
 
         description:

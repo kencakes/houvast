@@ -19,17 +19,20 @@ export default function LanguageSwitcher({
     i18n.resolvedLanguage === "en" ? "en" : "nl";
 
   useEffect(() => {
-    document.documentElement.lang = currentLanguage;
+    document.documentElement.lang =
+        currentLanguage === "en" ? "en-GB" : "nl-BE";
+
+    document.title = `Houvast — ${t("app.subtitle")}`;
 
     try {
-      localStorage.setItem(
+        localStorage.setItem(
         "houvast-language",
         currentLanguage
-      );
+        );
     } catch {
-      // Language switching still works without storage.
+        // Language switching still works without storage.
     }
-  }, [currentLanguage]);
+    }, [currentLanguage, t]);
 
   function changeLanguage(language: Language) {
     void i18n.changeLanguage(language);
