@@ -1,34 +1,44 @@
-
 import { Link } from "react-router-dom";
 import { Sparkles, Heart } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 import { useToolbox } from "../../../hooks/useToolbox";
 
 import styles from "./SmallMoments.module.css";
 
 export default function SmallMoments() {
+  const { t } = useTranslation();
+
   const { items } = useToolbox();
 
   const moments = items
     .filter((item) => item.category === "joy")
     .sort(
-      (a, b) => Number(Boolean(b.custom)) -
+      (a, b) =>
+        Number(Boolean(b.custom)) -
         Number(Boolean(a.custom))
     )
     .slice(0, 4);
 
   return (
     <section className={styles.section}>
+      {/* Section heading */}
+
       <div className={styles.sectionHeader}>
         <div>
           <div className={styles.heading}>
-            <Sparkles size={24} strokeWidth={1.6} />
-            <h2>Mijn kleine gelukjes.</h2>
+            <Sparkles
+              size={24}
+              strokeWidth={1.6}
+            />
+
+            <h2>
+              {t("toolbox.moments.title")}.
+            </h2>
           </div>
 
           <p>
-            Een plekje voor de kleine dingen
-            die bij mij horen.
+            {t("toolbox.moments.description")}
           </p>
         </div>
 
@@ -36,9 +46,11 @@ export default function SmallMoments() {
           to="/toolbox?category=joy"
           className={styles.textLink}
         >
-          Bekijk mijn gelukjes
+          {t("toolbox.moments.button")}
         </Link>
       </div>
+
+      {/* Personal moments */}
 
       <div className={styles.grid}>
         {moments.map((moment) => (
