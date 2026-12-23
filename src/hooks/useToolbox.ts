@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { defaultToolboxItems } from "../data/toolbox";
 import type { ToolboxItem } from "../types/toolbox";
+import { useTranslation } from "react-i18next";
 
 const STORAGE_KEY = "houvast-toolbox-v1";
 
@@ -39,11 +40,27 @@ function loadToolbox(): ToolboxState {
 }
 
 export function useToolbox() {
+  const { t } = useTranslation();
+
   const [state, setState] =
     useState<ToolboxState>(loadToolbox);
 
   const items = [
-    ...defaultToolboxItems,
+    ...defaultToolboxItems.map((item) => ({
+      ...item,
+
+      title: t(`toolbox.items.${item.id}.title`, {
+        defaultValue: item.title,
+      }),
+
+      description: t(
+        `toolbox.items.${item.id}.description`,
+        {
+          defaultValue: item.description,
+        }
+      ),
+    })),
+
     ...state.customItems,
   ];
 

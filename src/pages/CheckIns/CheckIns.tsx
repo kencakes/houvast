@@ -1,6 +1,6 @@
-
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 import {
   Activity,
@@ -12,27 +12,16 @@ import {
   Save,
 } from "lucide-react";
 
-import {
-  getSignalGroups,
-  createEmptySignalGroups,
-  signalCategories,
-} from "../../utils/signals";
-
 import PhaseCard from "../../components/phases/PhaseCard/PhaseCard";
 import { usePhasePlan } from "../../hooks/usePhasePlan";
 import { useCheckIns } from "../../hooks/useCheckIns";
 
 import type { PhaseId } from "../../types/phase";
-
 import styles from "./CheckIns.module.css";
 
-const phaseLabels = {
-  green: "Stabiel",
-  orange: "Ontregeld",
-  red: "Meer ontregeld",
-};
-
 export default function CheckIns() {
+  const { t, i18n } = useTranslation();
+
   const { phases } = usePhasePlan();
 
   const {
@@ -41,6 +30,11 @@ export default function CheckIns() {
     deleteCheckIn,
     clearHistory,
   } = useCheckIns();
+
+  const locale =
+    i18n.resolvedLanguage === "en"
+      ? "en-GB"
+      : "nl-BE";
 
   const [selectedPhase, setSelectedPhase] =
     useState<PhaseId | null>(null);
@@ -58,20 +52,29 @@ export default function CheckIns() {
     (phase) => phase.id === selectedPhase
   );
 
-  const signalGroups = currentPhase
-  ? getSignalGroups(currentPhase)
-  : createEmptySignalGroups();
+  /* Preserve selected options when changing language */
 
-  const visibleSignalCategories =
-    signalCategories.filter(
-      ({ id }) => signalGroups[id].length > 0
-    );
+  const availableSignals = Array.from(
+    new Set([
+      ...(currentPhase?.signals ?? []),
+      ...signals,
+    ])
+  );
+
+  const availableActions = Array.from(
+    new Set([
+      ...(currentPhase?.helpingActions ?? []),
+      ...helpfulActions,
+    ])
+  );
 
   const canSave =
     selectedPhase !== null ||
     signals.length > 0 ||
     helpfulActions.length > 0 ||
     note.trim().length > 0;
+
+  /* Select phase */
 
   function selectPhase(id: PhaseId | null) {
     if (selectedPhase === id) return;
@@ -82,6 +85,8 @@ export default function CheckIns() {
     setFeedback("");
   }
 
+  /* Toggle signals */
+
   function toggleSignal(signal: string) {
     setSignals((previous) =>
       previous.includes(signal)
@@ -90,6 +95,8 @@ export default function CheckIns() {
     );
   }
 
+  /* Toggle helpful actions */
+
   function toggleHelpfulAction(action: string) {
     setHelpfulActions((previous) =>
       previous.includes(action)
@@ -97,6 +104,8 @@ export default function CheckIns() {
         : [...previous, action]
     );
   }
+
+  /* Save check-in */
 
   function handleSave() {
     if (!canSave) return;
@@ -113,35 +122,41 @@ export default function CheckIns() {
       setSignals([]);
       setHelpfulActions([]);
       setNote("");
-      setFeedback("Je check-in is opgeslagen.");
+      setFeedback("checkIns.feedback.saved");
     } else {
-      setFeedback("Het opslaan is niet gelukt.");
+      setFeedback("checkIns.feedback.saveFailed");
     }
   }
 
+  /* Delete check-in */
+
   function handleDelete(id: string) {
-    if (!window.confirm("Wil je deze check-in verwijderen?")) {
+    if (
+      !window.confirm(t("checkIns.confirm.delete"))
+    ) {
       return;
     }
 
     if (deleteCheckIn(id)) {
-      setFeedback("Je check-in is verwijderd.");
+      setFeedback("checkIns.feedback.deleted");
     } else {
-      setFeedback("Het verwijderen is niet gelukt.");
+      setFeedback("checkIns.feedback.deleteFailed");
     }
   }
 
+  /* Clear history */
+
   function handleClearHistory() {
     const confirmed = window.confirm(
-      "Wil je je volledige check-in geschiedenis verwijderen?"
+      t("checkIns.confirm.clear")
     );
 
     if (!confirmed) return;
 
     if (clearHistory()) {
-      setFeedback("Je geschiedenis is verwijderd.");
+      setFeedback("checkIns.feedback.cleared");
     } else {
-      setFeedback("Het verwijderen is niet gelukt.");
+      setFeedback("checkIns.feedback.deleteFailed");
     }
   }
 
@@ -150,11 +165,13 @@ export default function CheckIns() {
       {/* Heading */}
 
       <header className={styles.header}>
-        <h1>Even inchecken<span>.</span></h1>
+        <h1>
+          {t("checkIns.title")}
+          <span>.</span>
+        </h1>
 
         <p>
-          Een moment om stil te staan bij hoe het
-          met mij gaat, zonder verwachtingen.
+          {t("checkIns.description")}
         </p>
       </header>
 
@@ -163,10 +180,12 @@ export default function CheckIns() {
       <section>
         <div className={styles.sectionHeader}>
           <div>
-            <h2>Hoe gaat het met mij?</h2>
+            <h2>
+              {t("checkIns.phase.title")}
+            </h2>
 
             <p>
-              Welke fase herken ik op dit moment?
+              {t("checkIns.phase.description")}
             </p>
           </div>
 
@@ -175,7 +194,7 @@ export default function CheckIns() {
               className={styles.textButton}
               onClick={() => selectPhase(null)}
             >
-              Geen fase kiezen
+              {t("checkIns.phase.none")}
             </button>
           )}
         </div>
@@ -199,17 +218,20 @@ export default function CheckIns() {
           <HeartHandshake size={26} />
 
           <div>
-            <strong>Ik hoef dit niet alleen te doen.</strong>
+            <strong>
+              {t("checkIns.support.title")}
+            </strong>
 
             <p>
-              Als ik mij niet veilig voel, vraag ik
-              meteen hulp. Ik hoef mijn check-in
-              niet eerst af te werken.
+              {t("checkIns.support.description")}
             </p>
           </div>
 
-          <Link to="/help" className={styles.supportButton}>
-            Ik heb hulp nodig
+          <Link
+            to="/help"
+            className={styles.supportButton}
+          >
+            {t("navigation.help")}
           </Link>
         </div>
       )}
@@ -218,82 +240,88 @@ export default function CheckIns() {
 
       {currentPhase && (
         <div className={styles.reflectionGrid}>
+          {/* Signals */}
+
           <section className={styles.reflectionCard}>
             <div className={styles.cardIcon}>
-              <Activity size={23} strokeWidth={1.7} />
+              <Activity
+                size={23}
+                strokeWidth={1.7}
+              />
             </div>
 
-            <h2>Wat merk ik bij mezelf?</h2>
+            <h2>
+              {t("checkIns.signals.title")}
+            </h2>
 
-            <p>Welke signalen herken ik?</p>
+            <p>
+              {t("checkIns.signals.description")}
+            </p>
 
-            <div className={styles.signalGroups}>
-              {visibleSignalCategories.map((category) => (
-                <div
-                  key={category.id}
-                  className={styles.signalGroup}
-                  data-category={category.id}
+            <div className={styles.options}>
+              {availableSignals.map((signal, index) => (
+                <label
+                  key={`signal-${index}`}
+                  className={styles.option}
                 >
-                  <h3>{category.title}</h3>
+                  <input
+                    type="checkbox"
+                    checked={signals.includes(signal)}
+                    onChange={() => toggleSignal(signal)}
+                  />
 
-                  <div className={styles.options}>
-                    {signalGroups[category.id].map(
-                      (signal, index) => (
-                        <label
-                          key={`${category.id}-${index}`}
-                          className={styles.option}
-                        >
-                          <input
-                            type="checkbox"
-                            checked={signals.includes(signal)}
-                            onChange={() => toggleSignal(signal)}
-                          />
-
-                          <span>{signal}</span>
-                        </label>
-                      )
-                    )}
-                  </div>
-                </div>
+                  <span>{signal}</span>
+                </label>
               ))}
 
-              {visibleSignalCategories.length === 0 && (
-                <p>Ik heb nog geen signalen toegevoegd.</p>
+              {availableSignals.length === 0 && (
+                <p>
+                  {t("checkIns.signals.empty")}
+                </p>
               )}
             </div>
           </section>
 
+          {/* Helpful actions */}
+
           <section className={styles.reflectionCard}>
             <div className={styles.cardIcon}>
-              <Sprout size={23} strokeWidth={1.7} />
+              <Sprout
+                size={23}
+                strokeWidth={1.7}
+              />
             </div>
 
-            <h2>Wat heeft mij geholpen?</h2>
+            <h2>
+              {t("checkIns.actions.title")}
+            </h2>
 
-            <p>Vul alleen in wat bij dit moment past.</p>
+            <p>
+              {t("checkIns.actions.description")}
+            </p>
 
             <div className={styles.options}>
-              {currentPhase.helpingActions.map(
-                (action, index) => (
-                  <label
-                    key={`action-${index}`}
-                    className={styles.option}
-                  >
-                    <input
-                      type="checkbox"
-                      checked={helpfulActions.includes(action)}
-                      onChange={() =>
-                        toggleHelpfulAction(action)
-                      }
-                    />
+              {availableActions.map((action, index) => (
+                <label
+                  key={`action-${index}`}
+                  className={styles.option}
+                >
+                  <input
+                    type="checkbox"
+                    checked={helpfulActions.includes(action)}
+                    onChange={() =>
+                      toggleHelpfulAction(action)
+                    }
+                  />
 
-                    <span>{action}</span>
-                  </label>
-                )
-              )}
+                  <span>{action}</span>
+                </label>
+              ))}
 
-              {currentPhase.helpingActions.length === 0 && (
-                <p>Ik heb nog geen acties toegevoegd.</p>
+              {availableActions.length === 0 && (
+                <p>
+                  {t("checkIns.actions.empty")}
+                </p>
               )}
             </div>
           </section>
@@ -304,22 +332,28 @@ export default function CheckIns() {
 
       <section className={styles.reflectionCard}>
         <div className={styles.cardIcon}>
-          <NotebookPen size={23} strokeWidth={1.7} />
+          <NotebookPen
+            size={23}
+            strokeWidth={1.7}
+          />
         </div>
 
-        <h2>Mijn persoonlijke notities</h2>
+        <h2>
+          {t("checkIns.notes.title")}
+        </h2>
 
         <p>
-          Wat wil ik onthouden of later bespreken?
-          Dit mag ik ook leeg laten.
+          {t("checkIns.notes.description")}
         </p>
 
         <textarea
           className={styles.textarea}
-          aria-label="Mijn persoonlijke notities"
+          aria-label={t("checkIns.notes.title")}
           value={note}
-          onChange={(event) => setNote(event.target.value)}
-          placeholder="Vandaag merk ik..."
+          onChange={(event) =>
+            setNote(event.target.value)
+          }
+          placeholder={t("checkIns.notes.placeholder")}
           maxLength={5000}
           rows={5}
         />
@@ -330,13 +364,19 @@ export default function CheckIns() {
           disabled={!canSave}
         >
           <Save size={18} />
-          Check-in opslaan
+
+          {t("checkIns.save")}
         </button>
       </section>
 
+      {/* Feedback */}
+
       {feedback && (
-        <p className={styles.feedback} role="status">
-          {feedback}
+        <p
+          className={styles.feedback}
+          role="status"
+        >
+          {t(feedback)}
         </p>
       )}
 
@@ -345,11 +385,12 @@ export default function CheckIns() {
       <section className={styles.history}>
         <div className={styles.sectionHeader}>
           <div>
-            <h2>Mijn eerdere check-ins</h2>
+            <h2>
+              {t("checkIns.history.title")}
+            </h2>
 
             <p>
-              Een overzicht van momenten waarop ik
-              heb stilgestaan bij mezelf.
+              {t("checkIns.history.description")}
             </p>
           </div>
 
@@ -358,20 +399,24 @@ export default function CheckIns() {
               className={styles.clearButton}
               onClick={handleClearHistory}
             >
-              Geschiedenis wissen
+              {t("checkIns.history.clear")}
             </button>
           )}
         </div>
 
         {checkIns.length === 0 ? (
           <div className={styles.emptyState}>
-            <CalendarDays size={34} strokeWidth={1.4} />
+            <CalendarDays
+              size={34}
+              strokeWidth={1.4}
+            />
 
-            <h3>Nog geen check-ins</h3>
+            <h3>
+              {t("checkIns.history.emptyTitle")}
+            </h3>
 
             <p>
-              Ik kan hier iets bijhouden wanneer
-              ik daar behoefte aan heb.
+              {t("checkIns.history.emptyDescription")}
             </p>
           </div>
         ) : (
@@ -390,7 +435,7 @@ export default function CheckIns() {
                     >
                       {new Date(
                         entry.createdAt
-                      ).toLocaleString("nl-BE", {
+                      ).toLocaleString(locale, {
                         day: "numeric",
                         month: "long",
                         year: "numeric",
@@ -401,23 +446,27 @@ export default function CheckIns() {
 
                     <span className={styles.phaseBadge}>
                       {entry.phase
-                        ? phaseLabels[entry.phase]
-                        : "Geen fase gekozen"}
+                        ? t(`phases.${entry.phase}.title`)
+                        : t("checkIns.phase.noneSelected")}
                     </span>
                   </div>
 
                   <button
                     className={styles.deleteButton}
                     onClick={() => handleDelete(entry.id)}
-                    aria-label="Verwijder deze check-in"
+                    aria-label={t("checkIns.history.delete")}
                   >
                     <Trash2 size={18} />
                   </button>
                 </div>
 
+                {/* Saved signals */}
+
                 {entry.signals.length > 0 && (
                   <div className={styles.historySection}>
-                    <h4>Signalen</h4>
+                    <h4>
+                      {t("checkIns.signals.historyTitle")}
+                    </h4>
 
                     <ul>
                       {entry.signals.map((signal, index) => (
@@ -427,9 +476,13 @@ export default function CheckIns() {
                   </div>
                 )}
 
+                {/* Saved actions */}
+
                 {entry.helpfulActions.length > 0 && (
                   <div className={styles.historySection}>
-                    <h4>Wat heeft mij geholpen?</h4>
+                    <h4>
+                      {t("checkIns.actions.title")}
+                    </h4>
 
                     <ul>
                       {entry.helpfulActions.map(
@@ -441,9 +494,13 @@ export default function CheckIns() {
                   </div>
                 )}
 
+                {/* Saved note */}
+
                 {entry.note && (
                   <div className={styles.historySection}>
-                    <h4>Mijn notitie</h4>
+                    <h4>
+                      {t("checkIns.notes.historyTitle")}
+                    </h4>
 
                     <p className={styles.savedNote}>
                       {entry.note}
@@ -456,10 +513,10 @@ export default function CheckIns() {
         )}
       </section>
 
+      {/* Privacy */}
+
       <p className={styles.privacyNote}>
-        Mijn check-ins worden alleen opgeslagen
-        in deze browser en worden niet automatisch
-        met iemand gedeeld.
+        {t("checkIns.privacy")}
       </p>
     </div>
   );

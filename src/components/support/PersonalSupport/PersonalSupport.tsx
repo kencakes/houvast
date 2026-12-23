@@ -42,15 +42,26 @@ export default function PersonalSupport({
 }: PersonalSupportProps) {
   const { t } = useTranslation();
 
-  const { support, saveSupport } =
-    usePersonalSupport();
+  const {
+    support,
+    language,
+    saveSupport,
+  } = usePersonalSupport();
 
   const [draft, setDraft] =
     useState<PersonalSupportData | null>(null);
 
+  const [draftLanguage, setDraftLanguage] =
+    useState<"nl" | "en" | null>(null);
+
   const [showCard, setShowCard] = useState(false);
 
   const [feedback, setFeedback] = useState("");
+
+  /* Editing state */
+
+  const editingDraft =
+    draftLanguage === language ? draft : null;
 
   const hasContent = fields.some(
     ({ key }) => support[key].trim().length > 0
@@ -69,16 +80,46 @@ export default function PersonalSupport({
     })
     .join("\n\n");
 
-  /* Save personal support information */
+  /* Start editing */
+
+  function startEditing() {
+    if (
+      draft &&
+      draftLanguage !== language &&
+      !window.confirm(t("plan.confirm.unsaved"))
+    ) {
+      return;
+    }
+
+    setDraft({ ...support });
+    setDraftLanguage(language);
+    setFeedback("");
+  }
+
+  /* Cancel editing */
+
+  function cancelEditing() {
+    setDraft(null);
+    setDraftLanguage(null);
+    setFeedback("");
+  }
+
+  /* Save personal support */
 
   function handleSave() {
-    if (!draft) return;
+    if (!editingDraft) return;
 
-    if (saveSupport(draft)) {
+    if (saveSupport(editingDraft)) {
       setDraft(null);
-      setFeedback("personalSupport.feedback.saved");
+      setDraftLanguage(null);
+
+      setFeedback(
+        "personalSupport.feedback.saved"
+      );
     } else {
-      setFeedback("personalSupport.feedback.saveFailed");
+      setFeedback(
+        "personalSupport.feedback.saveFailed"
+      );
     }
   }
 
@@ -122,15 +163,15 @@ export default function PersonalSupport({
               >
                 <h3>{title}</h3>
 
-                {draft ? (
+                {editingDraft ? (
                   <textarea
                     aria-label={title}
-                    value={draft[field.key]}
+                    value={editingDraft[field.key]}
                     placeholder={placeholder}
                     rows={4}
                     onChange={(event) =>
                       setDraft({
-                        ...draft,
+                        ...editingDraft,
                         [field.key]: event.target.value,
                       })
                     }
@@ -149,7 +190,7 @@ export default function PersonalSupport({
 
       {/* Editing actions */}
 
-      {draft ? (
+      {editingDraft ? (
         <div className={styles.actions}>
           <button
             className={styles.primaryButton}
@@ -162,7 +203,7 @@ export default function PersonalSupport({
 
           <button
             className={styles.secondaryButton}
-            onClick={() => setDraft(null)}
+            onClick={cancelEditing}
           >
             <X size={18} />
 
@@ -171,23 +212,16 @@ export default function PersonalSupport({
         </div>
       ) : (
         <div className={styles.actions}>
-          {/* Edit button */}
-
           {!quickMode && (
             <button
               className={styles.secondaryButton}
-              onClick={() => {
-                setDraft({ ...support });
-                setFeedback("");
-              }}
+              onClick={startEditing}
             >
               <Pencil size={18} />
 
               {t("personalSupport.actions.edit")}
             </button>
           )}
-
-          {/* Show communication card */}
 
           {hasContent && (
             <button
@@ -199,8 +233,6 @@ export default function PersonalSupport({
               {t("personalSupport.actions.show")}
             </button>
           )}
-
-          {/* Empty quick mode */}
 
           {quickMode && !hasContent && (
             <Link

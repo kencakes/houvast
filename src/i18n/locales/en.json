@@ -189,5 +189,157 @@
   },
   "messageTitle": "What I need",
   "empty": "Not filled in yet."
+},
+"checkIns": {
+  "title": "Checking in",
+  "description": "A moment to reflect on how I'm feeling, without any expectations.",
+  "phase": {
+    "title": "How am I feeling?",
+    "description": "Which phase do I recognise in myself right now?",
+    "none": "Skip phase selection",
+    "noneSelected": "No phase selected"
+  },
+  "support": {
+    "title": "I don't have to do this alone.",
+    "description": "If I don't feel safe, I will ask for help immediately. I don't need to finish my check-in first."
+  },
+  "signals": {
+    "title": "What am I noticing in myself?",
+    "description": "Which warning signs do I recognise?",
+    "empty": "I haven't added any warning signs yet.",
+    "historyTitle": "Warning signs"
+  },
+  "actions": {
+    "title": "What has helped me?",
+    "description": "Only select what feels relevant to this moment.",
+    "empty": "I haven't added any helpful actions yet."
+  },
+  "notes": {
+    "title": "My personal notes",
+    "description": "What would I like to remember or discuss later? I can also leave this empty.",
+    "placeholder": "Today I'm noticing...",
+    "historyTitle": "My note"
+  },
+  "save": "Save check-in",
+  "history": {
+    "title": "My previous check-ins",
+    "description": "An overview of the moments I've taken to reflect on how I'm feeling.",
+    "clear": "Clear history",
+    "delete": "Delete this check-in",
+    "emptyTitle": "No check-ins yet",
+    "emptyDescription": "I can keep track of things here whenever I feel the need to."
+  },
+  "confirm": {
+    "delete": "Do you want to delete this check-in?",
+    "clear": "Do you want to delete your entire check-in history?"
+  },
+  "feedback": {
+    "saved": "Your check-in has been saved.",
+    "saveFailed": "Unable to save your check-in.",
+    "deleted": "Your check-in has been deleted.",
+    "deleteFailed": "Unable to delete.",
+    "cleared": "Your history has been cleared."
+  },
+  "privacy": "My check-ins are stored only in this browser and are not automatically shared with anyone."
+},
+"toolbox": {
+  "title": "Little things",
+  "description": "A collection of things that help me feel grounded.",
+  "newCard": "New card",
+  "categories": {
+    "label": "Toolbox categories",
+    "all": "All",
+    "favorites": "Favourites",
+    "nature": "Nature & animals",
+    "creative": "Creativity",
+    "music": "Music",
+    "rest": "Rest",
+    "connection": "Connection",
+    "joy": "Little joys"
+  },
+  "form": {
+    "heading": "My own card",
+    "close": "Close",
+    "title": "Title",
+    "titlePlaceholder": "For example: photos of my dog",
+    "description": "Description",
+    "descriptionPlaceholder": "What does this mean to me?",
+    "category": "Category",
+    "photo": "Personal photo (optional)",
+    "photoHint": "Maximum 1 MB. Your photo stays in this browser.",
+    "saving": "Saving...",
+    "add": "Add card",
+    "cancel": "Cancel"
+  },
+  "card": {
+    "addFavorite": "Add to favourites",
+    "removeFavorite": "Remove from favourites",
+    "delete": "Delete"
+  },
+  "empty": {
+    "title": "No cards yet",
+    "description": "Add something or save an activity as a favourite."
+  },
+  "confirm": {
+    "delete": "Do you want to delete this card?"
+  },
+  "feedback": {
+    "invalidImage": "Choose a JPG, PNG or WebP file.",
+    "imageTooLarge": "Choose a photo smaller than 1 MB.",
+    "added": "Added to my toolbox.",
+    "saveFailed": "Unable to save. Your browser storage may be full.",
+    "imageFailed": "Unable to load the image.",
+    "favoriteFailed": "Unable to save your favourite.",
+    "deleted": "Card deleted.",
+    "deleteFailed": "Unable to delete the card."
+  },
+  "footer": "My toolbox is here to support me. If I don't feel safe, I will ask for help.",
+  "moments": {
+    "title": "My little joys",
+    "description": "A little space for the things that are part of who I am.",
+    "button": "Explore my little joys"
+  },
+  "items": {
+    "birds": {
+      "title": "Watching birds",
+      "description": "Taking a moment to notice the birds and nature around me."
+    },
+    "animals": {
+      "title": "Being with my animals",
+      "description": "Spending time with my animals without needing to do anything else."
+    },
+    "drawing": {
+      "title": "Drawing and colouring",
+      "description": "Creating something without expectations or pressure to make it perfect."
+    },
+    "crafting": {
+      "title": "Arts and crafts",
+      "description": "Choosing a small creative project that I feel like doing."
+    },
+    "music": {
+      "title": "My favourite music",
+      "description": "Listening to music that suits what I need."
+    },
+    "quiet": {
+      "title": "A quiet moment",
+      "description": "Taking some time for myself in a peaceful place."
+    },
+    "shower": {
+      "title": "A warm shower",
+      "description": "A small moment of self-care, if it feels manageable."
+    },
+    "company": {
+      "title": "Spending time together",
+      "description": "Sitting with someone without necessarily needing to talk."
+    },
+    "photography": {
+      "title": "Bird photography",
+      "description": "Looking at my favourite bird photos or taking new ones."
+    },
+    "small-joys": {
+      "title": "My little joys",
+      "description": "Taking a moment to appreciate something small that brings me joy."
+    }
+  }
 }
 }

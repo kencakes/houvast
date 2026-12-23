@@ -1,7 +1,7 @@
-
 import { useState } from "react";
 import type { FormEvent } from "react";
 import { Link, useSearchParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 import {
   Sprout,
@@ -36,23 +36,26 @@ const categoryIcons = {
   joy: Sparkles,
 };
 
-const categoryEntries = Object.entries(categories) as [
-  ToolboxCategory,
-  string,
-][];
+const categoryIds = Object.keys(
+  categories
+) as ToolboxCategory[];
 
 function readImage(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
 
     reader.onload = () => resolve(String(reader.result));
-    reader.onerror = () => reject(new Error("Leesfout"));
+
+    reader.onerror = () =>
+      reject(new Error("Unable to read image"));
 
     reader.readAsDataURL(file);
   });
 }
 
 export default function Toolbox() {
+  const { t } = useTranslation();
+
   const {
     items,
     favorites,
@@ -61,30 +64,21 @@ export default function Toolbox() {
     removeItem,
   } = useToolbox();
 
-  
-const [searchParams, setSearchParams] = useSearchParams();
+  const [searchParams, setSearchParams] =
+    useSearchParams();
 
-const categoryParam = searchParams.get("category");
+  const categoryParam = searchParams.get("category");
 
-const filter: ToolboxFilter =
-  categoryParam === "favorites" ||
-  categoryEntries.some(([id]) => id === categoryParam)
-    ? (categoryParam as ToolboxFilter)
-    : "all";
-
-function setFilter(nextFilter: ToolboxFilter) {
-  setSearchParams(
-    nextFilter === "all"
-      ? {}
-      : { category: nextFilter },
-    { replace: true }
-  );
-}
-
+  const filter: ToolboxFilter =
+    categoryParam === "favorites" ||
+    categoryIds.some((id) => id === categoryParam)
+      ? (categoryParam as ToolboxFilter)
+      : "all";
 
   const [showForm, setShowForm] = useState(false);
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
+
   const [category, setCategory] =
     useState<ToolboxCategory>("joy");
 
@@ -93,6 +87,17 @@ function setFilter(nextFilter: ToolboxFilter) {
 
   const [feedback, setFeedback] = useState("");
   const [saving, setSaving] = useState(false);
+
+  /* Category filter */
+
+  function setFilter(nextFilter: ToolboxFilter) {
+    setSearchParams(
+      nextFilter === "all"
+        ? {}
+        : { category: nextFilter },
+      { replace: true }
+    );
+  }
 
   const filteredItems = items.filter((item) => {
     if (filter === "all") return true;
@@ -104,6 +109,8 @@ function setFilter(nextFilter: ToolboxFilter) {
     return item.category === filter;
   });
 
+  /* Reset form */
+
   function resetForm() {
     setTitle("");
     setDescription("");
@@ -111,6 +118,8 @@ function setFilter(nextFilter: ToolboxFilter) {
     setImageFile(null);
     setShowForm(false);
   }
+
+  /* Add personal card */
 
   async function handleSubmit(
     event: FormEvent<HTMLFormElement>
@@ -133,12 +142,12 @@ function setFilter(nextFilter: ToolboxFilter) {
         ];
 
         if (!acceptedTypes.includes(imageFile.type)) {
-          setFeedback("Kies een JPG-, PNG- of WebP-bestand.");
+          setFeedback("toolbox.feedback.invalidImage");
           return;
         }
 
         if (imageFile.size > 1024 * 1024) {
-          setFeedback("Kies een foto kleiner dan 1 MB.");
+          setFeedback("toolbox.feedback.imageTooLarge");
           return;
         }
 
@@ -156,34 +165,38 @@ function setFilter(nextFilter: ToolboxFilter) {
       if (success) {
         resetForm();
         setFilter("all");
-        setFeedback("Toegevoegd aan mijn toolbox.");
+        setFeedback("toolbox.feedback.added");
       } else {
-        setFeedback(
-          "Opslaan is niet gelukt. Mogelijk is de browseropslag vol."
-        );
+        setFeedback("toolbox.feedback.saveFailed");
       }
     } catch {
-      setFeedback("De afbeelding kon niet worden geladen.");
+      setFeedback("toolbox.feedback.imageFailed");
     } finally {
       setSaving(false);
     }
   }
 
+  /* Favourites */
+
   function handleFavorite(id: string) {
     if (!toggleFavorite(id)) {
-      setFeedback("Je favoriet kon niet worden opgeslagen.");
+      setFeedback("toolbox.feedback.favoriteFailed");
     }
   }
 
+  /* Remove card */
+
   function handleRemove(id: string) {
-    if (!window.confirm("Wil je dit kaartje verwijderen?")) {
+    if (
+      !window.confirm(t("toolbox.confirm.delete"))
+    ) {
       return;
     }
 
     if (removeItem(id)) {
-      setFeedback("Kaartje verwijderd.");
+      setFeedback("toolbox.feedback.deleted");
     } else {
-      setFeedback("Verwijderen is niet gelukt.");
+      setFeedback("toolbox.feedback.deleteFailed");
     }
   }
 
@@ -193,11 +206,13 @@ function setFilter(nextFilter: ToolboxFilter) {
 
       <header className={styles.header}>
         <div>
-          <h1>Kleine dingen<span>.</span></h1>
+          <h1>
+            {t("toolbox.title")}
+            <span>.</span>
+          </h1>
 
           <p>
-            Een verzameling van dingen die mij
-            houvast kunnen geven.
+            {t("toolbox.description")}
           </p>
         </div>
 
@@ -207,7 +222,8 @@ function setFilter(nextFilter: ToolboxFilter) {
           disabled={showForm}
         >
           <Plus size={19} />
-          Nieuw kaartje
+
+          {t("toolbox.newCard")}
         </button>
       </header>
 
@@ -219,47 +235,61 @@ function setFilter(nextFilter: ToolboxFilter) {
           onSubmit={handleSubmit}
         >
           <div className={styles.formHeader}>
-            <h2>Mijn eigen kaartje</h2>
+            <h2>
+              {t("toolbox.form.heading")}
+            </h2>
 
             <button
               type="button"
               className={styles.iconButton}
               onClick={resetForm}
-              aria-label="Sluiten"
+              aria-label={t("toolbox.form.close")}
               disabled={saving}
             >
               <X size={21} />
             </button>
           </div>
 
+          {/* Title */}
+
           <label>
-            Titel
+            {t("toolbox.form.title")}
+
             <input
               value={title}
               onChange={(event) =>
                 setTitle(event.target.value)
               }
-              placeholder="Bijvoorbeeld: foto's van mijn hond"
+              placeholder={t(
+                "toolbox.form.titlePlaceholder"
+              )}
               maxLength={100}
               required
             />
           </label>
 
+          {/* Description */}
+
           <label>
-            Beschrijving
+            {t("toolbox.form.description")}
+
             <textarea
               value={description}
               onChange={(event) =>
                 setDescription(event.target.value)
               }
-              placeholder="Wat betekent dit voor mij?"
+              placeholder={t(
+                "toolbox.form.descriptionPlaceholder"
+              )}
               rows={3}
               maxLength={600}
             />
           </label>
 
+          {/* Category */}
+
           <label>
-            Categorie
+            {t("toolbox.form.category")}
 
             <select
               value={category}
@@ -269,18 +299,21 @@ function setFilter(nextFilter: ToolboxFilter) {
                 )
               }
             >
-              {categoryEntries.map(([id, name]) => (
+              {categoryIds.map((id) => (
                 <option key={id} value={id}>
-                  {name}
+                  {t(`toolbox.categories.${id}`)}
                 </option>
               ))}
             </select>
           </label>
 
+          {/* Personal photo */}
+
           <label className={styles.photoLabel}>
             <span>
               <ImagePlus size={19} />
-              Persoonlijke foto (optioneel)
+
+              {t("toolbox.form.photo")}
             </span>
 
             <input
@@ -294,9 +327,11 @@ function setFilter(nextFilter: ToolboxFilter) {
             />
 
             <small>
-              Maximaal 1 MB. Je foto blijft in deze browser.
+              {t("toolbox.form.photoHint")}
             </small>
           </label>
+
+          {/* Form actions */}
 
           <div className={styles.formActions}>
             <button
@@ -304,7 +339,9 @@ function setFilter(nextFilter: ToolboxFilter) {
               className={styles.primaryButton}
               disabled={saving}
             >
-              {saving ? "Opslaan..." : "Kaartje toevoegen"}
+              {saving
+                ? t("toolbox.form.saving")
+                : t("toolbox.form.add")}
             </button>
 
             <button
@@ -313,7 +350,7 @@ function setFilter(nextFilter: ToolboxFilter) {
               onClick={resetForm}
               disabled={saving}
             >
-              Annuleren
+              {t("toolbox.form.cancel")}
             </button>
           </div>
         </form>
@@ -323,16 +360,18 @@ function setFilter(nextFilter: ToolboxFilter) {
 
       <nav
         className={styles.filters}
-        aria-label="Toolboxcategorieën"
+        aria-label={t("toolbox.categories.label")}
       >
         <button
           onClick={() => setFilter("all")}
           aria-pressed={filter === "all"}
           className={`${styles.filter} ${
-            filter === "all" ? styles.activeFilter : ""
+            filter === "all"
+              ? styles.activeFilter
+              : ""
           }`}
         >
-          Alles
+          {t("toolbox.categories.all")}
         </button>
 
         <button
@@ -345,19 +384,22 @@ function setFilter(nextFilter: ToolboxFilter) {
           }`}
         >
           <Heart size={16} />
-          Favorieten
+
+          {t("toolbox.categories.favorites")}
         </button>
 
-        {categoryEntries.map(([id, name]) => (
+        {categoryIds.map((id) => (
           <button
             key={id}
             onClick={() => setFilter(id)}
             aria-pressed={filter === id}
             className={`${styles.filter} ${
-              filter === id ? styles.activeFilter : ""
+              filter === id
+                ? styles.activeFilter
+                : ""
             }`}
           >
-            {name}
+            {t(`toolbox.categories.${id}`)}
           </button>
         ))}
       </nav>
@@ -367,7 +409,9 @@ function setFilter(nextFilter: ToolboxFilter) {
       <section className={styles.grid}>
         {filteredItems.map((item) => {
           const Icon = categoryIcons[item.category];
-          const isFavorite = favorites.includes(item.id);
+
+          const isFavorite =
+            favorites.includes(item.id);
 
           return (
             <article
@@ -390,9 +434,13 @@ function setFilter(nextFilter: ToolboxFilter) {
                   />
                 )}
 
+                {/* Favourite button */}
+
                 <button
                   className={`${styles.favoriteButton} ${
-                    isFavorite ? styles.favorited : ""
+                    isFavorite
+                      ? styles.favorited
+                      : ""
                   }`}
                   onClick={() =>
                     handleFavorite(item.id)
@@ -400,20 +448,28 @@ function setFilter(nextFilter: ToolboxFilter) {
                   aria-pressed={isFavorite}
                   aria-label={
                     isFavorite
-                      ? "Verwijder uit favorieten"
-                      : "Voeg toe aan favorieten"
+                      ? t("toolbox.card.removeFavorite")
+                      : t("toolbox.card.addFavorite")
                   }
                 >
                   <Heart
                     size={20}
-                    fill={isFavorite ? "currentColor" : "none"}
+                    fill={
+                      isFavorite
+                        ? "currentColor"
+                        : "none"
+                    }
                   />
                 </button>
               </div>
 
+              {/* Card content */}
+
               <div className={styles.cardContent}>
                 <span className={styles.categoryLabel}>
-                  {categories[item.category]}
+                  {t(
+                    `toolbox.categories.${item.category}`
+                  )}
                 </span>
 
                 <h3>{item.title}</h3>
@@ -422,10 +478,13 @@ function setFilter(nextFilter: ToolboxFilter) {
                 {item.custom && (
                   <button
                     className={styles.deleteButton}
-                    onClick={() => handleRemove(item.id)}
+                    onClick={() =>
+                      handleRemove(item.id)
+                    }
                   >
                     <Trash2 size={15} />
-                    Verwijderen
+
+                    {t("toolbox.card.delete")}
                   </button>
                 )}
               </div>
@@ -434,30 +493,43 @@ function setFilter(nextFilter: ToolboxFilter) {
         })}
       </section>
 
+      {/* Empty state */}
+
       {filteredItems.length === 0 && (
         <div className={styles.emptyState}>
           <Heart size={32} strokeWidth={1.5} />
-          <h2>Nog geen kaartjes</h2>
+
+          <h2>
+            {t("toolbox.empty.title")}
+          </h2>
+
           <p>
-            Voeg iets toe of bewaar een activiteit
-            als favoriet.
+            {t("toolbox.empty.description")}
           </p>
         </div>
       )}
 
+      {/* Feedback */}
+
       {feedback && (
-        <p className={styles.feedback} role="status">
-          {feedback}
+        <p
+          className={styles.feedback}
+          role="status"
+        >
+          {t(feedback)}
         </p>
       )}
 
+      {/* Footer */}
+
       <footer className={styles.footer}>
         <p>
-          Mijn toolbox is er om mij te ondersteunen.
-          Als ik mij niet veilig voel, vraag ik hulp.
+          {t("toolbox.footer")}
         </p>
 
-        <Link to="/help">Ik heb hulp nodig</Link>
+        <Link to="/help">
+          {t("navigation.help")}
+        </Link>
       </footer>
     </div>
   );

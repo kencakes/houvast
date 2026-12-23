@@ -189,5 +189,115 @@
   },
   "messageTitle": "Wat ik nodig heb",
   "empty": "Nog niet ingevuld."
+},
+"checkIns": {
+  "title": "Even inchecken",
+  "description": "Een moment om stil te staan bij hoe het met mij gaat, zonder verwachtingen.",
+  "phase": {
+    "title": "Hoe gaat het met mij?",
+    "description": "Welke fase herken ik op dit moment?",
+    "none": "Geen fase kiezen",
+    "noneSelected": "Geen fase gekozen"
+  },
+  "support": {
+    "title": "Ik hoef dit niet alleen te doen.",
+    "description": "Als ik mij niet veilig voel, vraag ik meteen hulp. Ik hoef mijn check-in niet eerst af te werken."
+  },
+  "signals": {
+    "title": "Wat merk ik bij mezelf?",
+    "description": "Welke signalen herken ik?",
+    "empty": "Ik heb nog geen signalen toegevoegd.",
+    "historyTitle": "Signalen"
+  },
+  "actions": {
+    "title": "Wat heeft mij geholpen?",
+    "description": "Vul alleen in wat bij dit moment past.",
+    "empty": "Ik heb nog geen acties toegevoegd."
+  },
+  "notes": {
+    "title": "Mijn persoonlijke notities",
+    "description": "Wat wil ik onthouden of later bespreken? Dit mag ik ook leeg laten.",
+    "placeholder": "Vandaag merk ik...",
+    "historyTitle": "Mijn notitie"
+  },
+  "save": "Check-in opslaan",
+  "history": {
+    "title": "Mijn eerdere check-ins",
+    "description": "Een overzicht van momenten waarop ik heb stilgestaan bij mezelf.",
+    "clear": "Geschiedenis wissen",
+    "delete": "Verwijder deze check-in",
+    "emptyTitle": "Nog geen check-ins",
+    "emptyDescription": "Ik kan hier iets bijhouden wanneer ik daar behoefte aan heb."
+  },
+  "confirm": {
+    "delete": "Wil je deze check-in verwijderen?",
+    "clear": "Wil je je volledige check-in geschiedenis verwijderen?"
+  },
+  "feedback": {
+    "saved": "Je check-in is opgeslagen.",
+    "saveFailed": "Het opslaan is niet gelukt.",
+    "deleted": "Je check-in is verwijderd.",
+    "deleteFailed": "Het verwijderen is niet gelukt.",
+    "cleared": "Je geschiedenis is verwijderd."
+  },
+  "privacy": "Mijn check-ins worden alleen opgeslagen in deze browser en worden niet automatisch met iemand gedeeld."
+},
+"toolbox": {
+  "title": "Kleine dingen",
+  "description": "Een verzameling van dingen die mij houvast kunnen geven.",
+  "newCard": "Nieuw kaartje",
+  "categories": {
+    "label": "Toolboxcategorieën",
+    "all": "Alles",
+    "favorites": "Favorieten",
+    "nature": "Natuur & dieren",
+    "creative": "Creativiteit",
+    "music": "Muziek",
+    "rest": "Rust",
+    "connection": "Verbinding",
+    "joy": "Kleine gelukjes"
+  },
+  "form": {
+    "heading": "Mijn eigen kaartje",
+    "close": "Sluiten",
+    "title": "Titel",
+    "titlePlaceholder": "Bijvoorbeeld: foto's van mijn hond",
+    "description": "Beschrijving",
+    "descriptionPlaceholder": "Wat betekent dit voor mij?",
+    "category": "Categorie",
+    "photo": "Persoonlijke foto (optioneel)",
+    "photoHint": "Maximaal 1 MB. Je foto blijft in deze browser.",
+    "saving": "Opslaan...",
+    "add": "Kaartje toevoegen",
+    "cancel": "Annuleren"
+  },
+  "card": {
+    "addFavorite": "Voeg toe aan favorieten",
+    "removeFavorite": "Verwijder uit favorieten",
+    "delete": "Verwijderen"
+  },
+  "empty": {
+    "title": "Nog geen kaartjes",
+    "description": "Voeg iets toe of bewaar een activiteit als favoriet."
+  },
+  "confirm": {
+    "delete": "Wil je dit kaartje verwijderen?"
+  },
+  "feedback": {
+    "invalidImage": "Kies een JPG-, PNG- of WebP-bestand.",
+    "imageTooLarge": "Kies een foto kleiner dan 1 MB.",
+    "added": "Toegevoegd aan mijn toolbox.",
+    "saveFailed": "Opslaan is niet gelukt. Mogelijk is de browseropslag vol.",
+    "imageFailed": "De afbeelding kon niet worden geladen.",
+    "favoriteFailed": "Je favoriet kon niet worden opgeslagen.",
+    "deleted": "Kaartje verwijderd.",
+    "deleteFailed": "Verwijderen is niet gelukt."
+  },
+  "footer": "Mijn toolbox is er om mij te ondersteunen. Als ik mij niet veilig voel, vraag ik hulp.",
+  "moments": {
+    "title": "Mijn kleine gelukjes",
+    "description": "Een plekje voor de kleine dingen die bij mij horen.",
+    "button": "Bekijk mijn gelukjes"
+  }
 }
 }
