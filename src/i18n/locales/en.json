@@ -4,13 +4,15 @@
     "subtitle": "My personal safety plan"
   },
   "navigation": {
+    "mainLabel": "Main navigation",
+    "mobileLabel": "Mobile navigation",
     "dashboard": "My compass",
     "plan": "My plan",
-    "checkIns": "Check-ins",
+    "checkIns": "My check-ins",
     "toolbox": "My toolbox",
     "communication": "Communication cards",
     "help": "I need help"
-  },
+},
   "navigationShort": {
     "dashboard": "Compass",
     "plan": "Plan",

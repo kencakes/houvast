@@ -3,14 +3,16 @@
     "name": "Houvast",
     "subtitle": "Mijn signaleringsplan"
   },
-  "navigation": {
+    "navigation": {
+    "mainLabel": "Hoofdnavigatie",
+    "mobileLabel": "Mobiele navigatie",
     "dashboard": "Mijn kompas",
     "plan": "Mijn plan",
-    "checkIns": "Check-ins",
+    "checkIns": "Mijn check-ins",
     "toolbox": "Mijn toolbox",
     "communication": "Communicatiekaartjes",
     "help": "Ik heb hulp nodig"
-  },
+},
   "navigationShort": {
     "dashboard": "Kompas",
     "plan": "Plan",

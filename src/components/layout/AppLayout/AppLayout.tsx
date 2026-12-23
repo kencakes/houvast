@@ -1,4 +1,3 @@
-
 import {
   Compass,
   ClipboardList,
@@ -10,47 +9,47 @@ import {
 } from "lucide-react";
 
 import { NavLink, Link, Outlet } from "react-router-dom";
-import styles from "./AppLayout.module.css";
+import { useTranslation } from "react-i18next";
+
 import LanguageSwitcher from "../../common/LanguageSwitcher/LanguageSwitcher";
 
+import styles from "./AppLayout.module.css";
 
 const navigation = [
   {
-    label: "Mijn kompas",
-    shortLabel: "Kompas",
+    key: "dashboard",
     path: "/",
     icon: Compass,
   },
   {
-    label: "Mijn plan",
-    shortLabel: "Plan",
+    key: "plan",
     path: "/plan",
     icon: ClipboardList,
   },
   {
-    label: "Mijn check-ins",
-    shortLabel: "Check-ins",
+    key: "checkIns",
     path: "/check-ins",
     icon: CalendarDays,
   },
   {
-    label: "Mijn toolbox",
-    shortLabel: "Toolbox",
+    key: "toolbox",
     path: "/toolbox",
     icon: Flower2,
   },
   {
-    label: "Communicatiekaartjes",
-    shortLabel: "Kaartjes",
+    key: "communication",
     path: "/communication",
     icon: MessageSquareText,
   },
 ];
 
+export default function AppLayout() {
+  const { t } = useTranslation();
 
-function AppLayout() {
   return (
     <div className={styles.app}>
+      {/* Desktop sidebar */}
+
       <aside className={styles.sidebar}>
         <Link to="/" className={styles.brand}>
           <div className={styles.brandIcon}>
@@ -63,14 +62,16 @@ function AppLayout() {
             </span>
 
             <span className={styles.brandSubtitle}>
-              Mijn signaleringsplan
+              {t("app.subtitle")}
             </span>
           </div>
         </Link>
 
+        {/* Desktop navigation */}
+
         <nav
           className={styles.navigation}
-          aria-label="Hoofdnavigatie"
+          aria-label={t("navigation.mainLabel")}
         >
           {navigation.map((item) => {
             const Icon = item.icon;
@@ -87,29 +88,42 @@ function AppLayout() {
                 }
               >
                 <Icon size={21} />
-                <span>{item.label}</span>
+
+                <span>
+                  {t(`navigation.${item.key}`)}
+                </span>
               </NavLink>
             );
           })}
         </nav>
 
+        {/* Sidebar footer */}
+
         <div className={styles.sidebarBottom}>
           <div className={styles.quote}>
             <Sparkles size={20} />
 
-            <h3>Op mijn eigen tempo.</h3>
+            <h3>{t("sidebar.title")}</h3>
 
-            <p>Mijn plan mag met mij meegroeien.</p>
+            <p>{t("sidebar.description")}</p>
           </div>
 
-          <Link to="/help" className={styles.helpButton}>
+          <Link
+            to="/help"
+            className={styles.helpButton}
+          >
             <HeartHandshake size={20} />
-            Ik heb hulp nodig
+
+            {t("navigation.help")}
           </Link>
         </div>
       </aside>
 
+      {/* Main content */}
+
       <main className={styles.main}>
+        {/* Mobile header */}
+
         <header className={styles.mobileHeader}>
           <Link to="/" className={styles.brandName}>
             houvast<span>.</span>
@@ -119,6 +133,8 @@ function AppLayout() {
         </header>
 
         <div className={styles.content}>
+          {/* Desktop language switcher */}
+
           <div className={styles.desktopToolbar}>
             <LanguageSwitcher variant="light" />
           </div>
@@ -127,9 +143,11 @@ function AppLayout() {
         </div>
       </main>
 
+      {/* Mobile navigation */}
+
       <nav
         className={styles.mobileNavigation}
-        aria-label="Mobiele navigatie"
+        aria-label={t("navigation.mobileLabel")}
       >
         {navigation.map((item) => {
           const Icon = item.icon;
@@ -146,7 +164,10 @@ function AppLayout() {
               }
             >
               <Icon size={22} />
-              <span>{item.shortLabel}</span>
+
+              <span>
+                {t(`navigationShort.${item.key}`)}
+              </span>
             </NavLink>
           );
         })}
@@ -156,11 +177,12 @@ function AppLayout() {
           className={`${styles.mobileLink} ${styles.mobileHelp}`}
         >
           <HeartHandshake size={22} />
-          <span>Hulp</span>
+
+          <span>
+            {t("navigationShort.help")}
+          </span>
         </Link>
       </nav>
     </div>
   );
 }
-
-export default AppLayout;
