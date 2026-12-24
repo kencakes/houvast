@@ -541,5 +541,14 @@
   "description": "Save my emergency card on my device so I can show it even without internet.",
   "download": "Download emergency card",
   "view": "View emergency card"
+},
+"pwa": {
+  "title": "Update available",
+  "description": "A new version of Houvast is ready.",
+  "later": "Later",
+  "update": "Update now",
+  "updating": "Updating...",
+  "confirm": "Have you saved all your changes? Houvast will reload.",
+  "failed": "Unable to update. Please try again later."
 }
 }

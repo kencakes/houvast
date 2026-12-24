@@ -12,6 +12,7 @@ import { NavLink, Link, Outlet } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
 import LanguageSwitcher from "../../common/LanguageSwitcher/LanguageSwitcher";
+import PWAUpdateNotice from "../../common/PWAUpdateNotice/PWAUpdateNotice";
 
 import styles from "./AppLayout.module.css";
 
@@ -138,6 +139,8 @@ export default function AppLayout() {
           <div className={styles.desktopToolbar}>
             <LanguageSwitcher variant="light" />
           </div>
+
+          <PWAUpdateNotice />
 
           <Outlet />
         </div>
