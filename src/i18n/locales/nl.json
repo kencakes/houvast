@@ -459,5 +459,14 @@
   "triggers": "Mijn triggers",
   "empty": "Geen persoonlijke behoeften ingevuld.",
   "footer": "Houvast · Mijn persoonlijk signaleringsplan"
+},
+"pwa": {
+  "title": "Update beschikbaar",
+  "description": "Een nieuwe versie van Houvast staat klaar.",
+  "later": "Later",
+  "update": "Nu bijwerken",
+  "updating": "Bijwerken...",
+  "confirm": "Heb je al je wijzigingen opgeslagen? Houvast wordt opnieuw geladen.",
+  "failed": "Bijwerken is niet gelukt. Probeer het later opnieuw."
 }
 }
