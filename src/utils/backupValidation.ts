@@ -27,6 +27,8 @@ function isStringArray(
   );
 }
 
+/* Check-ins */
+
 function isCheckIn(value: unknown): boolean {
   return (
     isRecord(value) &&
@@ -41,6 +43,8 @@ function isCheckIn(value: unknown): boolean {
     isStringArray(value.helpfulActions)
   );
 }
+
+/* Communication cards */
 
 function isCommunicationCard(
   value: unknown
@@ -61,6 +65,8 @@ function isCommunicationCard(
   );
 }
 
+/* Emergency contacts */
+
 function isEmergencyContact(
   value: unknown
 ): boolean {
@@ -73,17 +79,37 @@ function isEmergencyContact(
   );
 }
 
+/* Personal boundaries and needs */
+
 function isPersonalSupport(
-  value: unknown
+  value: unknown,
+  allowPartial = false
 ): boolean {
-  return (
-    isRecord(value) &&
-    typeof value.boundaries === "string" &&
-    typeof value.triggers === "string" &&
-    typeof value.needs === "string" &&
-    typeof value.avoid === "string"
-  );
+  if (!isRecord(value)) {
+    return false;
+  }
+
+  return [
+    "boundaries",
+    "triggers",
+    "needs",
+    "avoid",
+  ].every((field) => {
+    if (
+      allowPartial &&
+      !Object.prototype.hasOwnProperty.call(
+        value,
+        field
+      )
+    ) {
+      return true;
+    }
+
+    return typeof value[field] === "string";
+  });
 }
+
+/* Signal categories */
 
 function isSignalGroups(
   value: unknown
@@ -101,6 +127,8 @@ function isSignalGroups(
     )
   );
 }
+
+/* Signalling phases */
 
 function isPhase(value: unknown): boolean {
   if (
@@ -130,10 +158,15 @@ function isPhase(value: unknown): boolean {
   );
 }
 
-function isPhasePlan(value: unknown): boolean {
+/* Dutch and English plans */
+
+function isPhasePlan(
+  value: unknown,
+  allowPartial = false
+): boolean {
   if (
     !Array.isArray(value) ||
-    value.length !== 3 ||
+    value.length > 3 ||
     !value.every(isPhase)
   ) {
     return false;
@@ -141,10 +174,23 @@ function isPhasePlan(value: unknown): boolean {
 
   const ids = value.map((phase) => phase.id);
 
-  return ["green", "orange", "red"].every(
-    (id) => ids.includes(id)
+  if (new Set(ids).size !== ids.length) {
+    return false;
+  }
+
+  if (allowPartial) {
+    return true;
+  }
+
+  return (
+    value.length === 3 &&
+    ["green", "orange", "red"].every(
+      (id) => ids.includes(id)
+    )
   );
 }
+
+/* Toolbox translations */
 
 function isToolboxText(
   value: unknown
@@ -155,6 +201,8 @@ function isToolboxText(
     typeof value.description === "string"
   );
 }
+
+/* Toolbox cards */
 
 function isToolboxItem(
   value: unknown
@@ -201,6 +249,8 @@ function isToolboxItem(
   return true;
 }
 
+/* Complete toolbox */
+
 function isToolboxState(
   value: unknown
 ): boolean {
@@ -215,6 +265,8 @@ function isToolboxState(
     )
   );
 }
+
+/* Validate stored data */
 
 export function isValidStoredData(
   key: BackupStorageKey,
@@ -247,12 +299,16 @@ export function isValidStoredData(
         );
 
       case "houvast-personal-support-v1":
-      case "houvast-personal-support-en-v1":
         return isPersonalSupport(value);
 
+      case "houvast-personal-support-en-v1":
+        return isPersonalSupport(value, true);
+
       case "houvast-phase-plan-v1":
-      case "houvast-phase-plan-en-v1":
         return isPhasePlan(value);
+
+      case "houvast-phase-plan-en-v1":
+        return isPhasePlan(value, true);
 
       case "houvast-toolbox-v1":
         return isToolboxState(value);

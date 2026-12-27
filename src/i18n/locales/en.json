@@ -92,6 +92,10 @@
     "placeholder": "Write one point per line...",
     "empty": "Not filled in yet.",
     "privacy": "Your changes are stored only in this browser.",
+    "editor": {
+      "language": "Plan language",
+      "languageHint": "Switch between languages without losing your edits. Translate my personal text where needed."
+    },
     "sections": {
       "signals": {
         "title": "My warning signs",
@@ -127,7 +131,8 @@
       "saved": "Your changes have been saved.",
       "saveFailed": "Unable to save. Your changes have not been saved.",
       "resetSuccess": "The English changes have been removed.",
-      "resetFailed": "Unable to restore the default plan."
+      "resetFailed": "Unable to restore the default plan.",
+      "rollbackFailed": "My data could not be fully recovered. Check my saved plan and previous backup before saving changes again."
     },
     "groups": {
       "helpful": "What helps me?",
@@ -160,6 +165,10 @@
   "personalSupport": {
     "title": "My boundaries and needs",
     "description": "What I would like others to know about me.",
+    "editor": {
+      "language": "Language of my information",
+      "languageHint": "Edit both language versions. Personal text that has not been translated remains available in Dutch."
+    },
     "fields": {
       "boundaries": {
         "title": "My boundaries",
@@ -187,7 +196,8 @@
     },
     "feedback": {
       "saved": "Your information has been saved.",
-      "saveFailed": "Unable to save."
+      "saveFailed": "Unable to save.",
+      "rollbackFailed": "My data could not be fully recovered. Check my saved information and previous backup before saving again."
     },
     "messageTitle": "What I need",
     "empty": "Not filled in yet."
