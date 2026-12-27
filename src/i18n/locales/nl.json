@@ -92,6 +92,10 @@
     "placeholder": "Schrijf één punt per regel...",
     "empty": "Nog niet ingevuld.",
     "privacy": "Je wijzigingen worden alleen opgeslagen in deze browser.",
+    "editor": {
+      "language": "Taal van mijn plan",
+      "languageHint": "Wissel tussen beide talen zonder je wijzigingen te verliezen. Vertaal mijn persoonlijke tekst waar nodig."
+    },
     "sections": {
       "signals": {
         "title": "Mijn signalen",
@@ -127,7 +131,8 @@
       "saved": "Je wijzigingen zijn opgeslagen.",
       "saveFailed": "Opslaan is niet gelukt. Je wijzigingen zijn nog niet bewaard.",
       "resetSuccess": "Het voorbeeldplan is hersteld.",
-      "resetFailed": "Het herstellen is niet gelukt."
+      "resetFailed": "Het herstellen is niet gelukt.",
+      "rollbackFailed": "Mijn gegevens konden niet volledig worden teruggezet. Controleer mijn opgeslagen plan en eerdere back-up voordat ik opnieuw wijzigingen opsla."
     },
     "groups": {
       "helpful": "Wat helpt mij?",
@@ -160,6 +165,10 @@
   "personalSupport": {
     "title": "Mijn grenzen en behoeften",
     "description": "Wat anderen over mij mogen weten.",
+    "editor": {
+      "language": "Taal van mijn gegevens",
+      "languageHint": "Bewerk beide taalversies. Persoonlijke tekst die nog niet vertaald is, blijft in het Nederlands beschikbaar."
+    },
     "fields": {
       "boundaries": {
         "title": "Mijn grenzen",
@@ -187,7 +196,8 @@
     },
     "feedback": {
       "saved": "Je gegevens zijn opgeslagen.",
-      "saveFailed": "Opslaan is niet gelukt."
+      "saveFailed": "Opslaan is niet gelukt.",
+      "rollbackFailed": "Mijn gegevens konden niet volledig worden teruggezet. Controleer mijn opgeslagen gegevens en eerdere back-up voordat ik opnieuw opsla."
     },
     "messageTitle": "Wat ik nodig heb",
     "empty": "Nog niet ingevuld."

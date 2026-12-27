@@ -16,6 +16,8 @@ import {
 
 import type {
   PersonalSupportData,
+  SupportLanguage,
+  SupportTranslations,
 } from "../../../hooks/usePersonalSupport";
 
 import {
@@ -28,6 +30,18 @@ interface PersonalSupportProps {
   quickMode?: boolean;
 }
 
+interface SupportEditor {
+  language: SupportLanguage;
+  originals: Record<
+    SupportLanguage,
+    PersonalSupportData
+  >;
+  drafts: Record<
+    SupportLanguage,
+    PersonalSupportData
+  >;
+}
+
 const fields: {
   key: keyof PersonalSupportData;
 }[] = [
@@ -37,6 +51,39 @@ const fields: {
   { key: "avoid" },
 ];
 
+const languages: SupportLanguage[] = [
+  "nl",
+  "en",
+];
+
+/* Find changed fields only */
+
+function getChanges(
+  editor: SupportEditor
+): SupportTranslations {
+  const changes: SupportTranslations = {};
+
+  for (const language of languages) {
+    const updated: Partial<PersonalSupportData> = {};
+
+    fields.forEach(({ key }) => {
+      if (
+        editor.drafts[language][key] !==
+        editor.originals[language][key]
+      ) {
+        updated[key] =
+          editor.drafts[language][key];
+      }
+    });
+
+    if (Object.keys(updated).length > 0) {
+      changes[language] = updated;
+    }
+  }
+
+  return changes;
+}
+
 export default function PersonalSupport({
   quickMode = false,
 }: PersonalSupportProps) {
@@ -44,27 +91,33 @@ export default function PersonalSupport({
 
   const {
     support,
+    supports,
     language,
-    saveSupport,
+    saveSupportTranslations,
   } = usePersonalSupport();
 
-  const [draft, setDraft] =
-    useState<PersonalSupportData | null>(null);
+  const [editor, setEditor] =
+    useState<SupportEditor | null>(null);
 
-  const [draftLanguage, setDraftLanguage] =
-    useState<"nl" | "en" | null>(null);
+  const [showCard, setShowCard] =
+    useState(false);
 
-  const [showCard, setShowCard] = useState(false);
+  const [feedback, setFeedback] =
+    useState("");
 
-  const [feedback, setFeedback] = useState("");
+  const [saveBlocked, setSaveBlocked] =
+    useState(false);
 
   /* Editing state */
 
   const editingDraft =
-    draftLanguage === language ? draft : null;
+    !quickMode && editor
+      ? editor.drafts[editor.language]
+      : null;
 
   const hasContent = fields.some(
-    ({ key }) => support[key].trim().length > 0
+    ({ key }) =>
+      support[key].trim().length > 0
   );
 
   /* Create communication card message */
@@ -83,38 +136,107 @@ export default function PersonalSupport({
   /* Start editing */
 
   function startEditing() {
-    if (
-      draft &&
-      draftLanguage !== language &&
-      !window.confirm(t("plan.confirm.unsaved"))
-    ) {
-      return;
-    }
+    if (quickMode || saveBlocked) return;
 
-    setDraft({ ...support });
-    setDraftLanguage(language);
+    setEditor({
+      language,
+
+      originals: {
+        nl: { ...supports.nl },
+        en: { ...supports.en },
+      },
+
+      drafts: {
+        nl: { ...supports.nl },
+        en: { ...supports.en },
+      },
+    });
+
     setFeedback("");
+  }
+
+  /* Switch editor language */
+
+  function selectLanguage(
+    target: SupportLanguage
+  ) {
+    setEditor((previous) =>
+      previous
+        ? {
+            ...previous,
+            language: target,
+          }
+        : previous
+    );
+  }
+
+  /* Update active language */
+
+  function updateField(
+    key: keyof PersonalSupportData,
+    value: string
+  ) {
+    setEditor((previous) => {
+      if (!previous) return previous;
+
+      return {
+        ...previous,
+        drafts: {
+          ...previous.drafts,
+          [previous.language]: {
+            ...previous.drafts[previous.language],
+            [key]: value,
+          },
+        },
+      };
+    });
   }
 
   /* Cancel editing */
 
   function cancelEditing() {
-    setDraft(null);
-    setDraftLanguage(null);
-    setFeedback("");
+    if (
+      editor &&
+      Object.keys(getChanges(editor)).length > 0 &&
+      !window.confirm(t("plan.confirm.unsaved"))
+    ) {
+      return;
+    }
+
+    setEditor(null);
+
+    if (!saveBlocked) {
+      setFeedback("");
+    }
   }
 
-  /* Save personal support */
+  /* Save changed fields in both languages */
 
   function handleSave() {
-    if (!editingDraft) return;
+    if (!editor || saveBlocked) return;
 
-    if (saveSupport(editingDraft)) {
-      setDraft(null);
-      setDraftLanguage(null);
+    const changes = getChanges(editor);
+
+    if (Object.keys(changes).length === 0) {
+      setEditor(null);
+      setFeedback("");
+      return;
+    }
+
+    const result =
+      saveSupportTranslations(changes);
+
+    if (result === "saved") {
+      setEditor(null);
 
       setFeedback(
         "personalSupport.feedback.saved"
+      );
+    } else if (result === "rollbackFailed") {
+      setSaveBlocked(true);
+
+      setFeedback(
+        "personalSupport.feedback.rollbackFailed"
       );
     } else {
       setFeedback(
@@ -143,6 +265,58 @@ export default function PersonalSupport({
         </div>
       </header>
 
+      {/* Editor language */}
+
+      {!quickMode && editor && (
+        <div className={styles.languageEditor}>
+          <div className={styles.languageEditorText}>
+            <h3>
+              {t("personalSupport.editor.language")}
+            </h3>
+
+            <p>
+              {t(
+                "personalSupport.editor.languageHint"
+              )}
+            </p>
+          </div>
+
+          <div
+            className={styles.languageTabs}
+            role="group"
+            aria-label={t(
+              "personalSupport.editor.language"
+            )}
+          >
+            <button
+              type="button"
+              lang="nl"
+              aria-pressed={
+                editor.language === "nl"
+              }
+              onClick={() =>
+                selectLanguage("nl")
+              }
+            >
+              Nederlands
+            </button>
+
+            <button
+              type="button"
+              lang="en"
+              aria-pressed={
+                editor.language === "en"
+              }
+              onClick={() =>
+                selectLanguage("en")
+              }
+            >
+              English
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Personal support fields */}
 
       {!quickMode && (
@@ -166,14 +340,15 @@ export default function PersonalSupport({
                 {editingDraft ? (
                   <textarea
                     aria-label={title}
+                    lang={editor?.language}
                     value={editingDraft[field.key]}
                     placeholder={placeholder}
                     rows={4}
                     onChange={(event) =>
-                      setDraft({
-                        ...editingDraft,
-                        [field.key]: event.target.value,
-                      })
+                      updateField(
+                        field.key,
+                        event.target.value
+                      )
                     }
                   />
                 ) : (
@@ -193,8 +368,10 @@ export default function PersonalSupport({
       {editingDraft ? (
         <div className={styles.actions}>
           <button
+            type="button"
             className={styles.primaryButton}
             onClick={handleSave}
+            disabled={saveBlocked}
           >
             <Save size={18} />
 
@@ -202,6 +379,7 @@ export default function PersonalSupport({
           </button>
 
           <button
+            type="button"
             className={styles.secondaryButton}
             onClick={cancelEditing}
           >
@@ -214,8 +392,10 @@ export default function PersonalSupport({
         <div className={styles.actions}>
           {!quickMode && (
             <button
+              type="button"
               className={styles.secondaryButton}
               onClick={startEditing}
+              disabled={saveBlocked}
             >
               <Pencil size={18} />
 
@@ -225,6 +405,7 @@ export default function PersonalSupport({
 
           {hasContent && (
             <button
+              type="button"
               className={styles.primaryButton}
               onClick={() => setShowCard(true)}
             >
@@ -249,7 +430,7 @@ export default function PersonalSupport({
 
       {feedback && (
         <p
-          role="status"
+          role={saveBlocked ? "alert" : "status"}
           className={styles.feedback}
         >
           {t(feedback)}

@@ -22,6 +22,11 @@ import PersonalSupport from "../../components/support/PersonalSupport/PersonalSu
 
 import { usePhasePlan } from "../../hooks/usePhasePlan";
 
+import type {
+  PlanLanguage,
+  PhaseTranslations,
+} from "../../hooks/usePhasePlan";
+
 import {
   getSignalGroups,
   flattenSignalGroups,
@@ -69,26 +74,62 @@ const actionGroups = [
   },
 ];
 
+interface EditorState {
+  phaseId: PhaseId;
+  language: PlanLanguage;
+  drafts: Record<PlanLanguage, Phase>;
+  changedLanguages: PlanLanguage[];
+}
+
+function createDraft(phase: Phase): Phase {
+  return {
+    ...phase,
+    signalGroups: getSignalGroups(phase),
+  };
+}
+
+function preparePhase(draft: Phase): Phase {
+  const updatedPhase = { ...draft };
+
+  sections.forEach(({ field }) => {
+    updatedPhase[field] = draft[field]
+      .map((item) => item.trim())
+      .filter(Boolean);
+  });
+
+  const groups = getSignalGroups(draft);
+
+  signalCategories.forEach(({ id }) => {
+    groups[id] = groups[id]
+      .map((item) => item.trim())
+      .filter(Boolean);
+  });
+
+  updatedPhase.signalGroups = groups;
+  updatedPhase.signals = flattenSignalGroups(groups);
+
+  return updatedPhase;
+}
+
 export default function SignalingPlan() {
   const { t } = useTranslation();
 
   const {
     phases,
+    plans,
     language,
-    savePhase,
+    savePhaseTranslations,
     resetPlan,
   } = usePhasePlan();
 
   const [searchParams, setSearchParams] =
     useSearchParams();
 
-  const [draft, setDraft] =
-    useState<Phase | null>(null);
-
-  const [draftLanguage, setDraftLanguage] =
-    useState<"nl" | "en" | null>(null);
+  const [editor, setEditor] =
+    useState<EditorState | null>(null);
 
   const [feedback, setFeedback] = useState("");
+  const [saveBlocked, setSaveBlocked] = useState(false);
 
   /* Selected phase */
 
@@ -105,25 +146,36 @@ export default function SignalingPlan() {
 
   /* Editing state */
 
-  const isEditing =
-    draft?.id === selectedId &&
-    draftLanguage === language;
+  const editing =
+    editor?.phaseId === selectedId
+      ? editor
+      : null;
+
+  const isEditing = editing !== null;
+
+  const draft = editing
+    ? editing.drafts[editing.language]
+    : null;
+
+  function canDiscardDraft(): boolean {
+    return (
+      !editor?.changedLanguages.length ||
+      window.confirm(t("plan.confirm.unsaved"))
+    );
+  }
 
   /* Select a phase */
 
   function selectPhase(id: PhaseId) {
     if (id === selectedId) return;
 
-    if (
-      draft &&
-      !window.confirm(t("plan.confirm.unsaved"))
-    ) {
-      return;
-    }
+    if (!canDiscardDraft()) return;
 
-    setDraft(null);
-    setDraftLanguage(null);
-    setFeedback("");
+    setEditor(null);
+
+    if (!saveBlocked) {
+      setFeedback("");
+    }
 
     setSearchParams(
       { fase: id },
@@ -131,33 +183,87 @@ export default function SignalingPlan() {
     );
   }
 
-  /* Start editing */
+  /* Start editing both language versions */
 
   function startEditing() {
-    if (
-      draft &&
-      draftLanguage !== language &&
-      !window.confirm(t("plan.confirm.unsaved"))
-    ) {
-      return;
-    }
+    if (saveBlocked || !canDiscardDraft()) return;
 
-    setDraftLanguage(language);
+    const dutchPhase = plans.nl.find(
+      (phase) => phase.id === selectedId
+    );
 
-    setDraft({
-      ...selectedPhase,
-      signalGroups: getSignalGroups(selectedPhase),
+    const englishPhase = plans.en.find(
+      (phase) => phase.id === selectedId
+    );
+
+    if (!dutchPhase || !englishPhase) return;
+
+    setEditor({
+      phaseId: selectedId,
+      language,
+      drafts: {
+        nl: createDraft(dutchPhase),
+        en: createDraft(englishPhase),
+      },
+      changedLanguages: [],
     });
 
     setFeedback("");
   }
 
+  /* Switch only the editor language */
+
+  function selectEditorLanguage(
+    targetLanguage: PlanLanguage
+  ) {
+    setEditor((previous) => {
+      if (!previous || previous.phaseId !== selectedId) {
+        return previous;
+      }
+
+      return {
+        ...previous,
+        language: targetLanguage,
+      };
+    });
+  }
+
   /* Cancel editing */
 
   function cancelEditing() {
-    setDraft(null);
-    setDraftLanguage(null);
-    setFeedback("");
+    if (!canDiscardDraft()) return;
+
+    setEditor(null);
+
+    if (!saveBlocked) {
+      setFeedback("");
+    }
+  }
+
+  /* Update the active language draft */
+
+  function updateDraft(
+    updater: (phase: Phase) => Phase
+  ) {
+    setEditor((previous) => {
+      if (!previous || previous.phaseId !== selectedId) {
+        return previous;
+      }
+
+      const target = previous.language;
+
+      return {
+        ...previous,
+        drafts: {
+          ...previous.drafts,
+          [target]: updater(previous.drafts[target]),
+        },
+        changedLanguages:
+          previous.changedLanguages.includes(target)
+            ? previous.changedLanguages
+            : [...previous.changedLanguages, target],
+      };
+    });
   }
 
   /* Update action fields */
@@ -166,14 +272,10 @@ export default function SignalingPlan() {
     field: PhaseField,
     value: string
   ) {
-    setDraft((previous) => {
-      if (!previous) return previous;
-
-      return {
-        ...previous,
-        [field]: value.split("\n"),
-      };
-    });
+    updateDraft((previous) => ({
+      ...previous,
+      [field]: value.split("\n"),
+    }));
   }
 
   /* Update signal categories */
@@ -182,9 +284,7 @@ export default function SignalingPlan() {
     category: SignalCategory,
     value: string
   ) {
-    setDraft((previous) => {
-      if (!previous) return previous;
-
+    updateDraft((previous) => {
       const groups = getSignalGroups(previous);
 
       groups[category] = value.split("\n");
@@ -196,44 +296,43 @@ export default function SignalingPlan() {
     });
   }
 
-  /* Save phase */
+  /* Save only edited language versions */
 
   function handleSave() {
-    if (!draft || !isEditing) return;
+    if (!editing || saveBlocked) return;
 
-    const updatedPhase = { ...draft };
+    if (editing.changedLanguages.length === 0) {
+      setEditor(null);
+      setFeedback("");
+      return;
+    }
 
-    sections.forEach(({ field }) => {
-      updatedPhase[field] = draft[field]
-        .map((item) => item.trim())
-        .filter(Boolean);
-    });
+    const updates: PhaseTranslations = {};
 
-    const groups = getSignalGroups(draft);
+    for (const target of editing.changedLanguages) {
+      updates[target] = preparePhase(
+        editing.drafts[target]
+      );
+    }
 
-    signalCategories.forEach(({ id }) => {
-      groups[id] = groups[id]
-        .map((item) => item.trim())
-        .filter(Boolean);
-    });
+    const result = savePhaseTranslations(updates);
 
-    updatedPhase.signalGroups = groups;
-
-    updatedPhase.signals =
-      flattenSignalGroups(groups);
-
-    if (savePhase(updatedPhase)) {
-      setDraft(null);
-      setDraftLanguage(null);
+    if (result === "saved") {
+      setEditor(null);
       setFeedback("plan.feedback.saved");
+    } else if (result === "rollbackFailed") {
+      setSaveBlocked(true);
+      setFeedback("plan.feedback.rollbackFailed");
     } else {
       setFeedback("plan.feedback.saveFailed");
     }
   }
 
-  /* Reset current language */
+  /* Reset current website language only */
 
   function handleReset() {
+    if (saveBlocked || !canDiscardDraft()) return;
+
     const confirmed = window.confirm(
       t("plan.confirm.reset")
     );
@@ -241,11 +340,7 @@ export default function SignalingPlan() {
     if (!confirmed) return;
 
     if (resetPlan()) {
-      if (draftLanguage === language) {
-        setDraft(null);
-        setDraftLanguage(null);
-      }
-
+      setEditor(null);
       setFeedback("plan.feedback.resetSuccess");
     } else {
       setFeedback("plan.feedback.resetFailed");
@@ -289,7 +384,9 @@ export default function SignalingPlan() {
             </Link>
 
             <button
+              type="button"
               onClick={startEditing}
+              disabled={saveBlocked}
               className={styles.secondaryButton}
             >
               <Pencil size={17} />
@@ -357,6 +454,44 @@ export default function SignalingPlan() {
         </div>
       )}
 
+      {/* Editor language */}
+
+      {editing && (
+        <section
+          className={styles.languageEditor}
+          aria-label={t("plan.editor.language")}
+        >
+          <div className={styles.languageEditorText}>
+            <h3>{t("plan.editor.language")}</h3>
+            <p>{t("plan.editor.languageHint")}</p>
+          </div>
+
+          <div
+            className={styles.languageTabs}
+            role="group"
+            aria-label={t("plan.editor.language")}
+          >
+            <button
+              type="button"
+              lang="nl"
+              aria-pressed={editing.language === "nl"}
+              onClick={() => selectEditorLanguage("nl")}
+            >
+              Nederlands
+            </button>
+
+            <button
+              type="button"
+              lang="en"
+              aria-pressed={editing.language === "en"}
+              onClick={() => selectEditorLanguage("en")}
+            >
+              English
+            </button>
+          </div>
+        </section>
+      )}
+
       {/* Signal categories */}
 
       <SignalCategories
@@ -418,6 +553,7 @@ export default function SignalingPlan() {
                     {isEditing && draft ? (
                       <textarea
                         aria-label={sectionTitle}
+                        lang={editing?.language}
                         value={draft[
                           section.field
                         ].join("\n")}
@@ -464,7 +600,9 @@ export default function SignalingPlan() {
       {isEditing && (
         <div className={styles.editActions}>
           <button
+            type="button"
             onClick={handleSave}
+            disabled={saveBlocked}
             className={styles.primaryButton}
           >
             <Save size={18} />
@@ -473,6 +611,7 @@ export default function SignalingPlan() {
           </button>
 
           <button
+            type="button"
             onClick={cancelEditing}
             className={styles.secondaryButton}
           >
@@ -488,7 +627,7 @@ export default function SignalingPlan() {
       {feedback && (
         <p
           className={styles.feedback}
-          role="status"
+          role={saveBlocked ? "alert" : "status"}
         >
           {t(feedback)}
         </p>
@@ -505,14 +644,18 @@ export default function SignalingPlan() {
           {t("plan.privacy")}
         </p>
 
-        <button
-          className={styles.resetButton}
-          onClick={handleReset}
-        >
-          <RotateCcw size={15} />
+        {!isEditing && (
+          <button
+            type="button"
+            className={styles.resetButton}
+            onClick={handleReset}
+            disabled={saveBlocked}
+          >
+            <RotateCcw size={15} />
 
-          {t("plan.reset")}
-        </button>
+            {t("plan.reset")}
+          </button>
+        )}
       </footer>
     </div>
   );

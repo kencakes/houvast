@@ -8,6 +8,20 @@ export interface PersonalSupportData {
   avoid: string;
 }
 
+export type SupportLanguage = "nl" | "en";
+
+export type SupportTranslations = Partial<
+  Record<
+    SupportLanguage,
+    Partial<PersonalSupportData>
+  >
+>;
+
+export type SaveSupportResult =
+  | "saved"
+  | "failed"
+  | "rollbackFailed";
+
 const STORAGE_KEYS = {
   nl: "houvast-personal-support-v1",
   en: "houvast-personal-support-en-v1",
@@ -61,11 +75,16 @@ function loadDutchSupport(): PersonalSupportData {
 export function usePersonalSupport() {
   const { i18n } = useTranslation();
 
-  const language: "nl" | "en" =
-   i18n.resolvedLanguage === "en" ? "en" : "nl";
+  const language: SupportLanguage =
+    (i18n.resolvedLanguage ?? i18n.language)
+      .startsWith("en")
+      ? "en"
+      : "nl";
 
   const [dutchSupport, setDutchSupport] =
-    useState<PersonalSupportData>(loadDutchSupport);
+    useState<PersonalSupportData>(
+      loadDutchSupport
+    );
 
   const [englishOverrides, setEnglishOverrides] =
     useState<Partial<PersonalSupportData>>(
@@ -77,50 +96,154 @@ export function usePersonalSupport() {
     ...englishOverrides,
   };
 
-  const support =
-    language === "en"
-      ? englishSupport
-      : dutchSupport;
+  const supports: Record<
+    SupportLanguage,
+    PersonalSupportData
+  > = {
+    nl: dutchSupport,
+    en: englishSupport,
+  };
 
-  function saveSupport(
-    updated: PersonalSupportData
-  ): boolean {
+  const support = supports[language];
+
+  /* Save one or both language versions */
+
+  function saveSupportTranslations(
+    updates: SupportTranslations
+  ): SaveSupportResult {
+    const dutchUpdate = updates.nl;
+    const englishUpdate = updates.en;
+
+    const updatedDutch = {
+      ...dutchSupport,
+      ...dutchUpdate,
+    };
+
+    const updatedEnglish = {
+      ...englishOverrides,
+      ...englishUpdate,
+    };
+
+    const previousValues = new Map<
+      SupportLanguage,
+      string | null
+    >();
+
+    const written: SupportLanguage[] = [];
+
     try {
-      if (language === "en") {
-        const updatedEnglish = {
-          ...englishOverrides,
-        };
+      const pending: {
+        language: SupportLanguage;
+        value: string;
+      }[] = [];
 
-        fields.forEach((field) => {
-          if (updated[field] !== support[field]) {
-            updatedEnglish[field] = updated[field];
-          }
+      if (
+        dutchUpdate &&
+        Object.keys(dutchUpdate).length > 0
+      ) {
+        pending.push({
+          language: "nl",
+          value: JSON.stringify(updatedDutch),
         });
-
-        localStorage.setItem(
-          STORAGE_KEYS.en,
-          JSON.stringify(updatedEnglish)
-        );
-
-        setEnglishOverrides(updatedEnglish);
-      } else {
-        localStorage.setItem(
-          STORAGE_KEYS.nl,
-          JSON.stringify(updated)
-        );
-
-        setDutchSupport(updated);
       }
 
-      return true;
+      if (
+        englishUpdate &&
+        Object.keys(englishUpdate).length > 0
+      ) {
+        pending.push({
+          language: "en",
+          value: JSON.stringify(updatedEnglish),
+        });
+      }
+
+      for (const update of pending) {
+        previousValues.set(
+          update.language,
+          localStorage.getItem(
+            STORAGE_KEYS[update.language]
+          )
+        );
+      }
+
+      for (const update of pending) {
+        localStorage.setItem(
+          STORAGE_KEYS[update.language],
+          update.value
+        );
+
+        written.push(update.language);
+      }
     } catch {
-      return false;
+      try {
+        for (const target of written.reverse()) {
+          const previous =
+            previousValues.get(target) ?? null;
+
+          if (previous === null) {
+            localStorage.removeItem(
+              STORAGE_KEYS[target]
+            );
+          } else {
+            localStorage.setItem(
+              STORAGE_KEYS[target],
+              previous
+            );
+          }
+        }
+      } catch {
+        setDutchSupport(loadDutchSupport());
+
+        setEnglishOverrides(
+          readSupport(STORAGE_KEYS.en)
+        );
+
+        return "rollbackFailed";
+      }
+
+      return "failed";
     }
+
+    if (dutchUpdate) {
+      setDutchSupport(updatedDutch);
+    }
+
+    if (englishUpdate) {
+      setEnglishOverrides(updatedEnglish);
+    }
+
+    return "saved";
+  }
+
+  /* Save a single language */
+
+  function saveSupport(
+    updated: PersonalSupportData,
+    targetLanguage: SupportLanguage = language
+  ): boolean {
+    const changes: Partial<PersonalSupportData> = {};
+
+    fields.forEach((field) => {
+      if (
+        updated[field] !==
+        supports[targetLanguage][field]
+      ) {
+        changes[field] = updated[field];
+      }
+    });
+
+    return (
+      saveSupportTranslations({
+        [targetLanguage]: changes,
+      }) === "saved"
+    );
   }
 
   return {
     support,
+    supports,
     language,
     saveSupport,
+    saveSupportTranslations,
   };
 }

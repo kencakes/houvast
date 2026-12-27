@@ -24,7 +24,16 @@ const STORAGE_KEYS = {
   en: "houvast-phase-plan-en-v1",
 };
 
-type PlanLanguage = "nl" | "en";
+export type PlanLanguage = "nl" | "en";
+
+export type PhaseTranslations = Partial<
+  Record<PlanLanguage, Phase>
+>;
+
+export type SavePlanResult =
+  | "saved"
+  | "failed"
+  | "rollbackFailed";
 
 type StoredPhase = Record<string, unknown>;
 
@@ -52,7 +61,8 @@ function isStringArray(
   return (
     Array.isArray(value) &&
     value.every(
-      (item: unknown) => typeof item === "string"
+      (item: unknown) =>
+        typeof item === "string"
     )
   );
 }
@@ -127,7 +137,8 @@ export function usePhasePlan() {
   const { i18n } = useTranslation();
 
   const language: PlanLanguage =
-    i18n.resolvedLanguage === "en"
+    (i18n.resolvedLanguage ?? i18n.language)
+      .startsWith("en")
       ? "en"
       : "nl";
 
@@ -143,11 +154,13 @@ export function usePhasePlan() {
 
   const englishPlan = useMemo(() => {
     return dutchPlan.map((phase) => {
-      const translatedPhase = getEnglishPhase(phase);
+      const translatedPhase =
+        getEnglishPhase(phase);
 
-      const savedEnglishPhase = englishOverrides.find(
-        (item) => item.id === phase.id
-      );
+      const savedEnglishPhase =
+        englishOverrides.find(
+          (item) => item.id === phase.id
+        );
 
       return mergePhase(
         translatedPhase,
@@ -156,51 +169,147 @@ export function usePhasePlan() {
     });
   }, [dutchPlan, englishOverrides]);
 
-  const phases =
-    language === "en"
-      ? englishPlan
+  /* Both language versions */
+
+  const plans: Record<PlanLanguage, Phase[]> = {
+    nl: dutchPlan,
+    en: englishPlan,
+  };
+
+  const phases = plans[language];
+
+  /* Save one or both language versions */
+
+  function savePhaseTranslations(
+    updates: PhaseTranslations
+  ): SavePlanResult {
+    const dutchUpdate = updates.nl;
+    const englishUpdate = updates.en;
+
+    const updatedDutchPlan = dutchUpdate
+      ? dutchPlan.map((phase) =>
+          phase.id === dutchUpdate.id
+            ? dutchUpdate
+            : phase
+        )
       : dutchPlan;
 
-  /* Save phase */
-
-  function savePhase(
-    updatedPhase: Phase
-  ): boolean {
-    try {
-      if (language === "en") {
-        const updatedEnglishPlan = [
+    const updatedEnglishOverrides = englishUpdate
+      ? [
           ...englishOverrides.filter(
-            (phase) => phase.id !== updatedPhase.id
+            (phase) =>
+              phase.id !== englishUpdate.id
           ),
-          { ...updatedPhase },
-        ];
+          { ...englishUpdate },
+        ]
+      : englishOverrides;
 
-        localStorage.setItem(
-          STORAGE_KEYS.en,
-          JSON.stringify(updatedEnglishPlan)
-        );
+    const previousValues = new Map<
+      PlanLanguage,
+      string | null
+    >();
 
-        setEnglishOverrides(updatedEnglishPlan);
-      } else {
-        const updatedDutchPlan = dutchPlan.map(
-          (phase) =>
-            phase.id === updatedPhase.id
-              ? updatedPhase
-              : phase
-        );
+    const written: PlanLanguage[] = [];
 
-        localStorage.setItem(
-          STORAGE_KEYS.nl,
-          JSON.stringify(updatedDutchPlan)
-        );
+    try {
+      const pending: {
+        language: PlanLanguage;
+        value: string;
+      }[] = [];
 
-        setDutchPlan(updatedDutchPlan);
+      if (dutchUpdate) {
+        pending.push({
+          language: "nl",
+          value: JSON.stringify(updatedDutchPlan),
+        });
       }
 
-      return true;
+      if (englishUpdate) {
+        pending.push({
+          language: "en",
+          value: JSON.stringify(
+            updatedEnglishOverrides
+          ),
+        });
+      }
+
+      /* Keep previous values before saving */
+
+      for (const update of pending) {
+        previousValues.set(
+          update.language,
+          localStorage.getItem(
+            STORAGE_KEYS[update.language]
+          )
+        );
+      }
+
+      /* Save requested languages */
+
+      for (const update of pending) {
+        localStorage.setItem(
+          STORAGE_KEYS[update.language],
+          update.value
+        );
+
+        written.push(update.language);
+      }
     } catch {
-      return false;
+      /* Attempt to restore previous values */
+
+      try {
+        for (const target of written.reverse()) {
+          const previous =
+            previousValues.get(target) ?? null;
+
+          if (previous === null) {
+            localStorage.removeItem(
+              STORAGE_KEYS[target]
+            );
+          } else {
+            localStorage.setItem(
+              STORAGE_KEYS[target],
+              previous
+            );
+          }
+        }
+      } catch {
+        setDutchPlan(loadDutchPlan());
+
+        setEnglishOverrides(
+          readSavedPlan(STORAGE_KEYS.en)
+        );
+
+        return "rollbackFailed";
+      }
+
+      return "failed";
     }
+
+    if (dutchUpdate) {
+      setDutchPlan(updatedDutchPlan);
+    }
+
+    if (englishUpdate) {
+      setEnglishOverrides(
+        updatedEnglishOverrides
+      );
+    }
+
+    return "saved";
+  }
+
+  /* Save a single language */
+
+  function savePhase(
+    updatedPhase: Phase,
+    targetLanguage: PlanLanguage = language
+  ): boolean {
+    return (
+      savePhaseTranslations({
+        [targetLanguage]: updatedPhase,
+      }) === "saved"
+    );
   }
 
   /* Reset current language only */
@@ -225,8 +334,10 @@ export function usePhasePlan() {
 
   return {
     phases,
+    plans,
     language,
     savePhase,
+    savePhaseTranslations,
     resetPlan,
   };
 }
