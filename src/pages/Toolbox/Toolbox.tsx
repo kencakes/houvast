@@ -1,6 +1,8 @@
 import { useState } from "react";
-import type { FormEvent } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import {
+  Link,
+  useSearchParams,
+} from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
 import {
@@ -12,16 +14,26 @@ import {
   Sparkles,
   Heart,
   Plus,
+  Pencil,
   Trash2,
-  X,
-  ImagePlus,
+  Settings2,
+  Check,
+  ArrowUp,
+  ArrowDown,
 } from "lucide-react";
 
-import { categories } from "../../data/toolbox";
-import { useToolbox } from "../../hooks/useToolbox";
+import ToolboxCardEditor from "../../components/toolbox/ToolboxCardEditor/ToolboxCardEditor";
+
+import {
+  useToolbox,
+} from "../../hooks/useToolbox";
+
+import {
+  TOOLBOX_CATEGORIES,
+} from "../../types/toolbox";
 
 import type {
-  ToolboxCategory,
+  ToolboxDraft,
   ToolboxFilter,
 } from "../../types/toolbox";
 
@@ -36,21 +48,9 @@ const categoryIcons = {
   joy: Sparkles,
 };
 
-const categoryIds = Object.keys(
-  categories
-) as ToolboxCategory[];
-
-function readImage(file: File): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-
-    reader.onload = () => resolve(String(reader.result));
-
-    reader.onerror = () =>
-      reject(new Error("Unable to read image"));
-
-    reader.readAsDataURL(file);
-  });
+interface EditorState {
+  mode: "create" | "edit";
+  draft: ToolboxDraft;
 }
 
 export default function Toolbox() {
@@ -60,37 +60,40 @@ export default function Toolbox() {
     items,
     favorites,
     toggleFavorite,
-    addItem,
+    getEditableItem,
+    saveItem,
     removeItem,
+    moveItem,
   } = useToolbox();
 
   const [searchParams, setSearchParams] =
     useSearchParams();
 
-  const categoryParam = searchParams.get("category");
+  const [manageMode, setManageMode] =
+    useState(false);
+
+  const [editor, setEditor] =
+    useState<EditorState | null>(null);
+
+  const [feedback, setFeedback] =
+    useState("");
+
+  /* Category filters */
+
+  const categoryParam =
+    searchParams.get("category");
 
   const filter: ToolboxFilter =
     categoryParam === "favorites" ||
-    categoryIds.some((id) => id === categoryParam)
+    TOOLBOX_CATEGORIES.some(
+      (id) => id === categoryParam
+    )
       ? (categoryParam as ToolboxFilter)
       : "all";
 
-  const [showForm, setShowForm] = useState(false);
-  const [title, setTitle] = useState("");
-  const [description, setDescription] = useState("");
-
-  const [category, setCategory] =
-    useState<ToolboxCategory>("joy");
-
-  const [imageFile, setImageFile] =
-    useState<File | null>(null);
-
-  const [feedback, setFeedback] = useState("");
-  const [saving, setSaving] = useState(false);
-
-  /* Category filter */
-
-  function setFilter(nextFilter: ToolboxFilter) {
+  function setFilter(
+    nextFilter: ToolboxFilter
+  ) {
     setSearchParams(
       nextFilter === "all"
         ? {}
@@ -109,94 +112,158 @@ export default function Toolbox() {
     return item.category === filter;
   });
 
-  /* Reset form */
+  // Management mode always displays the full
+  // collection so cards can be reordered correctly.
 
-  function resetForm() {
-    setTitle("");
-    setDescription("");
-    setCategory("joy");
-    setImageFile(null);
-    setShowForm(false);
+  const visibleItems = manageMode
+    ? items
+    : filteredItems;
+
+  /* Open management mode */
+
+  function toggleManageMode() {
+    setManageMode((previous) => !previous);
+    setFeedback("");
   }
 
-  /* Add personal card */
+  /* Create card */
 
-  async function handleSubmit(
-    event: FormEvent<HTMLFormElement>
-  ) {
-    event.preventDefault();
+  function createCard() {
+    setFeedback("");
 
-    if (!title.trim()) return;
+    setEditor({
+      mode: "create",
+
+      draft: {
+        id: crypto.randomUUID(),
+
+        category:
+          filter !== "all" &&
+          filter !== "favorites"
+            ? filter
+            : "joy",
+
+        texts: {
+          nl: {
+            title: "",
+            description: "",
+          },
+
+          en: {
+            title: "",
+            description: "",
+          },
+        },
+      },
+    });
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  }
+
+  /* Edit existing card */
+
+  function editCard(id: string) {
+    const draft = getEditableItem(id);
+
+    if (!draft) return;
 
     setFeedback("");
-    setSaving(true);
 
-    try {
-      let image: string | undefined;
+    setEditor({
+      mode: "edit",
+      draft,
+    });
 
-      if (imageFile) {
-        const acceptedTypes = [
-          "image/jpeg",
-          "image/png",
-          "image/webp",
-        ];
-
-        if (!acceptedTypes.includes(imageFile.type)) {
-          setFeedback("toolbox.feedback.invalidImage");
-          return;
-        }
-
-        if (imageFile.size > 1024 * 1024) {
-          setFeedback("toolbox.feedback.imageTooLarge");
-          return;
-        }
-
-        image = await readImage(imageFile);
-      }
-
-      const success = addItem({
-        id: crypto.randomUUID(),
-        title: title.trim(),
-        description: description.trim(),
-        category,
-        image,
-      });
-
-      if (success) {
-        resetForm();
-        setFilter("all");
-        setFeedback("toolbox.feedback.added");
-      } else {
-        setFeedback("toolbox.feedback.saveFailed");
-      }
-    } catch {
-      setFeedback("toolbox.feedback.imageFailed");
-    } finally {
-      setSaving(false);
-    }
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
   }
 
-  /* Favourites */
+  /* Save card */
+
+  function handleSave(
+    draft: ToolboxDraft
+  ): boolean {
+    const success = saveItem(draft);
+
+    if (success) {
+      const wasCreating =
+        editor?.mode === "create";
+
+      setEditor(null);
+
+      if (wasCreating) {
+        setFilter("all");
+      }
+
+      setFeedback(
+        "toolbox.manage.saved"
+      );
+    }
+
+    return success;
+  }
+
+  /* Cancel editor */
+
+  function cancelEditor() {
+    setEditor(null);
+    setFeedback("");
+  }
+
+  /* Toggle favourite */
 
   function handleFavorite(id: string) {
     if (!toggleFavorite(id)) {
-      setFeedback("toolbox.feedback.favoriteFailed");
+      setFeedback(
+        "toolbox.feedback.favoriteFailed"
+      );
     }
   }
 
-  /* Remove card */
+  /* Delete card */
 
   function handleRemove(id: string) {
     if (
-      !window.confirm(t("toolbox.confirm.delete"))
+      !window.confirm(
+        t("toolbox.confirm.delete")
+      )
     ) {
       return;
     }
 
     if (removeItem(id)) {
-      setFeedback("toolbox.feedback.deleted");
+      setFeedback(
+        "toolbox.feedback.deleted"
+      );
+
+      if (items.length === 1) {
+        setManageMode(false);
+        setFilter("all");
+      }
     } else {
-      setFeedback("toolbox.feedback.deleteFailed");
+      setFeedback(
+        "toolbox.feedback.deleteFailed"
+      );
+    }
+  }
+
+  /* Move card */
+
+  function handleMove(
+    id: string,
+    direction: -1 | 1
+  ) {
+    if (!moveItem(id, direction)) {
+      setFeedback(
+        "toolbox.manage.orderFailed"
+      );
+    } else {
+      setFeedback("");
     }
   }
 
@@ -216,199 +283,134 @@ export default function Toolbox() {
           </p>
         </div>
 
-        <button
-          className={styles.primaryButton}
-          onClick={() => setShowForm(true)}
-          disabled={showForm}
-        >
-          <Plus size={19} />
+        {items.length > 0 && (
+          <div className={styles.headerActions}>
+            <button
+              type="button"
+              className={styles.primaryButton}
+              onClick={createCard}
+              disabled={editor !== null}
+            >
+              <Plus size={19} />
 
-          {t("toolbox.newCard")}
-        </button>
+              {t("toolbox.newCard")}
+            </button>
+
+            <button
+              type="button"
+              className={`${styles.manageButton} ${
+                manageMode
+                  ? styles.manageActive
+                  : ""
+              }`}
+              aria-pressed={manageMode}
+              onClick={toggleManageMode}
+              disabled={editor !== null}
+            >
+              {manageMode ? (
+                <Check size={18} />
+              ) : (
+                <Settings2 size={18} />
+              )}
+
+              {manageMode
+                ? t("toolbox.manage.done")
+                : t("toolbox.manage.open")}
+            </button>
+          </div>
+        )}
       </header>
 
-      {/* Personal activity form */}
+      {/* Reusable card editor */}
 
-      {showForm && (
-        <form
-          className={styles.form}
-          onSubmit={handleSubmit}
-        >
-          <div className={styles.formHeader}>
-            <h2>
-              {t("toolbox.form.heading")}
-            </h2>
-
-            <button
-              type="button"
-              className={styles.iconButton}
-              onClick={resetForm}
-              aria-label={t("toolbox.form.close")}
-              disabled={saving}
-            >
-              <X size={21} />
-            </button>
-          </div>
-
-          {/* Title */}
-
-          <label>
-            {t("toolbox.form.title")}
-
-            <input
-              value={title}
-              onChange={(event) =>
-                setTitle(event.target.value)
-              }
-              placeholder={t(
-                "toolbox.form.titlePlaceholder"
-              )}
-              maxLength={100}
-              required
-            />
-          </label>
-
-          {/* Description */}
-
-          <label>
-            {t("toolbox.form.description")}
-
-            <textarea
-              value={description}
-              onChange={(event) =>
-                setDescription(event.target.value)
-              }
-              placeholder={t(
-                "toolbox.form.descriptionPlaceholder"
-              )}
-              rows={3}
-              maxLength={600}
-            />
-          </label>
-
-          {/* Category */}
-
-          <label>
-            {t("toolbox.form.category")}
-
-            <select
-              value={category}
-              onChange={(event) =>
-                setCategory(
-                  event.target.value as ToolboxCategory
-                )
-              }
-            >
-              {categoryIds.map((id) => (
-                <option key={id} value={id}>
-                  {t(`toolbox.categories.${id}`)}
-                </option>
-              ))}
-            </select>
-          </label>
-
-          {/* Personal photo */}
-
-          <label className={styles.photoLabel}>
-            <span>
-              <ImagePlus size={19} />
-
-              {t("toolbox.form.photo")}
-            </span>
-
-            <input
-              type="file"
-              accept="image/jpeg,image/png,image/webp"
-              onChange={(event) =>
-                setImageFile(
-                  event.target.files?.[0] ?? null
-                )
-              }
-            />
-
-            <small>
-              {t("toolbox.form.photoHint")}
-            </small>
-          </label>
-
-          {/* Form actions */}
-
-          <div className={styles.formActions}>
-            <button
-              type="submit"
-              className={styles.primaryButton}
-              disabled={saving}
-            >
-              {saving
-                ? t("toolbox.form.saving")
-                : t("toolbox.form.add")}
-            </button>
-
-            <button
-              type="button"
-              className={styles.secondaryButton}
-              onClick={resetForm}
-              disabled={saving}
-            >
-              {t("toolbox.form.cancel")}
-            </button>
-          </div>
-        </form>
+      {editor && (
+        <ToolboxCardEditor
+          key={editor.draft.id}
+          initialDraft={editor.draft}
+          mode={editor.mode}
+          onSave={handleSave}
+          onCancel={cancelEditor}
+        />
       )}
 
-      {/* Category filters */}
+      {/* Normal category filters */}
 
-      <nav
-        className={styles.filters}
-        aria-label={t("toolbox.categories.label")}
-      >
-        <button
-          onClick={() => setFilter("all")}
-          aria-pressed={filter === "all"}
-          className={`${styles.filter} ${
-            filter === "all"
-              ? styles.activeFilter
-              : ""
-          }`}
+      {!manageMode && items.length > 0 && (
+        <nav
+          className={styles.filters}
+          aria-label={t(
+            "toolbox.categories.label"
+          )}
         >
-          {t("toolbox.categories.all")}
-        </button>
-
-        <button
-          onClick={() => setFilter("favorites")}
-          aria-pressed={filter === "favorites"}
-          className={`${styles.filter} ${
-            filter === "favorites"
-              ? styles.activeFilter
-              : ""
-          }`}
-        >
-          <Heart size={16} />
-
-          {t("toolbox.categories.favorites")}
-        </button>
-
-        {categoryIds.map((id) => (
           <button
-            key={id}
-            onClick={() => setFilter(id)}
-            aria-pressed={filter === id}
+            onClick={() => setFilter("all")}
+            aria-pressed={filter === "all"}
             className={`${styles.filter} ${
-              filter === id
+              filter === "all"
                 ? styles.activeFilter
                 : ""
             }`}
           >
-            {t(`toolbox.categories.${id}`)}
+            {t("toolbox.categories.all")}
           </button>
-        ))}
-      </nav>
 
-      {/* Activity cards */}
+          <button
+            onClick={() =>
+              setFilter("favorites")
+            }
+            aria-pressed={
+              filter === "favorites"
+            }
+            className={`${styles.filter} ${
+              filter === "favorites"
+                ? styles.activeFilter
+                : ""
+            }`}
+          >
+            <Heart size={16} />
+
+            {t("toolbox.categories.favorites")}
+          </button>
+
+          {TOOLBOX_CATEGORIES.map(
+            (category) => (
+              <button
+                key={category}
+                onClick={() =>
+                  setFilter(category)
+                }
+                aria-pressed={
+                  filter === category
+                }
+                className={`${styles.filter} ${
+                  filter === category
+                    ? styles.activeFilter
+                    : ""
+                }`}
+              >
+                {t(
+                  `toolbox.categories.${category}`
+                )}
+              </button>
+            )
+          )}
+        </nav>
+      )}
+
+      {/* Management instructions */}
+
+      {manageMode && (
+        <p className={styles.manageHint}>
+          {t("toolbox.manage.hint")}
+        </p>
+      )}
+
+      {/* Toolbox cards */}
 
       <section className={styles.grid}>
-        {filteredItems.map((item) => {
-          const Icon = categoryIcons[item.category];
+        {visibleItems.map((item, index) => {
+          const Icon =
+            categoryIcons[item.category];
 
           const isFavorite =
             favorites.includes(item.id);
@@ -419,6 +421,8 @@ export default function Toolbox() {
               className={styles.card}
               data-category={item.category}
             >
+              {/* Image or category icon */}
+
               <div className={styles.cardVisual}>
                 {item.image ? (
                   <img
@@ -448,8 +452,12 @@ export default function Toolbox() {
                   aria-pressed={isFavorite}
                   aria-label={
                     isFavorite
-                      ? t("toolbox.card.removeFavorite")
-                      : t("toolbox.card.addFavorite")
+                      ? t(
+                          "toolbox.card.removeFavorite"
+                        )
+                      : t(
+                          "toolbox.card.addFavorite"
+                        )
                   }
                 >
                   <Heart
@@ -473,19 +481,96 @@ export default function Toolbox() {
                 </span>
 
                 <h3>{item.title}</h3>
-                <p>{item.description}</p>
 
-                {item.custom && (
-                  <button
-                    className={styles.deleteButton}
-                    onClick={() =>
-                      handleRemove(item.id)
-                    }
+                {item.description && (
+                  <p>{item.description}</p>
+                )}
+
+                {/* Management controls */}
+
+                {manageMode && (
+                  <div
+                    className={styles.managementActions}
                   >
-                    <Trash2 size={15} />
+                    <button
+                      type="button"
+                      className={styles.editAction}
+                      onClick={() =>
+                        editCard(item.id)
+                      }
+                      aria-label={t(
+                        "toolbox.manage.editLabel",
+                        {
+                          title: item.title,
+                        }
+                      )}
+                      disabled={editor !== null}
+                    >
+                      <Pencil size={17} />
 
-                    {t("toolbox.card.delete")}
-                  </button>
+                      <span>
+                        {t("toolbox.manage.edit")}
+                      </span>
+                    </button>
+
+                    <button
+                      type="button"
+                      className={styles.iconAction}
+                      onClick={() =>
+                        handleMove(item.id, -1)
+                      }
+                      aria-label={t(
+                        "toolbox.manage.moveUp",
+                        {
+                          title: item.title,
+                        }
+                      )}
+                      disabled={
+                        index === 0 ||
+                        editor !== null
+                      }
+                    >
+                      <ArrowUp size={18} />
+                    </button>
+
+                    <button
+                      type="button"
+                      className={styles.iconAction}
+                      onClick={() =>
+                        handleMove(item.id, 1)
+                      }
+                      aria-label={t(
+                        "toolbox.manage.moveDown",
+                        {
+                          title: item.title,
+                        }
+                      )}
+                      disabled={
+                        index ===
+                          visibleItems.length - 1 ||
+                        editor !== null
+                      }
+                    >
+                      <ArrowDown size={18} />
+                    </button>
+
+                    <button
+                      type="button"
+                      className={`${styles.iconAction} ${styles.dangerAction}`}
+                      onClick={() =>
+                        handleRemove(item.id)
+                      }
+                      aria-label={t(
+                        "toolbox.manage.deleteLabel",
+                        {
+                          title: item.title,
+                        }
+                      )}
+                      disabled={editor !== null}
+                    >
+                      <Trash2 size={17} />
+                    </button>
+                  </div>
                 )}
               </div>
             </article>
@@ -493,21 +578,56 @@ export default function Toolbox() {
         })}
       </section>
 
-      {/* Empty state */}
+      {/* Completely empty toolbox */}
 
-      {filteredItems.length === 0 && (
+      {items.length === 0 && !editor && (
         <div className={styles.emptyState}>
-          <Heart size={32} strokeWidth={1.5} />
+          <Sparkles
+            size={38}
+            strokeWidth={1.5}
+          />
 
           <h2>
-            {t("toolbox.empty.title")}
+            {t("toolbox.firstCard.title")}
           </h2>
 
           <p>
-            {t("toolbox.empty.description")}
+            {t(
+              "toolbox.firstCard.description"
+            )}
           </p>
+
+          <button
+            type="button"
+            className={styles.primaryButton}
+            onClick={createCard}
+          >
+            <Plus size={19} />
+
+            {t("toolbox.firstCard.button")}
+          </button>
         </div>
       )}
+
+      {/* Empty filter */}
+
+      {items.length > 0 &&
+        visibleItems.length === 0 && (
+          <div className={styles.emptyState}>
+            <Heart
+              size={32}
+              strokeWidth={1.5}
+            />
+
+            <h2>
+              {t("toolbox.empty.title")}
+            </h2>
+
+            <p>
+              {t("toolbox.empty.description")}
+            </p>
+          </div>
+        )}
 
       {/* Feedback */}
 

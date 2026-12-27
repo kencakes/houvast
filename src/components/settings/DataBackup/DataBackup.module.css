@@ -1,0 +1,295 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.card,
+.preview {
+  background: #fff;
+  border: 1px solid #dfe6e1;
+  border-radius: 24px;
+  padding: 28px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.card h2,
+.preview h2,
+.preview h3 {
+  margin: 0;
+  color: #153f43;
+}
+
+.card p,
+.fileInfo p {
+  margin: 0;
+  color: #647a77;
+  line-height: 1.65;
+}
+
+.card > p {
+  flex: 1;
+}
+
+.exportIcon,
+.importIcon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 58px;
+  height: 58px;
+  border-radius: 18px;
+}
+
+.exportIcon {
+  background: #e4eee6;
+  color: #527d69;
+}
+
+.importIcon {
+  background: #f5ebd8;
+  color: #a3844c;
+}
+
+.primaryButton,
+.secondaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 20px;
+  border-radius: 30px;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.primaryButton {
+  border: 1px solid #153f43;
+  background: #153f43;
+  color: #fff;
+}
+
+.primaryButton:hover:not(:disabled) {
+  background: #24565a;
+}
+
+.secondaryButton {
+  border: 1px solid #cbd9d1;
+  background: #fff;
+  color: #153f43;
+}
+
+.secondaryButton:hover:not(:disabled) {
+  background: #f0f5f1;
+}
+
+.primaryButton:disabled,
+.secondaryButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.preview {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.previewHeader {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.fileInfo {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.fileInfo p {
+  font-size: 0.85rem;
+  margin-top: 5px;
+}
+
+.validBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #e4eee6;
+  color: #426e59;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.contents {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contents li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid #e8ede9;
+  color: #153f43;
+  font-size: 0.9rem;
+}
+
+.included,
+.notIncluded {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  flex-shrink: 0;
+}
+
+.included {
+  color: #527d69;
+}
+
+.notIncluded {
+  color: #697b78;
+}
+
+.warning,
+.privacy {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 20px;
+  border-radius: 16px;
+}
+
+.warning {
+  background: #f6eddb;
+  color: #80632e;
+}
+
+.privacy {
+  background: #e8f0ea;
+  color: #426e59;
+}
+
+.warning > svg,
+.privacy > svg {
+  flex-shrink: 0;
+}
+
+.warning p,
+.privacy p {
+  margin: 6px 0 0;
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.confirmation {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: #153f43;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  cursor: pointer;
+}
+
+.confirmation input {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  margin: 3px 0 0;
+  accent-color: #153f43;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.feedback,
+.error {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  padding: 16px;
+  border-radius: 14px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.feedback {
+  color: #426e59;
+  background: #e4eee6;
+}
+
+.error {
+  color: #994c4c;
+  background: #f9e8e5;
+}
+
+.feedback svg,
+.error svg {
+  flex-shrink: 0;
+}
+
+@media (max-width: 720px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .card,
+  .preview {
+    padding: 20px;
+    border-radius: 20px;
+  }
+
+  .primaryButton,
+  .secondaryButton {
+    width: 100%;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+
+  .previewHeader {
+    gap: 12px;
+  }
+
+  .validBadge {
+    align-self: flex-start;
+  }
+
+  .contents li {
+    align-items: flex-start;
+    font-size: 0.85rem;
+  }
+}

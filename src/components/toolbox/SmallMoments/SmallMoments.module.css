@@ -161,3 +161,73 @@
     font-size: 12px;
   }
 }
+
+.emptyState {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 28px;
+  background: #ffffff;
+  border: 1px dashed #cbd9d1;
+  border-radius: 22px;
+}
+
+.emptyIcon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  background: #e4eee6;
+  color: #527d69;
+}
+
+.emptyContent {
+  flex: 1;
+}
+
+.emptyContent h3 {
+  margin: 0 0 6px;
+  color: #153f43;
+  font-size: 1.05rem;
+}
+
+.emptyContent p {
+  margin: 0;
+  color: #647a77;
+  line-height: 1.6;
+  font-size: 0.9rem;
+}
+
+.emptyLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-radius: 30px;
+  background: #153f43;
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.emptyLink:hover {
+  background: #24565a;
+}
+
+@media (max-width: 640px) {
+  .emptyState {
+    flex-direction: column;
+    text-align: center;
+    padding: 24px 18px;
+    gap: 16px;
+  }
+
+  .emptyLink {
+    width: 100%;
+  }
+}
