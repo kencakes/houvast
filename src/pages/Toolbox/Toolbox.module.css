@@ -376,3 +376,142 @@
     flex-direction: column;
   }
 }
+
+/* Header actions */
+
+.headerActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.manageButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  min-height: 44px;
+  padding: 11px 18px;
+
+  background: #ffffff;
+  color: #153f43;
+
+  border: 1px solid #d5e0d9;
+  border-radius: 999px;
+
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 180ms ease,
+    border-color 180ms ease;
+}
+
+.manageButton:hover {
+  background: #eef3ed;
+}
+
+.manageActive {
+  background: #e1eee6;
+  border-color: #9abfa9;
+}
+
+.manageHint {
+  margin: 0 0 20px;
+  color: #52716e;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+/* Management controls */
+
+.managementActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+
+  margin-top: 16px;
+  padding-top: 14px;
+
+  border-top: 1px solid #e3e9e3;
+}
+
+.editAction,
+.iconAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  min-width: 40px;
+  min-height: 40px;
+
+  background: #f0f3ee;
+  color: #52716e;
+
+  border: 1px solid transparent;
+  border-radius: 10px;
+
+  cursor: pointer;
+}
+
+.editAction {
+  margin-right: auto;
+  padding: 8px 12px;
+
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.iconAction {
+  padding: 8px;
+}
+
+.editAction:hover,
+.iconAction:hover {
+  background: #dce9df;
+  color: #153f43;
+}
+
+.dangerAction {
+  background: #f6e8e4;
+  color: #9c5149;
+}
+
+.dangerAction:hover {
+  background: #efd7d0;
+  color: #9c5149;
+}
+
+.managementActions button:disabled,
+.manageButton:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.managementActions button:focus-visible,
+.manageButton:focus-visible {
+  outline: 2px solid #52716e;
+  outline-offset: 3px;
+}
+
+.emptyState .primaryButton {
+  margin-top: 18px;
+}
+
+@media (max-width: 600px) {
+  .headerActions {
+    width: 100%;
+  }
+
+  .headerActions > button {
+    flex: 1;
+  }
+}

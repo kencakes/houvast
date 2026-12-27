@@ -6,9 +6,15 @@ import {
   HeartHandshake,
   Sparkles,
   CalendarDays,
+  Settings as SettingsIcon,
 } from "lucide-react";
 
-import { NavLink, Link, Outlet } from "react-router-dom";
+import {
+  NavLink,
+  Link,
+  Outlet,
+} from "react-router-dom";
+
 import { useTranslation } from "react-i18next";
 
 import LanguageSwitcher from "../../common/LanguageSwitcher/LanguageSwitcher";
@@ -43,6 +49,33 @@ const navigation = [
     icon: MessageSquareText,
   },
 ];
+
+function ToolbarActions() {
+  const { t } = useTranslation();
+
+  return (
+    <div className={styles.toolbarActions}>
+      <LanguageSwitcher variant="light" />
+
+      <NavLink
+        to="/settings"
+        aria-label={t("navigation.settings")}
+        title={t("navigation.settings")}
+        className={({ isActive }) =>
+          `${styles.settingsLink} ${
+            isActive ? styles.settingsActive : ""
+          }`
+        }
+      >
+        <SettingsIcon
+          size={21}
+          strokeWidth={1.8}
+          aria-hidden="true"
+        />
+      </NavLink>
+    </div>
+  );
+}
 
 export default function AppLayout() {
   const { t } = useTranslation();
@@ -130,14 +163,14 @@ export default function AppLayout() {
             houvast<span>.</span>
           </Link>
 
-          <LanguageSwitcher variant="light" />
+          <ToolbarActions />
         </header>
 
         <div className={styles.content}>
-          {/* Desktop language switcher */}
+          {/* Desktop toolbar */}
 
           <div className={styles.desktopToolbar}>
-            <LanguageSwitcher variant="light" />
+            <ToolbarActions />
           </div>
 
           <PWAUpdateNotice />

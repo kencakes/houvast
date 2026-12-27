@@ -1,0 +1,259 @@
+.form {
+  display: grid;
+  gap: 20px;
+
+  padding: clamp(20px, 4vw, 32px);
+  margin-bottom: 24px;
+
+  background: #ffffff;
+  border: 1px solid #dfe6e0;
+  border-radius: 22px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.header h2 {
+  margin: 0;
+  color: #153f43;
+  font-size: 1.5rem;
+}
+
+.closeButton {
+  display: grid;
+  place-items: center;
+
+  width: 40px;
+  height: 40px;
+
+  border: 0;
+  border-radius: 50%;
+  background: #f0f3ee;
+  color: #52716e;
+
+  cursor: pointer;
+}
+
+/* Language tabs */
+
+.languages {
+  display: flex;
+  gap: 4px;
+
+  padding: 5px;
+
+  background: #f0f3ee;
+  border: 1px solid #dfe6e0;
+  border-radius: 14px;
+}
+
+.languageButton {
+  flex: 1;
+
+  padding: 12px 16px;
+
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #52716e;
+
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.activeLanguage {
+  background: #153f43;
+  color: #ffffff;
+}
+
+/* Fields */
+
+.field,
+.photoSection {
+  display: grid;
+  gap: 9px;
+}
+
+.field,
+.fieldLabel {
+  color: #153f43;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+
+  padding: 13px 15px;
+
+  border: 1px solid #dce5df;
+  border-radius: 12px;
+
+  background: #f8f9f6;
+  color: #153f43;
+
+  font: inherit;
+  font-weight: 400;
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: 2px solid #90b4a1;
+  outline-offset: 2px;
+}
+
+.hint {
+  margin: 0;
+  color: #687e76;
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+/* Photo upload */
+
+.uploadArea {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  min-height: 150px;
+  padding: 24px;
+
+  background: #f6f7f2;
+  color: #52716e;
+
+  border: 1px dashed #b6cbbd;
+  border-radius: 16px;
+
+  font: inherit;
+  font-size: 0.875rem;
+
+  cursor: pointer;
+}
+
+.uploadArea:hover {
+  background: #eaf0e8;
+}
+
+.photoPreview {
+  overflow: hidden;
+
+  background: #f6f7f2;
+  border: 1px solid #dfe6e0;
+  border-radius: 16px;
+}
+
+.photoPreview img {
+  display: block;
+
+  width: 100%;
+  max-height: 300px;
+
+  object-fit: contain;
+}
+
+.photoActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  padding: 14px;
+}
+
+/* Buttons */
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.primaryButton,
+.secondaryButton,
+.removePhotoButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  min-height: 44px;
+  padding: 11px 18px;
+
+  border-radius: 999px;
+
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.primaryButton {
+  background: #153f43;
+  color: #ffffff;
+  border: 1px solid #153f43;
+}
+
+.secondaryButton {
+  background: #ffffff;
+  color: #153f43;
+  border: 1px solid #d4dfd8;
+}
+
+.removePhotoButton {
+  background: #f6e8e4;
+  color: #9c5149;
+  border: 1px solid #e6cdc6;
+}
+
+.form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.form button:focus-visible {
+  outline: 2px solid #52716e;
+  outline-offset: 3px;
+}
+
+.feedback {
+  margin: 0;
+
+  color: #9c5149;
+  font-size: 0.875rem;
+}
+
+@media (max-width: 600px) {
+  .form {
+    gap: 16px;
+    padding: 18px;
+  }
+
+  .photoActions > button,
+  .actions > button {
+    flex: 1;
+  }
+
+  .languageButton {
+    padding: 12px 8px;
+  }
+}

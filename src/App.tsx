@@ -16,6 +16,7 @@ import Help from "./pages/Help/Help";
 import PrintPlan from "./pages/PrintPlan/PrintPlan";
 import CheckIns from "./pages/CheckIns/CheckIns";
 import SupportPrint from "./pages/SupportPrint/SupportPrint";
+import Settings from "./pages/Settings/Settings";
 
 export default function App() {
   return (
@@ -57,6 +58,11 @@ export default function App() {
           <Route
             path="help"
             element={<Help />}
+          />
+
+          <Route
+            path="settings"
+            element={<Settings />}
           />
 
           <Route

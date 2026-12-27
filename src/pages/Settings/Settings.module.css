@@ -1,0 +1,46 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.header h1 {
+  margin: 0;
+  color: #153f43;
+  font-size: clamp(2.2rem, 4vw, 3.8rem);
+  line-height: 1.15;
+}
+
+.header h1 span {
+  color: #b38d58;
+}
+
+.header p {
+  margin: 0;
+  color: #647a77;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 720px) {
+  .page {
+    gap: 24px;
+  }
+
+  .header h1 {
+    font-size: 2rem;
+  }
+
+  .header p {
+    font-size: 0.95rem;
+  }
+}

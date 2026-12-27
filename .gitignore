@@ -58,3 +58,6 @@ Desktop.ini
 # Deployment
 .netlify/
 .vercel/
+
+# Personal Houvast backups
+houvast-backup-*.json
